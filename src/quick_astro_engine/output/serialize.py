@@ -14,7 +14,7 @@ import json
 import math
 import platform
 from collections.abc import Mapping
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, tzinfo
 from enum import Enum
 from fractions import Fraction
 from typing import Any
@@ -39,6 +39,8 @@ def to_data(obj: Any, *, _depth: int = 0) -> Any:
         return obj.isoformat()
     if isinstance(obj, timedelta):
         return obj.total_seconds()
+    if isinstance(obj, tzinfo):
+        return getattr(obj, "key", None) or str(obj)
     if isinstance(obj, Fraction):
         return float(obj)
     if dataclasses.is_dataclass(obj) and not isinstance(obj, type):

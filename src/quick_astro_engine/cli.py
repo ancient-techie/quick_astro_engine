@@ -291,6 +291,171 @@ def cmd_horoscope(args: argparse.Namespace) -> int:
     return 0
 
 
+def _local(dt: datetime, zone) -> str:
+    return dt.astimezone(zone).strftime("%d %b %H:%M:%S")
+
+
+def _panchang_options(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--date", required=True, help="civil date YYYY-MM-DD")
+    add_place(p)
+    p.add_argument("--json", action="store_true")
+
+
+@command(
+    "panchang", "Panchangam for a date and place (Tamil Thirukanitha style)", _panchang_options
+)
+def cmd_panchang(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from .panchang import panchangam
+
+    if args.lmt:
+        raise ValueError("panchang needs --tz or --offset")
+    pc = panchangam(
+        date.fromisoformat(args.date),
+        args.lat,
+        args.lon,
+        timezone=args.tz,
+        utc_offset_hours=args.offset,
+        elevation_m=args.elevation,
+    )
+    if args.json:
+        print(to_json(pc, "panchangam"))
+        return 0
+    z = pc.zone
+    td = pc.tamil_date
+    print(
+        f"{pc.date}  {pc.vara.name} ({pc.vara.tamil})  {td.month} {td.day}  {pc.samvatsara.name} year"
+    )
+    print(
+        f"Sunrise {_local(pc.sunrise, z)}  Sunset {_local(pc.sunset, z)}  ({pc.settings.sunrise.value})"
+    )
+    for label, spans in (
+        ("Tithi", pc.tithis),
+        ("Nakshatra", pc.nakshatras),
+        ("Yoga", pc.yogas),
+        ("Karana", pc.karanas),
+    ):
+        for sp in spans:
+            print(f"{label:10s} {sp.name:18s} {_local(sp.start, z)} - {_local(sp.end, z)}")
+    for w in (pc.rahu_kalam, pc.yamagandam, pc.kuligai, pc.abhijit):
+        print(f"{w.name:16s} {_local(w.start, z)} - {_local(w.end, z)}")
+    for label, ws in (
+        ("Durmuhurtam", pc.durmuhurtam),
+        ("Varjyam", pc.varjyam),
+        ("Amrita Kalam", pc.amrita_kalam),
+    ):
+        for w in ws:
+            print(f"{label:16s} {_local(w.start, z)} - {_local(w.end, z)}")
+    return 0
+
+
+def _transit_options(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--body", required=True, help="Sun, Moon, Mars, ..., Rahu, Ketu")
+    p.add_argument("--from", dest="start", required=True, help="YYYY-MM-DD (UTC)")
+    p.add_argument("--to", dest="end", required=True, help="YYYY-MM-DD (UTC)")
+    p.add_argument("--kind", default="sign", choices=["sign", "nakshatra", "pada"])
+    p.add_argument("--ayanamsa", default=Ayanamsa.LAHIRI.value, choices=[a.value for a in Ayanamsa])
+    p.add_argument("--nodes", default=NodeType.MEAN.value, choices=[n.value for n in NodeType])
+    p.add_argument("--json", action="store_true")
+
+
+@command("ingress", "Sidereal sign / nakshatra ingress times", _transit_options)
+def cmd_ingress(args: argparse.Namespace) -> int:
+    from datetime import UTC
+
+    from .constants import Body
+    from .transit import IngressKind, find_ingresses
+
+    start = datetime.fromisoformat(args.start).replace(tzinfo=UTC)
+    end = datetime.fromisoformat(args.end).replace(tzinfo=UTC)
+    settings = Settings(ayanamsa=Ayanamsa(args.ayanamsa), node_type=NodeType(args.nodes))
+    found = find_ingresses(
+        Body(args.body.capitalize()), start, end, IngressKind(args.kind), settings
+    )
+    if args.json:
+        print(to_json(list(found), "ingresses"))
+        return 0
+    for ing in found:
+        print(f"{ing.moment_utc.isoformat()}  {ing.body.value:8s} {ing.from_name} -> {ing.to_name}")
+    return 0
+
+
+def _sadesati_options(p: argparse.ArgumentParser) -> None:
+    _birth_settings(p)
+    p.add_argument("--from", dest="start", help="YYYY-MM-DD (default: birth)")
+    p.add_argument("--to", dest="end", help="YYYY-MM-DD (default: birth + 100 years)")
+
+
+@command("sadesati", "Sade Sati, Ashtama and Kantaka Shani periods", _sadesati_options)
+def cmd_sadesati(args: argparse.Namespace) -> int:
+    from datetime import UTC, timedelta
+
+    from .transit import saturn_transits_for_chart
+
+    chart = _chart(args)
+    start = (
+        datetime.fromisoformat(args.start).replace(tzinfo=UTC) if args.start else chart.moment_utc
+    )
+    end = (
+        datetime.fromisoformat(args.end).replace(tzinfo=UTC)
+        if args.end
+        else start + timedelta(days=36525)
+    )
+    rep = saturn_transits_for_chart(chart, start, end, settings_from(args))
+    if args.json:
+        print(to_json(rep, "saturn_transits"))
+        return 0
+    for w in rep.sade_sati:
+        print(f"Sade Sati      {w.start_utc:%Y-%m-%d} to {w.end_utc:%Y-%m-%d}")
+    for p in rep.ashtama:
+        print(f"Ashtama Shani  {p.start_utc:%Y-%m-%d} to {p.end_utc:%Y-%m-%d}")
+    return 0
+
+
+def _match_options(p: argparse.ArgumentParser) -> None:
+    for who in ("bride", "groom"):
+        p.add_argument(f"--{who}-date", required=True)
+        p.add_argument(f"--{who}-time", required=True)
+        p.add_argument(f"--{who}-lat", type=float, required=True)
+        p.add_argument(f"--{who}-lon", type=float, required=True)
+        p.add_argument(f"--{who}-tz", required=True, help="IANA zone")
+    p.add_argument("--json", action="store_true")
+
+
+@command("match", "Marriage matching: Ashtakoota and Tamil 10 Porutham", _match_options)
+def cmd_match(args: argparse.Namespace) -> int:
+    from .chart.rasi import rasi_chart
+    from .transit import ashtakoota, porutham
+
+    charts = {}
+    for who in ("bride", "groom"):
+        t = getattr(args, f"{who}_time")
+        t = t if t.count(":") == 2 else t + ":00"
+        local = datetime.fromisoformat(f"{getattr(args, f'{who}_date')}T{t}")
+        b = BirthData(
+            local,
+            getattr(args, f"{who}_lat"),
+            getattr(args, f"{who}_lon"),
+            timezone=getattr(args, f"{who}_tz"),
+        )
+        charts[who] = rasi_chart(b)
+    ak = ashtakoota(charts["bride"], charts["groom"])
+    pr = porutham(charts["bride"], charts["groom"])
+    if args.json:
+        print(to_json({"ashtakoota": ak, "porutham": pr}, "matching"))
+        return 0
+    print(f"Ashtakoota {ak.total:g} / {ak.max_total:g}")
+    for k in ak.kootas:
+        print(f"  {k.name:12s} {k.points:4g} / {k.max_points:g}  {k.detail}")
+    print(
+        f"Porutham {pr.matched_count} / {len(pr.items)} (Rajju and Vedha {'OK' if pr.essential_matched else 'NOT OK'})"
+    )
+    for it in pr.items:
+        print(f"  {it.name:16s} {'yes' if it.matched else 'no ':3s}  {it.reason}")
+    return 0
+
+
 # -- entry point ---------------------------------------------------------------------
 
 

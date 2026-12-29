@@ -54,3 +54,38 @@ def test_strength_yogas_horoscope(capsys):
     doc = json.loads(capsys.readouterr().out)
     assert doc["kind"] == "horoscope"
     assert set(doc["data"]) >= {"chart", "vargas", "dasha", "shadbala", "ashtakavarga", "yogas"}
+
+
+def test_panchang(capsys):
+    args = ["panchang", "--date", "2025-04-14", "--lat", "13.0827", "--lon", "80.2707"]
+    assert main([*args, "--tz", "Asia/Kolkata"]) == 0
+    out = capsys.readouterr().out
+    assert "Sunrise" in out and "Tithi" in out and "Rahu" in out
+    assert main([*args, "--tz", "Asia/Kolkata", "--json"]) == 0
+    doc = json.loads(capsys.readouterr().out)
+    assert doc["data"]["zone"] == "Asia/Kolkata"
+    assert doc["data"]["tamil_date"]["day"] == 1  # Tamil New Year 2025
+
+
+def test_ingress_sadesati_match(capsys):
+    assert main(["ingress", "--body", "saturn", "--from", "2025-01-01", "--to", "2025-12-31"]) == 0
+    assert "Pisces" in capsys.readouterr().out  # Saturn entered sidereal Pisces 2025-03-29
+    assert main(["sadesati", *BIRTH, "--tz", "Asia/Kolkata"]) == 0
+    assert "Sade Sati" in capsys.readouterr().out
+    pair = []
+    for who, d in (("bride", "1992-02-10"), ("groom", "1989-08-21")):
+        pair += [
+            f"--{who}-date",
+            d,
+            f"--{who}-time",
+            "06:15",
+            f"--{who}-lat",
+            "13.08",
+            f"--{who}-lon",
+            "80.27",
+            f"--{who}-tz",
+            "Asia/Kolkata",
+        ]
+    assert main(["match", *pair]) == 0
+    out = capsys.readouterr().out
+    assert "Ashtakoota" in out and "Porutham" in out
