@@ -66,6 +66,16 @@ All are implemented as options with the stated default and marked `UNVERIFIED` i
 * **Panchangam:** Gowri table (Pambu, via Drik Panchang; Saturday-night row as published) and Soolam directions (Drik Panchang daily pages) now ship by default; Parigaram remedies, fixed Nalla Neram and Tamil yogam remain **empty** (Drik blocked further automated reading, HTTP 403, so the 7×27 Tamil yogam table could not be collected) until the owner supplies almanac pages (`TamilAlmanacTables`); month-start rule confirmed by a Thirukanitha source; samvatsara anchor (1987 = Prabhava); ritu pairing and Tamil spellings; Amrita Kalam table (single source); Mula Varjyam (56 vs 20); second Durmuhurtam table; night Gulika/Yama rule; lunar-month naming citation.
 * **Transits and matching:** every Ashtakoota table (Varna, Vashya, Yoni cells, Gana, Graha Maitri scale) and every Porutham pass rule (Dina, Stree Deergha 13, Rasi set, Vasya lists, Rajju, Vedha); Phaladeepika gochara/vedha table; Sade Sati/Kantaka house sets; parihara rules. Male/female yoni is not implemented. The Kuja "both partners have it → balanced" rule (no classical source) is opt-in; Choghadiya good/neutral/bad labels are unverified. The web search tool returned no table text, so these need a printed Muhurta Chintamani/Phaladeepika or the owner's almanac.
 
+## Owner decision, 30 Dec 2026: Jagannatha Hora comparison skipped
+
+Jagannatha Hora runs only on Windows and the owner's machine is a Mac, so the planned comparison against its output (R2) is not done. Coverage instead:
+
+* Ashtakavarga tables are verified against BPHS ch. 66 itself.
+* Shadbala minimums are verified against BPHS 27.32–33.
+* Dasha, vargas and most Shadbala components agree with PyJHora, an independent implementation of Jagannatha Hora's methods.
+
+Two known Shadbala differences remain, each about 1 virupa: Mercury's Cheshta (mean-longitude tables) and the Dig Bala cap at 60. Both are documented and accepted.
+
 ## Effort and confidence
 
 About 20–24 engineer-weeks to v1.0 (see 13_roadmap.md). Confidence:

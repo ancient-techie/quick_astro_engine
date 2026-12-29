@@ -19,4 +19,4 @@ No token is stored anywhere: GitHub proves the workflow's identity to PyPI.
 
 ## Before tagging v1.0.0
 
-The checklist in docs/13_roadmap.md (Phase 9): owner reference data (Jagannatha Hora exports, Thirukanitha almanac pages), printed sources for the matching tables, and the remaining UNVERIFIED items in docs/14_risks_feasibility.md reviewed.
+Remaining before v1.0.0: almanac table pages from the owner (Tamil yogam, Soolam Parigaram, Porutham/Ashtakoota tables, fixed Nalla Neram if printed). The Jagannatha Hora comparison was skipped by owner decision (docs/14_risks_feasibility.md).
