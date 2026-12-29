@@ -16,7 +16,7 @@ Deliverable 10. Formulas themselves are written out in the research notes and in
 | Rahu/Ketu (#3) | **Mean nodes** (Jagannatha Hora default) |
 | House system (#4) | **Whole-sign** (the house basis for Bhava Bala is decided in Phase 6) |
 | Sunrise definition (#5) | **As used by the chosen Tamil Thirukanitha almanac**; provisional disc-centre rule until its pages are checked |
-| Panchangam tables (#9, #10, Nalla Neram, Gowri, Soolam, Tamil yogam) | **As printed in the chosen almanac** |
+| Panchangam tables (#9, #10, Nalla Neram, Gowri, Soolam, Tamil yogam) | **As printed in the chosen almanac**; published defaults ship (Gowri: Pambu; Soolam and Tamil yogam: Thirukanitha sources, see `panchang/tamil_tables.py`) |
 | Month system and samvatsara (#7, #8) | **Tamil solar months; Tamil year from Chithirai 1** (ADR 0006) |
 | Workflow | Commit directly to `main` |
 

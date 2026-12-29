@@ -287,7 +287,7 @@ def panchangam(
         horas=hora_list,
         gowri=gowri,
         nalla_neram=nalla,
-        soolam=mu.soolam(weekday, tables),
+        soolam=mu.soolam(weekday, tables, sunrise),
         chandrashtamam=chandrashtamam,
         tamil_yogam=yogam,
         notes=tuple(notes),

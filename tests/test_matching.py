@@ -394,3 +394,36 @@ def test_porutham_gana_rakshasa():
     assert not porutham(28.0, 350.0).item("gana").matched
     assert porutham(28.0, 110.0).item("gana").matched  # 110 deg = Ashlesha
     assert GANA_BY_NAKSHATRA[8] is Gana.RAKSHASA
+
+
+def test_porutham_published_rules():
+    from quick_astro_engine.transit.matching import (
+        DINA_COUNTS_EXPLICIT,
+        MAHENDRA_COUNTS,
+        MAHENDRA_COUNTS_WITH_19,
+        VASHYA_SIGNS,
+        PoruthamOptions,
+        porutham,
+        rajju_of,
+    )
+
+    assert 19 not in MAHENDRA_COUNTS and 19 in MAHENDRA_COUNTS_WITH_19
+    assert VASHYA_SIGNS[7] == frozenset({3, 5})  # Scorpio: Cancer, Virgo
+    # Rajju groups as published (findyourfate.com, hindutone.com).
+    siro = [i for i in range(27) if rajju_of(i).value == "siro"]
+    pada = [i for i in range(27) if rajju_of(i).value == "pada"]
+    assert siro == [4, 13, 22] and pada == [0, 8, 9, 17, 18, 26]
+    # Bride Ashwini (0) -> groom at star count 19 (Mula, 18): Mahendra fails
+    # by default, passes with the 19 list.
+    b, g = 0.5, 18 * 360 / 27 + 0.5
+    assert not porutham(b, g).item("mahendra").matched
+    opt = PoruthamOptions(mahendra_counts=MAHENDRA_COUNTS_WITH_19)
+    assert porutham(b, g, opt).item("mahendra").matched
+    # Count 17 passes the remainder rule but not the explicit Dina list.
+    g17 = 16 * 360 / 27 + 0.5
+    assert porutham(b, g17).item("dina").matched
+    assert (
+        not porutham(b, g17, PoruthamOptions(dina_good_counts=DINA_COUNTS_EXPLICIT))
+        .item("dina")
+        .matched
+    )

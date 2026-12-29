@@ -336,14 +336,28 @@ class Soolam:
     direction: str
     parigaram: str  # remedy
     source: str
+    #: Soola dosha window from sunrise (``soolam_ghatis``); None without one.
+    start: datetime | None = None
+    end: datetime | None = None
+    ghatis: int | None = None
 
 
-def soolam(weekday: int, tables: TamilAlmanacTables) -> Soolam | None:
-    """(T) Soolam direction and Parigaram for the weekday; None without a table."""
+def soolam(
+    weekday: int, tables: TamilAlmanacTables, sunrise: datetime | None = None
+) -> Soolam | None:
+    """(T) Soolam direction, Parigaram and window for the weekday.
+
+    The window starts at sunrise and lasts ``soolam_ghatis[weekday]``
+    nazhigai of 24 minutes (fixed clock length, as the almanacs print it).
+    None without a table.
+    """
     if tables.soolam is None:
         return None
     direction, remedy = tables.soolam[weekday]
-    return Soolam(direction, remedy, tables.source)
+    if tables.soolam_ghatis is None or sunrise is None:
+        return Soolam(direction, remedy, tables.source)
+    g = tables.soolam_ghatis[weekday]
+    return Soolam(direction, remedy, tables.source, sunrise, sunrise + timedelta(minutes=24 * g), g)
 
 
 @dataclass(frozen=True, slots=True)

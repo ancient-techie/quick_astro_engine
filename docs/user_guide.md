@@ -114,7 +114,7 @@ for t in pc.tithis:
 print(pc.rahu_kalam.start, pc.rahu_kalam.end)
 ```
 
-The Tamil daily tables (Gowri Nalla Neram, Nalla Neram, Soolam, Tamil yogam) are empty until they are loaded from your almanac through `PanchangSettings` / `TamilAlmanacTables`. Gulika and Mandi as points: `quick_astro_engine.panchang.upagraha.gulika_mandi(birth)`.
+The Tamil daily tables ship with published defaults (`panchang.tamil_tables.THIRUKANITHA_DEFAULT`): Gowri (Pambu), Soolam with Parigaram and its time window, and the Thirukanitha Tamil yogam. Nalla Neram is derived from Gowri. To use your own almanac's tables, pass a `TamilAlmanacTables` in `PanchangSettings(tamil_tables=...)`. Gulika and Mandi as points: `quick_astro_engine.panchang.upagraha.gulika_mandi(birth)`.
 
 ### Transits and matching
 

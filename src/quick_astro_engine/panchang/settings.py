@@ -109,12 +109,13 @@ class NallaNeramRule(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class TamilAlmanacTables:
-    """(T) Tables the owner supplies from the chosen Thirukanitha almanac.
+    """(T) Tamil almanac tables: Gowri, Soolam, Tamil yogam, fixed Nalla Neram.
 
-    All are empty (``None``) by default because no clean, consistent source
-    was available (WebSearch returned no table text; ADR 0006 says they come
-    from the owner's sample pages).  When a table is ``None`` the matching
-    result field is empty, never guessed.
+    The default (:data:`~quick_astro_engine.panchang.tamil_tables.THIRUKANITHA_DEFAULT`)
+    carries tables read from published sources; see that module for each
+    table's provenance.  Any table can be replaced with the owner's own
+    almanac.  When a table is ``None`` the matching result field is empty,
+    never guessed.
 
     Shapes (weekday index 0 = Sunday):
 
@@ -122,14 +123,17 @@ class TamilAlmanacTables:
       segment from sunrise (sunset).  Names must be values of
       :class:`~quick_astro_engine.panchang.muhurta.Gowri`.
     * ``soolam``: 7 rows of (direction, parigaram remedy).
+    * ``soolam_ghatis``: 7 durations in nazhigai (24 min) from sunrise, or
+      ``None`` for no Soolam window.
     * ``nalla_neram_fixed``: 7 rows of ("HH:MM", "HH:MM") local-time windows.
-    * ``tamil_yogam``: 7 rows of 27 values (Amirtha / Siddha / Marana or "")
-      for weekday x nakshatra.
+    * ``tamil_yogam``: 7 rows of 27 values (Amirtha / Siddha / Marana /
+      Prabalarishta, or "" for none) for weekday x nakshatra, Ashwini first.
     """
 
     gowri_day: tuple[tuple[str, ...], ...] | None = None
     gowri_night: tuple[tuple[str, ...], ...] | None = None
     soolam: tuple[tuple[str, str], ...] | None = None
+    soolam_ghatis: tuple[int, ...] | None = None
     nalla_neram_fixed: tuple[tuple[tuple[str, str], ...], ...] | None = None
     tamil_yogam: tuple[tuple[str, ...], ...] | None = None
     source: str = "none supplied"
@@ -145,6 +149,10 @@ class TamilAlmanacTables:
                 continue
             if len(rows) != 7 or any(len(r) != width for r in rows):
                 raise ValueError(f"{name} must have 7 rows of {width} entries")
+        if self.soolam_ghatis is not None and (
+            len(self.soolam_ghatis) != 7 or any(not 0 < g <= 60 for g in self.soolam_ghatis)
+        ):
+            raise ValueError("soolam_ghatis must have 7 values in 1..60")
         if self.nalla_neram_fixed is not None and len(self.nalla_neram_fixed) != 7:
             raise ValueError("nalla_neram_fixed must have 7 rows")
 
@@ -165,12 +173,13 @@ class PanchangSettings:
     #: Thirukanitha reference (Drik Panchang, Chennai 2024-11-05) lists it.
     mula_varjyam_at_20: bool = True
     nalla_neram_rule: NallaNeramRule = NallaNeramRule.FROM_GOWRI
-    #: Default: the published Pambu Gowri table (panchang/tamil_tables.py);
-    #: Soolam, fixed Nalla Neram and Tamil yogam stay empty until supplied.
+    #: Default: THIRUKANITHA_DEFAULT (panchang/tamil_tables.py): Pambu Gowri,
+    #: Soolam with Parigaram and duration, Thirukanitha Tamil yogam.  No fixed
+    #: Nalla Neram table (published daily times are not fixed per weekday).
     tamil_tables: TamilAlmanacTables = field(default_factory=lambda: _default_tables())
 
 
 def _default_tables() -> TamilAlmanacTables:
-    from .tamil_tables import GOWRI_PAMBU
+    from .tamil_tables import THIRUKANITHA_DEFAULT
 
-    return GOWRI_PAMBU
+    return THIRUKANITHA_DEFAULT

@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (30 Dec 2026)
 
+* Tamil yogam (Amirtha / Siddha / Marana / Prabalarishta) on by default: the Thirukanitha weekday x nakshatra table (thirukanithapanchangam.com), cross-checked with a year of astrotamil.co.in daily pages (102 of 110 comparable cells agree; the 8 that differ are listed in `TAMIL_YOGAM_DISPUTED`).
+* Soolam: Parigaram remedies and the Soola dosha window (nazhigai from sunrise) by default; two to three sources agree on each.
+* Porutham rules checked against published tables: Mahendra now passes 4, 7, 10, 13, 16, 22, 25 (19 is an option); Scorpio's Vasya list adds Virgo; Dina, Mahendra and Rasi variants are options. Gana, Yoni, Rajju and Vedha tables confirmed.
+* No fixed Nalla Neram table: the almanacs' daily times are not fixed per weekday, so Nalla Neram stays derived from the Gowri table.
+* `qae panchang` text output now shows Nalla Neram, Tamil yogam and Soolam.
 * Ashtakavarga: BPHS Table B is now the default for both strength profiles. Verified against BPHS ch. 66 (Santhanam): Moon and Venus tables cell by cell; Mars, Jupiter and Saturn per-house counts.
 * Shadbala minimums confirmed against BPHS 27.32–33.
 * Soolam directions by weekday ship by default.

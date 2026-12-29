@@ -11,14 +11,18 @@ Sourcing (read before relying on a table)
   sign distances; Nadi (zig-zag pattern of 3 over the nakshatras); Graha
   Maitri points derived from the BPHS 3.55 natural relations in
   :mod:`quick_astro_engine.chart.relations` with the points mapping below.
-* **UNVERIFIED tables** (recalled from the widely published North/South
-  Indian matching tables; no primary text such as *Muhurta Chintamani*
-  ch. 6 or *Muhurta Martanda* was available to check them during this
-  phase, and web sources could not be read): Varna by sign, Vashya groups
-  and their 5 x 5 points, Yoni animals and the 14 x 14 points (the seven
-  bitter-enemy pairs and same-yoni = 4 are the best-attested cells), Gana
-  membership and points, the Graha Maitri points mapping, the sign-Vashya
-  lists, Rajju groups, Vedha pairs and all Porutham pass rules.
+* **Checked against published tables** (29 Dec 2026; findyourfate.com,
+  hindutone.com, astroved.com and a published porutham PDF): Gana and Yoni
+  of each star, the seven bitter-enemy yoni pairs, Rajju groups, Vedha
+  pairs, the sign-Vashya lists (astroved.com), and the Porutham rules for
+  Stree Deergha, Rasi, Rasi Adhipathi and Mahendra.  Where sources differ
+  (Dina, Mahendra 19, Rasi 3/5, some Vashya rows) the alternative is an
+  option; see :class:`PoruthamOptions`.
+* **UNVERIFIED tables** (recalled from the widely published North Indian
+  tables; no primary text such as *Muhurta Chintamani* ch. 6 was
+  available): Varna by sign, Vashya groups and their 5 x 5 points, the
+  1/2/3 cells of the 14 x 14 Yoni points, Gana points and the Graha
+  Maitri points mapping.
 * **Parihara (dosha exceptions)** are later, regional rules (UNVERIFIED);
   each is a separate option, all off by default.
 """
@@ -132,7 +136,8 @@ class Yoni(str, Enum):
 
 
 _Y = Yoni
-#: (T) Yoni of each nakshatra, Ashwini..Revati.  UNVERIFIED (common table).
+#: (T) Yoni of each nakshatra, Ashwini..Revati.  Verified against
+#: findyourfate.com's table, enemy pairs included (read 29 Dec 2026).
 YONI_BY_NAKSHATRA: tuple[Yoni, ...] = (
     _Y.HORSE, _Y.ELEPHANT, _Y.SHEEP, _Y.SERPENT, _Y.SERPENT, _Y.DOG, _Y.CAT,
     _Y.SHEEP, _Y.CAT, _Y.RAT, _Y.RAT, _Y.COW, _Y.BUFFALO, _Y.TIGER,
@@ -178,7 +183,8 @@ class Gana(str, Enum):
 
 
 _D, _H, _R = Gana.DEVA, Gana.MANUSHYA, Gana.RAKSHASA
-#: (T) Gana of each nakshatra, Ashwini..Revati.  UNVERIFIED (common table).
+#: (T) Gana of each nakshatra, Ashwini..Revati.  Verified against
+#: findyourfate.com's table (read 29 Dec 2026).
 GANA_BY_NAKSHATRA: tuple[Gana, ...] = (
     _D, _H, _R, _H, _D, _H, _D, _D, _R, _R, _H, _H, _D, _R,
     _D, _R, _D, _R, _R, _H, _H, _D, _R, _R, _H, _H, _D,
@@ -239,7 +245,8 @@ class Rajju(str, Enum):
 def rajju_of(nakshatra_index: int) -> Rajju:
     """(T) Rajju: pattern Pada, Kati, Nabhi, Kantha, Siro, Kantha, Nabhi, Kati,
     Pada repeating every 9 stars (Ashwini Pada ... Mrigashira Siro ... Ashlesha
-    Pada).  UNVERIFIED (common Tamil table)."""
+    Pada).  Verified: findyourfate.com and hindutone.com give the same five
+    groups (read 29 Dec 2026)."""
     return (
         Rajju.PADA,
         Rajju.KATI,
@@ -255,7 +262,8 @@ def rajju_of(nakshatra_index: int) -> Rajju:
 
 #: (T) Vedha (mutually obstructing) star groups.  The twelve pairs sum to
 #: 17, 26 or 35 (index arithmetic); Mrigashira, Chitra and Dhanishta are
-#: mutually vedha.  UNVERIFIED (common Tamil table).
+#: mutually vedha.  Verified: findyourfate.com and hindutone.com list the
+#: same pairs (read 29 Dec 2026).
 VEDHA_GROUPS: tuple[frozenset[int], ...] = (
     frozenset({0, 17}),  # Ashwini - Jyeshtha
     frozenset({1, 16}),  # Bharani - Anuradha
@@ -279,7 +287,10 @@ def is_vedha(nak_a: int, nak_b: int) -> bool:
 
 
 #: (T) Vashya signs of each sign (sign-to-sign attraction) used by the
-#: Tamil Vasya porutham.  UNVERIFIED (common table).
+#: Tamil Vasya porutham.  Matches astroved.com (all 12 rows, read 29 Dec
+#: 2026); Scorpio's Virgo is also in a second published table.  Sources
+#: differ on Taurus, Leo and Capricorn-Pisces (findyourfate.com), so this
+#: table stays a regional choice.
 VASHYA_SIGNS: tuple[frozenset[int], ...] = (
     frozenset({4, 7}),  # Aries: Leo, Scorpio
     frozenset({3, 6}),  # Taurus: Cancer, Libra
@@ -288,7 +299,7 @@ VASHYA_SIGNS: tuple[frozenset[int], ...] = (
     frozenset({6}),  # Leo: Libra
     frozenset({11, 2}),  # Virgo: Pisces, Gemini
     frozenset({9, 5}),  # Libra: Capricorn, Virgo
-    frozenset({3}),  # Scorpio: Cancer
+    frozenset({3, 5}),  # Scorpio: Cancer, Virgo
     frozenset({11}),  # Sagittarius: Pisces
     frozenset({0, 10}),  # Capricorn: Aries, Aquarius
     frozenset({0}),  # Aquarius: Aries
@@ -626,18 +637,31 @@ def _cancel(k: KootaScore, opt: AshtakootaOptions, reason: str) -> KootaScore:
 @dataclass(frozen=True, slots=True)
 class PoruthamOptions:
     #: Stree Deergha passes when the bride->groom star count exceeds this.
-    #: 13 is the common Tamil rule; some use 7 or 9.  UNVERIFIED.
+    #: 13: findyourfate.com and hindutone.com agree; some use 7 or 9.
     stree_deergha_threshold: int = 13
     #: Bride->groom sign counts that pass Rasi porutham: same sign, 7th and
-    #: beyond except 8th (6/8) and 12th (2/12).  UNVERIFIED.
+    #: beyond except 8th (6/8) and 12th (2/12) (hindutone.com).
+    #: findyourfate.com also passes 3 and 5: frozenset({1, 3, 5, 7, 9, 10, 11}).
     rasi_good_counts: frozenset[int] = frozenset({1, 7, 9, 10, 11})
+    #: Bride->groom star counts that pass Mahendra.  Default without 19
+    #: (findyourfate.com and a published porutham PDF); use
+    #: MAHENDRA_COUNTS_WITH_19 for the list that includes 19 (hindutone.com).
+    mahendra_counts: frozenset[int] = frozenset({4, 7, 10, 13, 16, 22, 25})
+    #: Dina: ``None`` = remainder rule (count mod 9 in 2, 4, 6, 8, 0;
+    #: hindutone.com).  DINA_COUNTS_EXPLICIT gives findyourfate.com's list,
+    #: which also fails 17, 22 and 27.
+    dina_good_counts: frozenset[int] | None = None
     #: Vasya passes if either sign is vashya to the other (False: only the
     #: groom's sign being vashya to the bride's sign counts).  UNVERIFIED.
     vasya_either_direction: bool = True
 
 
-#: (T) Mahendra: bride->groom star counts that pass.
-MAHENDRA_COUNTS: frozenset[int] = frozenset({4, 7, 10, 13, 16, 19, 22, 25})
+#: (T) Mahendra: bride->groom star counts that pass (default, without 19).
+MAHENDRA_COUNTS: frozenset[int] = frozenset({4, 7, 10, 13, 16, 22, 25})
+#: (T) Mahendra list that also passes 19 (hindutone.com).
+MAHENDRA_COUNTS_WITH_19: frozenset[int] = MAHENDRA_COUNTS | {19}
+#: (T) Dina: explicit passing counts (findyourfate.com).
+DINA_COUNTS_EXPLICIT: frozenset[int] = frozenset({2, 4, 6, 8, 9, 11, 13, 15, 18, 20, 24, 26})
 #: (T) Dina: bride->groom star count modulo 9 that passes (2, 4, 6, 8, 9).
 DINA_GOOD_REMAINDERS: frozenset[int] = frozenset({0, 2, 4, 6, 8})
 #: (T) Poruthams usually treated as indispensable.
@@ -685,13 +709,11 @@ def porutham(
     items: list[PoruthamItem] = []
 
     r9 = c % 9
-    items.append(
-        PoruthamItem(
-            "dina",
-            r9 in DINA_GOOD_REMAINDERS,
-            f"star count {c}, remainder {r9} after dividing by 9",
-        )
-    )
+    if opt.dina_good_counts is None:
+        dm, dwhy = r9 in DINA_GOOD_REMAINDERS, f"star count {c}, remainder {r9} after dividing by 9"
+    else:
+        dm, dwhy = c in opt.dina_good_counts, f"star count {c} (explicit list)"
+    items.append(PoruthamItem("dina", dm, dwhy))
 
     if b.gana is g.gana:
         gm, why = True, f"same gana ({b.gana.value})"
@@ -701,13 +723,15 @@ def porutham(
         gm, why = False, f"{b.gana.value} bride, {g.gana.value} groom (rakshasa with another gana)"
     items.append(PoruthamItem("gana", gm, why))
 
+    mc = opt.mahendra_counts
     items.append(
         PoruthamItem(
             "mahendra",
-            c in MAHENDRA_COUNTS,
+            c in mc,
             f"star count {c}"
-            + (" is" if c in MAHENDRA_COUNTS else " is not")
-            + " 4, 7, 10, 13, 16, 19, 22 or 25",
+            + (" is" if c in mc else " is not")
+            + " in "
+            + ", ".join(map(str, sorted(mc))),
         )
     )
 

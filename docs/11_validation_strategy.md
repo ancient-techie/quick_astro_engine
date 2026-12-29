@@ -108,3 +108,19 @@ difference > tolerance
   ├─ reference less precise (e.g. Moshier Moon)? → reference error (document, keep tolerance)
   └─ otherwise → engine error (fix, add regression test)
 ```
+
+## Tamil table and Porutham checks (30 Dec 2026)
+
+Tables read from public web pages and compared; no page data is stored in the repository apart from the rule tables themselves, with their sources named in code.
+
+| Table | Default from | Checked against | Result |
+|---|---|---|---|
+| Tamil yogam (7 × 27) | thirukanithapanchangam.com weekday table | astrotamil.co.in daily pages, 1 Jan – 28 Dec 2026 (Vakya, three categories); tamil.oneindia.com 30 Dec 2026 | 102 of 110 comparable cells agree; 8 differ (`TAMIL_YOGAM_DISPUTED`); 7 Prabalarishta cells single-source |
+| Soolam direction | Drik Panchang daily pages | thirukanithapanchangam.com, 27 Dec 2026 – 2 Jan 2027 | 7 of 7 agree |
+| Soolam Parigaram | thirukanithapanchangam.com | calendar.tamildot.com (7 of 7), astroica.com (2 of 2 shown) | agree |
+| Soolam duration (nazhigai) | thirukanithapanchangam.com | astroica.com (Wednesday 16, Saturday 8) | agree |
+| Fixed Nalla Neram | none | astrotamil.co.in, tamil.oneindia.com | not a fixed weekday table (times change week to week); not added |
+| Porutham: Gana, Yoni, enemy yonis, Rajju, Vedha | engine tables | findyourfate.com, hindutone.com | agree |
+| Porutham: Mahendra | without 19 | findyourfate.com and a porutham PDF (without 19); hindutone.com (with 19) | default changed; 19 is an option |
+| Porutham: Vasya lists | engine table + Virgo for Scorpio | astroved.com (12 of 12 after the change) | findyourfate.com differs on 4 rows (regional) |
+| Porutham: Dina, Rasi | remainder rule; {1, 7, 9, 10, 11} | hindutone.com agrees; findyourfate.com differs | alternatives are options |

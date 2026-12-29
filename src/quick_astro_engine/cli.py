@@ -373,6 +373,14 @@ def cmd_panchang(args: argparse.Namespace) -> int:
     ):
         for w in ws:
             print(f"{label:16s} {_local(w.start, z)} - {_local(w.end, z)}")
+    for w in pc.nalla_neram:
+        print(f"{'Nalla Neram':16s} {_local(w.start, z)} - {_local(w.end, z)}")
+    for y in pc.tamil_yogam:
+        print(f"{y.name + ' yogam':16s} {_local(y.start, z)} - {_local(y.end, z)}  ({y.nakshatra})")
+    s = pc.soolam
+    if s is not None:
+        when = f"  {_local(s.start, z)} - {_local(s.end, z)}" if s.start and s.end else ""
+        print(f"{'Soolam':16s} {s.direction}, parigaram {s.parigaram or '-'}{when}")
     return 0
 
 

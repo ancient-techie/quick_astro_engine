@@ -252,12 +252,16 @@ def test_chandrashtamam(backend):
 
 
 def test_default_tamil_tables(backend):
-    # Gowri comes from the published Pambu table; the other tables stay
-    # empty until the owner's almanac supplies them.
+    # Default tables: Pambu Gowri, Soolam with Parigaram and duration, and
+    # the Thirukanitha Tamil yogam.  Saturday 13 Apr 2024: Mrigashira then
+    # Ardra, both Siddha on a Saturday; Soolam East, curd, 8 nazhigai.
     p = day(backend, date(2024, 4, 13))
     assert len(p.gowri) == 16 and p.nalla_neram
-    assert p.tamil_yogam == () and p.soolam is not None
-    assert not any("Gowri table not supplied" in n for n in p.notes)
+    assert [y.name for y in p.tamil_yogam] == ["Siddha", "Siddha"]
+    s = p.soolam
+    assert s is not None and (s.direction, s.parigaram, s.ghatis) == ("East", "Curd", 8)
+    assert s.start == p.sunrise and (s.end - s.start).total_seconds() == 8 * 24 * 60
+    assert not any("not supplied" in n for n in p.notes)
 
 
 # Synthetic tables: they test the MECHANISM only and are not almanac data.
