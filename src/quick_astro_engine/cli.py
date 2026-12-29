@@ -402,7 +402,12 @@ def cmd_sadesati(args: argparse.Namespace) -> int:
         if args.end
         else start + timedelta(days=36525)
     )
-    rep = saturn_transits_for_chart(chart, start, end, settings_from(args))
+    from .astronomy.skyfield_backend import get_backend
+
+    be = get_backend()
+    last = be._ts.tdb_jd(be.coverage_jd_tdb[1] - 1.0).utc_datetime()
+    end = min(end, last)  # stay inside the ephemeris file
+    rep = saturn_transits_for_chart(chart, start, end, settings_from(args), be)
     if args.json:
         print(to_json(rep, "saturn_transits"))
         return 0
