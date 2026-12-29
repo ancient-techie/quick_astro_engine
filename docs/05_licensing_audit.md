@@ -16,7 +16,7 @@ Deliverable 5. Every licence was checked against the installed package's `dist-i
 | skyfield | 1.55 | MIT | Positions, nutation, sidereal time, rise/set | ✅ |
 | jplephem | 2.24 | MIT | Reads SPK kernels (via Skyfield) | ✅ |
 | sgp4 | 2.27 | MIT | Required by Skyfield (satellites; unused by us) | ✅ |
-| numpy | 2.6.0 | BSD-3-Clause (+ bundled permissive components) | Arrays | ✅ |
+| numpy | 2.6.0 | BSD-3-Clause (+ bundled 0BSD, MIT, CC0-1.0, Zlib components) | Arrays | ✅ |
 | certifi | 2026.11.20 | **MPL-2.0** | Required by Skyfield for HTTPS downloads (we never download) | ✅ unmodified; keep its licence notice in bundled builds |
 | tzdata | 2026.6 | Apache-2.0 (IANA data public domain) | Time zones on systems without a tz database (Windows) | ✅ |
 

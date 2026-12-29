@@ -26,6 +26,7 @@ ALLOWED = {
     "ISC",
     "PSF-2.0",
     "CC0-1.0",
+    "Zlib",  # bundled in some NumPy wheels
     "MPL-2.0",  # certifi, used unmodified (file-level copyleft only)
 }
 ALLOWED_CLASSIFIERS = {
