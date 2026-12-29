@@ -37,6 +37,16 @@ Jagannatha Hora is free but closed source and Windows-only. It is used only as a
 
 Planetary tolerances are far tighter than astrology needs: a 1-minute birth-time error moves the Moon about 30″ and the ascendant about 15′.
 
+## Measured against JPL Horizons (29 Dec 2026)
+
+1,400 positions (Sun, Moon, Mercury–Saturn × 200 instants, 1850–2150) from the JPL Horizons API, in `tests/fixtures/horizons.json`:
+
+| Quantity | Result |
+|---|---|
+| Absolute longitude difference | ≤ 0.37″ (1850), ≤ 0.10″ in 1970–2030 |
+| Same, after removing the common frame offset (Horizons uses IAU 1976/1980 precession-nutation, Skyfield IAU 2006/2000A) | Moon 0.012″, Mercury/Venus/Mars ≤ 0.005″, Jupiter 0.072″, Saturn 0.051″ (barycentre vs planet centre) |
+| Latitude | ≤ 0.07″ |
+
 ## Measured so far (prototype on DE440, 300 random instants, 1901–2050)
 
 Maximum absolute differences against Swiss Ephemeris in Moshier mode (pyswisseph 2.10.3, no SE data files):
