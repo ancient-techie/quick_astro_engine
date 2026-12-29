@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "title": "Neecha Bhanga (cancellation of debilitation), R4 §4 #9",
+  "rules": [
+    {
+      "id": "neecha_bhanga.pd_7_26",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (PD 7.26)",
+      "instance_name": "Neecha Bhanga of {P} (PD 7.26)",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "pd_7_26",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 7.26"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 NB-PD26",
+      "unverified": [
+        "Engine reading: the Moon is not counted as 'in a kendra from the Moon' from itself (otherwise every debilitated Mars or Jupiter would qualify)"
+      ],
+      "notes": "Lord of the debilitation sign or lord of the exaltation sign in a kendra from the Lagna or the Moon. NB-PD29 overlaps this rule in the OCR and is not repeated.",
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P",
+        {
+          "dispositor_of": "$P"
+        },
+        {
+          "exaltation_lord_of": "$P"
+        }
+      ],
+      "when": {
+        "any": [
+          {
+            "in_house": {
+              "planet": {
+                "dispositor_of": "$P"
+              },
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "is_same": {
+                    "a": {
+                      "dispositor_of": "$P"
+                    },
+                    "b": "Moon"
+                  }
+                }
+              },
+              {
+                "in_house": {
+                  "planet": {
+                    "dispositor_of": "$P"
+                  },
+                  "houses": "kendra",
+                  "from": "Moon"
+                }
+              }
+            ]
+          },
+          {
+            "in_house": {
+              "planet": {
+                "exaltation_lord_of": "$P"
+              },
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "is_same": {
+                    "a": {
+                      "exaltation_lord_of": "$P"
+                    },
+                    "b": "Moon"
+                  }
+                }
+              },
+              {
+                "in_house": {
+                  "planet": {
+                    "exaltation_lord_of": "$P"
+                  },
+                  "houses": "kendra",
+                  "from": "Moon"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "neecha_bhanga.pd_7_27",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (PD 7.27)",
+      "instance_name": "Neecha Bhanga of {P} (PD 7.27)",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "pd_7_27",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 7.27"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 NB-PD27",
+      "notes": "Lord of the debilitation sign and lord of the exaltation sign in mutual kendras (kendra relation is symmetric).",
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P",
+        {
+          "dispositor_of": "$P"
+        },
+        {
+          "exaltation_lord_of": "$P"
+        }
+      ],
+      "when": {
+        "relative_house": {
+          "from": {
+            "dispositor_of": "$P"
+          },
+          "to": {
+            "exaltation_lord_of": "$P"
+          },
+          "houses": "kendra"
+        }
+      }
+    },
+    {
+      "id": "neecha_bhanga.pd_7_28",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (PD 7.28)",
+      "instance_name": "Neecha Bhanga of {P} (PD 7.28)",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "pd_7_28",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 7.28"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 NB-PD28",
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P",
+        {
+          "dispositor_of": "$P"
+        }
+      ],
+      "when": {
+        "aspects": {
+          "by": {
+            "dispositor_of": "$P"
+          },
+          "to": "$P"
+        }
+      },
+      "modifiers": [
+        {
+          "id": "neecha_bhanga.pd_7_28.foremost_king",
+          "name": "'Foremost king': the debilitated planet is not in 6, 8 or 12",
+          "effect": "strengthens",
+          "tradition": "classical",
+          "default": true,
+          "sources": [
+            {
+              "citation": "PD 7.28"
+            }
+          ],
+          "when": {
+            "not": {
+              "in_house": {
+                "planet": "$P",
+                "houses": "dusthana",
+                "from": "Lagna"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "neecha_bhanga.pd_7_30",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (PD 7.30, secondary reading)",
+      "instance_name": "Neecha Bhanga of {P} (PD 7.30, secondary reading)",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "pd_7_30",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 7.30 (OCR unreadable; secondary sources)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 NB-PD30",
+      "unverified": [
+        "PD 7.30 (OCR unreadable) (R4 §7 #14); 'kendra' taken from the Lagna"
+      ],
+      "notes": "The planet exalted in the debilitated planet's sign, placed in a kendra. No planet is exalted in Scorpio, so the Moon never qualifies.",
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P",
+        {
+          "exalted_in_sign_of": "$P"
+        }
+      ],
+      "when": {
+        "in_house": {
+          "planet": {
+            "exalted_in_sign_of": "$P"
+          },
+          "houses": "kendra",
+          "from": "Lagna"
+        }
+      }
+    },
+    {
+      "id": "neecha_bhanga.modern_exchange",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (modern: sign exchange with its dispositor)",
+      "instance_name": "Neecha Bhanga of {P} (modern: sign exchange with its dispositor)",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "modern_exchange",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later/secondary (aaps.space; modern lists)",
+          "status": "UNVERIFIED classical"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 later/secondary list",
+      "unverified": [
+        "Classical basis of the modern extra Neecha Bhanga conditions (R4 §7 #14)"
+      ],
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P",
+        {
+          "dispositor_of": "$P"
+        }
+      ],
+      "when": {
+        "exchange": {
+          "a": "$P",
+          "b": {
+            "dispositor_of": "$P"
+          }
+        }
+      }
+    },
+    {
+      "id": "neecha_bhanga.modern_conjunct_exalted_planet",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (modern: conjunct the planet exalted in that sign)",
+      "instance_name": "Neecha Bhanga of {P} (modern: conjunct the planet exalted in that sign)",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "modern_conjunct_exalted_planet",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later/secondary (aaps.space; modern lists)",
+          "status": "UNVERIFIED classical"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 later/secondary list",
+      "unverified": [
+        "Classical basis of the modern extra Neecha Bhanga conditions (R4 §7 #14)"
+      ],
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P",
+        {
+          "exalted_in_sign_of": "$P"
+        }
+      ],
+      "when": {
+        "conjunct": {
+          "a": "$P",
+          "b": {
+            "exalted_in_sign_of": "$P"
+          }
+        }
+      }
+    },
+    {
+      "id": "neecha_bhanga.modern_conjunct_lord",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (modern: conjunct its dispositor or its exaltation lord)",
+      "instance_name": "Neecha Bhanga of {P} (modern: conjunct its dispositor or its exaltation lord)",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "modern_conjunct_lord",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later/secondary (aaps.space; modern lists)",
+          "status": "UNVERIFIED classical"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 later/secondary list",
+      "unverified": [
+        "Classical basis of the modern extra Neecha Bhanga conditions (R4 §7 #14)"
+      ],
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P",
+        {
+          "dispositor_of": "$P"
+        },
+        {
+          "exaltation_lord_of": "$P"
+        }
+      ],
+      "when": {
+        "conjunct": {
+          "a": "$P",
+          "b": [
+            {
+              "dispositor_of": "$P"
+            },
+            {
+              "exaltation_lord_of": "$P"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "neecha_bhanga.modern_mutual_aspect_debilitated",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (modern: in mutual aspect with another debilitated planet)",
+      "instance_name": "Neecha Bhanga of {P} (modern: in mutual aspect with another debilitated planet)",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "modern_mutual_aspect_debilitated",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later/secondary (aaps.space; modern lists)",
+          "status": "UNVERIFIED classical"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 later/secondary list",
+      "unverified": [
+        "Classical basis of the modern extra Neecha Bhanga conditions (R4 §7 #14)"
+      ],
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "exists": {
+          "var": "Q",
+          "in": "seven_planets",
+          "except": [
+            "$P"
+          ],
+          "where": {
+            "all": [
+              {
+                "sign_dignity": {
+                  "planet": "$Q",
+                  "in": [
+                    "debilitation"
+                  ]
+                }
+              },
+              {
+                "mutual_aspect": {
+                  "a": "$P",
+                  "b": "$Q"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "neecha_bhanga.modern_navamsa_exalted",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (modern: exalted in the navamsa (D9))",
+      "instance_name": "Neecha Bhanga of {P} (modern: exalted in the navamsa (D9))",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "modern_navamsa_exalted",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later/secondary (aaps.space; modern lists)",
+          "status": "UNVERIFIED classical"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 later/secondary list",
+      "unverified": [
+        "Classical basis of the modern extra Neecha Bhanga conditions (R4 §7 #14)"
+      ],
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "varga_sign_dignity": {
+          "planet": "$P",
+          "division": 9,
+          "in": [
+            "exaltation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "neecha_bhanga.modern_retrograde",
+      "family": "neecha_bhanga",
+      "name": "Neecha Bhanga (modern: retrograde (H.R. Seshadri Iyer, per aaps.space))",
+      "instance_name": "Neecha Bhanga of {P} (modern: retrograde (H.R. Seshadri Iyer, per aaps.space))",
+      "category": "neecha_bhanga",
+      "nature": "auspicious",
+      "variant": "modern_retrograde",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later/secondary (aaps.space; modern lists)",
+          "status": "UNVERIFIED classical"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #9 later/secondary list",
+      "unverified": [
+        "Classical basis of the modern extra Neecha Bhanga conditions (R4 §7 #14)"
+      ],
+      "for_each": [
+        {
+          "var": "P",
+          "in": "seven_planets"
+        }
+      ],
+      "where": {
+        "sign_dignity": {
+          "planet": "$P",
+          "in": [
+            "debilitation"
+          ]
+        }
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "retrograde": {
+          "planet": "$P"
+        }
+      }
+    }
+  ]
+}

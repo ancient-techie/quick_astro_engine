@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "title": "Vipareeta Raja yogas (R4 §4 #7-8)",
+  "rules": [
+    {
+      "id": "harsha.pd",
+      "family": "harsha",
+      "name": "Harsha (Vipareeta Raja)",
+      "category": "vipareeta",
+      "nature": "auspicious",
+      "variant": "pd",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 6.63 (PD 6.57-69: 12 bhava-lord-in-dusthana yogas)",
+          "status": "exact sloka wording of the definition UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #7-8; docs/10 'Harsha/Sarala/Vimala: PD'",
+      "unverified": [
+        "The exact PD 6.57 definition of Harsha/Sarala/Vimala (R4 §7 #13)"
+      ],
+      "notes": "Also covers the popular VRY-UK form (Uttara Kalamrita IV.22 per Wikipedia): a 6th, 8th or 12th lord placed in 6, 8 or 12.",
+      "let": {
+        "H": 6
+      },
+      "participants": [
+        {
+          "lord_of": "$H"
+        }
+      ],
+      "when": {
+        "in_house": {
+          "planet": {
+            "lord_of": "$H"
+          },
+          "houses": "dusthana",
+          "from": "Lagna"
+        }
+      }
+    },
+    {
+      "id": "harsha.bvr",
+      "family": "harsha",
+      "name": "Harsha (Raman: lord in its own house)",
+      "category": "vipareeta",
+      "nature": "auspicious",
+      "variant": "bvr",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BVR-300 #105 per PyJHora",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #8 V-BVR",
+      "unverified": [
+        "BVR-300's 'own house only' version (R4 §7 #13)"
+      ],
+      "let": {
+        "H": 6
+      },
+      "participants": [
+        {
+          "lord_of": "$H"
+        }
+      ],
+      "when": {
+        "in_house": {
+          "planet": {
+            "lord_of": "$H"
+          },
+          "houses": [
+            "$H"
+          ],
+          "from": "Lagna"
+        }
+      }
+    },
+    {
+      "id": "sarala.pd",
+      "family": "sarala",
+      "name": "Sarala (Vipareeta Raja)",
+      "category": "vipareeta",
+      "nature": "auspicious",
+      "variant": "pd",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 6.65 (PD 6.57-69: 12 bhava-lord-in-dusthana yogas)",
+          "status": "exact sloka wording of the definition UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #7-8; docs/10 'Harsha/Sarala/Vimala: PD'",
+      "unverified": [
+        "The exact PD 6.57 definition of Harsha/Sarala/Vimala (R4 §7 #13)"
+      ],
+      "notes": "Also covers the popular VRY-UK form (Uttara Kalamrita IV.22 per Wikipedia): a 6th, 8th or 12th lord placed in 6, 8 or 12.",
+      "let": {
+        "H": 8
+      },
+      "participants": [
+        {
+          "lord_of": "$H"
+        }
+      ],
+      "when": {
+        "in_house": {
+          "planet": {
+            "lord_of": "$H"
+          },
+          "houses": "dusthana",
+          "from": "Lagna"
+        }
+      }
+    },
+    {
+      "id": "sarala.bvr",
+      "family": "sarala",
+      "name": "Sarala (Raman: lord in its own house)",
+      "category": "vipareeta",
+      "nature": "auspicious",
+      "variant": "bvr",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BVR-300 #106 per PyJHora",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #8 V-BVR",
+      "unverified": [
+        "BVR-300's 'own house only' version (R4 §7 #13)"
+      ],
+      "let": {
+        "H": 8
+      },
+      "participants": [
+        {
+          "lord_of": "$H"
+        }
+      ],
+      "when": {
+        "in_house": {
+          "planet": {
+            "lord_of": "$H"
+          },
+          "houses": [
+            "$H"
+          ],
+          "from": "Lagna"
+        }
+      }
+    },
+    {
+      "id": "vimala.pd",
+      "family": "vimala",
+      "name": "Vimala (Vipareeta Raja)",
+      "category": "vipareeta",
+      "nature": "auspicious",
+      "variant": "pd",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 6.69 (PD 6.57-69: 12 bhava-lord-in-dusthana yogas)",
+          "status": "exact sloka wording of the definition UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #7-8; docs/10 'Harsha/Sarala/Vimala: PD'",
+      "unverified": [
+        "The exact PD 6.57 definition of Harsha/Sarala/Vimala (R4 §7 #13)"
+      ],
+      "notes": "Also covers the popular VRY-UK form (Uttara Kalamrita IV.22 per Wikipedia): a 6th, 8th or 12th lord placed in 6, 8 or 12.",
+      "let": {
+        "H": 12
+      },
+      "participants": [
+        {
+          "lord_of": "$H"
+        }
+      ],
+      "when": {
+        "in_house": {
+          "planet": {
+            "lord_of": "$H"
+          },
+          "houses": "dusthana",
+          "from": "Lagna"
+        }
+      }
+    },
+    {
+      "id": "vimala.bvr",
+      "family": "vimala",
+      "name": "Vimala (Raman: lord in its own house)",
+      "category": "vipareeta",
+      "nature": "auspicious",
+      "variant": "bvr",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BVR-300 #107 per PyJHora",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #8 V-BVR",
+      "unverified": [
+        "BVR-300's 'own house only' version (R4 §7 #13)"
+      ],
+      "let": {
+        "H": 12
+      },
+      "participants": [
+        {
+          "lord_of": "$H"
+        }
+      ],
+      "when": {
+        "in_house": {
+          "planet": {
+            "lord_of": "$H"
+          },
+          "houses": [
+            "$H"
+          ],
+          "from": "Lagna"
+        }
+      }
+    },
+    {
+      "id": "vipareeta_raja.bphs",
+      "family": "vipareeta_raja",
+      "name": "Vipareeta Raja (BPHS reading)",
+      "instance_name": "Vipareeta Raja (BPHS reading, lord of {h})",
+      "category": "vipareeta",
+      "nature": "auspicious",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BPHS-S 39.19-20, 28"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #7 VRY-BPHS",
+      "notes": "Per dusthana lord: debilitated, in an enemy sign or combust; aspecting the Lagna; with the Lagna lord in its own or exaltation sign.",
+      "for_each": [
+        {
+          "var": "h",
+          "in": [
+            6,
+            8,
+            12
+          ]
+        }
+      ],
+      "participants": [
+        {
+          "lord_of": "$h"
+        },
+        {
+          "lord_of": 1
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "label": "dusthana lord debilitated, in an enemy sign or combust",
+            "any": [
+              {
+                "sign_dignity": {
+                  "planet": {
+                    "lord_of": "$h"
+                  },
+                  "in": [
+                    "debilitation"
+                  ]
+                }
+              },
+              {
+                "dignity_in": {
+                  "planet": {
+                    "lord_of": "$h"
+                  },
+                  "states": [
+                    "enemy",
+                    "great_enemy"
+                  ]
+                }
+              },
+              {
+                "combust": {
+                  "planet": {
+                    "lord_of": "$h"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "aspects_house": {
+              "by": {
+                "lord_of": "$h"
+              },
+              "house": 1,
+              "from": "Lagna"
+            }
+          },
+          {
+            "sign_dignity": {
+              "planet": {
+                "lord_of": 1
+              },
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

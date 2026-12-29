@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "title": "Parivartana (sign exchange) yogas, R4 §4 #14",
+  "rules": [
+    {
+      "id": "parivartana.maha",
+      "family": "parivartana",
+      "name": "Maha Parivartana",
+      "instance_name": "Maha Parivartana (lords of {h1} and {h2})",
+      "category": "parivartana",
+      "nature": "auspicious",
+      "variant": "maha",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 6.32-34 (28 Maha exchanges)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #14",
+      "for_each": [
+        {
+          "var": "h1",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "var": "h2",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "where": {
+        "all": [
+          {
+            "lt": {
+              "a": "$h1",
+              "b": "$h2"
+            }
+          },
+          {
+            "distinct": [
+              {
+                "lord_of": "$h1"
+              },
+              {
+                "lord_of": "$h2"
+              }
+            ]
+          },
+          {
+            "value_in": {
+              "value": "$h1",
+              "in": [
+                1,
+                2,
+                4,
+                5,
+                7,
+                9,
+                10,
+                11
+              ]
+            }
+          },
+          {
+            "value_in": {
+              "value": "$h2",
+              "in": [
+                1,
+                2,
+                4,
+                5,
+                7,
+                9,
+                10,
+                11
+              ]
+            }
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$h1"
+        },
+        {
+          "lord_of": "$h2"
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$h1"
+              },
+              "houses": [
+                "$h2"
+              ],
+              "from": "Lagna"
+            }
+          },
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$h2"
+              },
+              "houses": [
+                "$h1"
+              ],
+              "from": "Lagna"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "parivartana.khala",
+      "family": "parivartana",
+      "name": "Khala Parivartana",
+      "instance_name": "Khala Parivartana (lords of {h1} and {h2})",
+      "category": "parivartana",
+      "nature": "mixed",
+      "variant": "khala",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 6.32-34 (8 Khala exchanges)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #14",
+      "for_each": [
+        {
+          "var": "h1",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "var": "h2",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "where": {
+        "all": [
+          {
+            "lt": {
+              "a": "$h1",
+              "b": "$h2"
+            }
+          },
+          {
+            "distinct": [
+              {
+                "lord_of": "$h1"
+              },
+              {
+                "lord_of": "$h2"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "value_in": {
+                      "value": "$h1",
+                      "in": [
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "value_in": {
+                      "value": "$h2",
+                      "in": [
+                        1,
+                        2,
+                        4,
+                        5,
+                        7,
+                        9,
+                        10,
+                        11
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "value_in": {
+                      "value": "$h2",
+                      "in": [
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "value_in": {
+                      "value": "$h1",
+                      "in": [
+                        1,
+                        2,
+                        4,
+                        5,
+                        7,
+                        9,
+                        10,
+                        11
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$h1"
+        },
+        {
+          "lord_of": "$h2"
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$h1"
+              },
+              "houses": [
+                "$h2"
+              ],
+              "from": "Lagna"
+            }
+          },
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$h2"
+              },
+              "houses": [
+                "$h1"
+              ],
+              "from": "Lagna"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "parivartana.dainya",
+      "family": "parivartana",
+      "name": "Dainya Parivartana",
+      "instance_name": "Dainya Parivartana (lords of {h1} and {h2})",
+      "category": "parivartana",
+      "nature": "adverse",
+      "variant": "dainya",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PD 6.32-34 (30 Dainya exchanges)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #14",
+      "for_each": [
+        {
+          "var": "h1",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "var": "h2",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "where": {
+        "all": [
+          {
+            "lt": {
+              "a": "$h1",
+              "b": "$h2"
+            }
+          },
+          {
+            "distinct": [
+              {
+                "lord_of": "$h1"
+              },
+              {
+                "lord_of": "$h2"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "value_in": {
+                  "value": "$h1",
+                  "in": "dusthana"
+                }
+              },
+              {
+                "value_in": {
+                  "value": "$h2",
+                  "in": "dusthana"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$h1"
+        },
+        {
+          "lord_of": "$h2"
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$h1"
+              },
+              "houses": [
+                "$h2"
+              ],
+              "from": "Lagna"
+            }
+          },
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$h2"
+              },
+              "houses": [
+                "$h1"
+              ],
+              "from": "Lagna"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "parivartana.dusthana_vry",
+      "family": "parivartana",
+      "name": "Exchange between dusthana lords (Vipareeta reading)",
+      "instance_name": "Exchange between lords of {h1} and {h2} (Vipareeta reading)",
+      "category": "vipareeta",
+      "nature": "auspicious",
+      "variant": "uttara_kalamrita",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Uttara Kalamrita IV.22 (per Wikipedia)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #14",
+      "unverified": [
+        "Uttara Kalamrita IV.22 not read directly (R4 §4 #7, #14)"
+      ],
+      "notes": "Same exchanges as the Dainya pairs (6,8), (6,12), (8,12), read as good.",
+      "for_each": [
+        {
+          "var": "h1",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "var": "h2",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "where": {
+        "all": [
+          {
+            "lt": {
+              "a": "$h1",
+              "b": "$h2"
+            }
+          },
+          {
+            "distinct": [
+              {
+                "lord_of": "$h1"
+              },
+              {
+                "lord_of": "$h2"
+              }
+            ]
+          },
+          {
+            "value_in": {
+              "value": "$h1",
+              "in": "dusthana"
+            }
+          },
+          {
+            "value_in": {
+              "value": "$h2",
+              "in": "dusthana"
+            }
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$h1"
+        },
+        {
+          "lord_of": "$h2"
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$h1"
+              },
+              "houses": [
+                "$h2"
+              ],
+              "from": "Lagna"
+            }
+          },
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$h2"
+              },
+              "houses": [
+                "$h1"
+              ],
+              "from": "Lagna"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "schema_version": 1,
+  "title": "Yogas reckoned from the Moon (R4 §4 #2, #3, #10-12)",
+  "rules": [
+    {
+      "id": "gaja_kesari.bphs",
+      "family": "gaja_kesari",
+      "name": "Gaja Kesari",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 36.3-4"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #2",
+      "notes": "'Enemy sign' uses the compound (panchadha) relation to the sign lord (DignityState enemy or great_enemy). Benefics: see facts module.",
+      "participants": [
+        "Jupiter",
+        "Moon"
+      ],
+      "when": {
+        "all": [
+          {
+            "label": "Jupiter in a kendra from the Moon or the Lagna",
+            "any": [
+              {
+                "in_house": {
+                  "planet": "Jupiter",
+                  "houses": "kendra",
+                  "from": "Moon"
+                }
+              },
+              {
+                "in_house": {
+                  "planet": "Jupiter",
+                  "houses": "kendra",
+                  "from": "Lagna"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Jupiter conjunct or aspected by a natural benefic",
+            "any": [
+              {
+                "conjunct": {
+                  "a": "Jupiter",
+                  "b": "natural_benefics"
+                }
+              },
+              {
+                "aspects": {
+                  "by": "natural_benefics",
+                  "to": "Jupiter"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "sign_dignity": {
+                "planet": "Jupiter",
+                "in": [
+                  "debilitation"
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "combust": {
+                "planet": "Jupiter"
+              }
+            }
+          },
+          {
+            "not": {
+              "dignity_in": {
+                "planet": "Jupiter",
+                "states": [
+                  "enemy",
+                  "great_enemy"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaja_kesari.bvr",
+      "family": "gaja_kesari",
+      "name": "Gaja Kesari (Raman)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "bvr",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BVR-300 #1",
+          "status": "secondary (via PyJHora docstrings)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #2 V-BVR",
+      "participants": [
+        "Jupiter",
+        "Moon"
+      ],
+      "when": {
+        "all": [
+          {
+            "in_house": {
+              "planet": "Jupiter",
+              "houses": "kendra",
+              "from": "Moon"
+            }
+          },
+          {
+            "label": "Jupiter conjunct or aspected by a natural benefic",
+            "any": [
+              {
+                "conjunct": {
+                  "a": "Jupiter",
+                  "b": "natural_benefics"
+                }
+              },
+              {
+                "aspects": {
+                  "by": "natural_benefics",
+                  "to": "Jupiter"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "sign_dignity": {
+                "planet": "Jupiter",
+                "in": [
+                  "debilitation"
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "combust": {
+                "planet": "Jupiter"
+              }
+            }
+          },
+          {
+            "not": {
+              "dignity_in": {
+                "planet": "Jupiter",
+                "states": [
+                  "enemy",
+                  "great_enemy"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaja_kesari.simple",
+      "family": "gaja_kesari",
+      "name": "Gaja Kesari (simple)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "simple",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Common software (research note R4 §4 #2 V-simple)"
+        },
+        {
+          "citation": "PD 6.14 'Kesari': Moon in a kendra from Jupiter (geometrically the same)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #2 V-simple, V-PD",
+      "participants": [
+        "Jupiter",
+        "Moon"
+      ],
+      "when": {
+        "in_house": {
+          "planet": "Jupiter",
+          "houses": "kendra",
+          "from": "Moon"
+        }
+      }
+    },
+    {
+      "id": "chandra_mangala.conjunction",
+      "family": "chandra_mangala",
+      "name": "Chandra-Mangala",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "conjunction",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BVR-300 #6 per PyJHora; not found in BPHS-S 36-41 or PD 6",
+          "status": "classical source UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #3",
+      "unverified": [
+        "Classical source for Chandra-Mangala (R4 §7 #12)"
+      ],
+      "participants": [
+        "Moon",
+        "Mars"
+      ],
+      "when": {
+        "conjunct": {
+          "a": "Moon",
+          "b": "Mars"
+        }
+      }
+    },
+    {
+      "id": "chandra_mangala.mutual_aspect",
+      "family": "chandra_mangala",
+      "name": "Chandra-Mangala (mutual aspect)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "mutual_aspect",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BVR-300 #6 per PyJHora (variant: mutual 7th-house aspect)",
+          "status": "classical source UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #3 V",
+      "unverified": [
+        "Classical source for Chandra-Mangala (R4 §7 #12)"
+      ],
+      "participants": [
+        "Moon",
+        "Mars"
+      ],
+      "when": {
+        "mutual_aspect": {
+          "a": "Moon",
+          "b": "Mars"
+        }
+      }
+    },
+    {
+      "id": "kemadruma.basic",
+      "family": "kemadruma",
+      "name": "Kemadruma",
+      "category": "chandra",
+      "nature": "adverse",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.11-13"
+        },
+        {
+          "citation": "PD 6.5-7"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #10",
+      "unverified": [
+        "Whether the Sun counts for the 'conjunct the Moon' and 'kendra from Lagna' conditions is not stated in the note; the Sun is excluded throughout"
+      ],
+      "notes": "Base condition: no graha (Sun and nodes excluded) in the 2nd or 12th from the Moon. The other two BPHS-S conditions are reported as cancellations, so the base condition and what cancels it stay separate (R4 §5 item 5).",
+      "participants": [
+        "Moon"
+      ],
+      "when": {
+        "forall": {
+          "var": "X",
+          "in": "tara_grahas",
+          "where": {
+            "not": {
+              "in_house": {
+                "planet": "$X",
+                "houses": [
+                  2,
+                  12
+                ],
+                "from": "Moon"
+              }
+            }
+          }
+        }
+      },
+      "modifiers": [
+        {
+          "id": "kemadruma.cancel.planet_conjunct_moon",
+          "name": "A graha conjunct the Moon",
+          "effect": "cancels",
+          "tradition": "classical",
+          "default": true,
+          "sources": [
+            {
+              "citation": "BPHS-S 37.11-13"
+            }
+          ],
+          "when": {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas",
+              "where": {
+                "conjunct": {
+                  "a": "$X",
+                  "b": "Moon"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "kemadruma.cancel.kendra_from_lagna_occupied",
+          "name": "A graha in a kendra from the Lagna",
+          "effect": "cancels",
+          "tradition": "classical",
+          "default": true,
+          "sources": [
+            {
+              "citation": "BPHS-S 37.11-13 (BPHS-S reading)"
+            }
+          ],
+          "when": {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas",
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": "kendra",
+                  "from": "Lagna"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "kemadruma.cancel.kendra_from_moon_occupied",
+          "name": "A graha in a kendra from the Moon ('some hold')",
+          "effect": "cancels",
+          "tradition": "classical",
+          "default": false,
+          "sources": [
+            {
+              "citation": "PD 6.5 ('some hold')"
+            }
+          ],
+          "when": {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas",
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": "kendra",
+                  "from": "Moon"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kemadruma.bvr",
+      "family": "kemadruma",
+      "name": "Kemadruma (Raman)",
+      "category": "chandra",
+      "nature": "adverse",
+      "variant": "bvr",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BVR-5 per PyJHora",
+          "status": "secondary"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #10 V-BVR-5",
+      "participants": [
+        "Moon"
+      ],
+      "when": {
+        "all": [
+          {
+            "label": "nothing except the Sun in houses 1, 2, 12 from the Moon",
+            "forall": {
+              "var": "X",
+              "in": "tara_grahas",
+              "where": {
+                "not": {
+                  "in_house": {
+                    "planet": "$X",
+                    "houses": [
+                      1,
+                      2,
+                      12
+                    ],
+                    "from": "Moon"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "label": "nothing except the Moon in a kendra from the Lagna",
+            "forall": {
+              "var": "X",
+              "in": [
+                "Sun",
+                "Mars",
+                "Mercury",
+                "Jupiter",
+                "Venus",
+                "Saturn"
+              ],
+              "where": {
+                "not": {
+                  "in_house": {
+                    "planet": "$X",
+                    "houses": "kendra",
+                    "from": "Lagna"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunapha.bphs",
+      "family": "sunapha",
+      "name": "Sunapha",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.7-10"
+        },
+        {
+          "citation": "PD 6.5-7"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #11",
+      "unverified": [
+        "Only Mars..Saturn count: inferred from the 31 combinations recalled from Saravali/BPHS (R4 §4 header, UNVERIFIED)"
+      ],
+      "notes": "Machine definition as in the note: at least one graha in the 2nd from the Moon, whether or not the other side is also occupied (then Durudhara also applies).",
+      "participants": [
+        "Moon",
+        {
+          "occupants": {
+            "houses": [
+              2
+            ],
+            "from": "Moon",
+            "in": "tara_grahas"
+          }
+        }
+      ],
+      "when": {
+        "exists": {
+          "var": "X",
+          "in": "tara_grahas",
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                2
+              ],
+              "from": "Moon"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sunapha.with_nodes",
+      "family": "sunapha",
+      "name": "Sunapha (nodes included)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "with_nodes",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.7-10"
+        },
+        {
+          "citation": "PD 6.5-7"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #11",
+      "unverified": [
+        "Only Mars..Saturn count: inferred from the 31 combinations recalled from Saravali/BPHS (R4 §4 header, UNVERIFIED)",
+        "Including the nodes is non-classical (R4 §4 #11 V)"
+      ],
+      "notes": "Machine definition as in the note: at least one graha in the 2nd from the Moon, whether or not the other side is also occupied (then Durudhara also applies).",
+      "participants": [
+        "Moon",
+        {
+          "occupants": {
+            "houses": [
+              2
+            ],
+            "from": "Moon",
+            "in": "tara_grahas_and_nodes"
+          }
+        }
+      ],
+      "when": {
+        "exists": {
+          "var": "X",
+          "in": "tara_grahas_and_nodes",
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                2
+              ],
+              "from": "Moon"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "anapha.bphs",
+      "family": "anapha",
+      "name": "Anapha",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.7-10"
+        },
+        {
+          "citation": "PD 6.5-7"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #11",
+      "unverified": [
+        "Only Mars..Saturn count: inferred from the 31 combinations recalled from Saravali/BPHS (R4 §4 header, UNVERIFIED)"
+      ],
+      "notes": "Machine definition as in the note: at least one graha in the 12th from the Moon, whether or not the other side is also occupied (then Durudhara also applies).",
+      "participants": [
+        "Moon",
+        {
+          "occupants": {
+            "houses": [
+              12
+            ],
+            "from": "Moon",
+            "in": "tara_grahas"
+          }
+        }
+      ],
+      "when": {
+        "exists": {
+          "var": "X",
+          "in": "tara_grahas",
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                12
+              ],
+              "from": "Moon"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "anapha.with_nodes",
+      "family": "anapha",
+      "name": "Anapha (nodes included)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "with_nodes",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.7-10"
+        },
+        {
+          "citation": "PD 6.5-7"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #11",
+      "unverified": [
+        "Only Mars..Saturn count: inferred from the 31 combinations recalled from Saravali/BPHS (R4 §4 header, UNVERIFIED)",
+        "Including the nodes is non-classical (R4 §4 #11 V)"
+      ],
+      "notes": "Machine definition as in the note: at least one graha in the 12th from the Moon, whether or not the other side is also occupied (then Durudhara also applies).",
+      "participants": [
+        "Moon",
+        {
+          "occupants": {
+            "houses": [
+              12
+            ],
+            "from": "Moon",
+            "in": "tara_grahas_and_nodes"
+          }
+        }
+      ],
+      "when": {
+        "exists": {
+          "var": "X",
+          "in": "tara_grahas_and_nodes",
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                12
+              ],
+              "from": "Moon"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "durudhara.bphs",
+      "family": "durudhara",
+      "name": "Durudhara",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.7-10"
+        },
+        {
+          "citation": "PD 6.5-7"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #11",
+      "unverified": [
+        "Only Mars..Saturn count (R4 §4 header, UNVERIFIED)"
+      ],
+      "participants": [
+        "Moon",
+        {
+          "occupants": {
+            "houses": [
+              2,
+              12
+            ],
+            "from": "Moon",
+            "in": "tara_grahas"
+          }
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas",
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    2
+                  ],
+                  "from": "Moon"
+                }
+              }
+            }
+          },
+          {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas",
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    12
+                  ],
+                  "from": "Moon"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "durudhara.with_nodes",
+      "family": "durudhara",
+      "name": "Durudhara (nodes included)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "with_nodes",
+      "tradition": "modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.7-10"
+        },
+        {
+          "citation": "PD 6.5-7"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #11",
+      "unverified": [
+        "Only Mars..Saturn count (R4 §4 header, UNVERIFIED)",
+        "Including the nodes is non-classical (R4 §4 #11 V)"
+      ],
+      "participants": [
+        "Moon",
+        {
+          "occupants": {
+            "houses": [
+              2,
+              12
+            ],
+            "from": "Moon",
+            "in": "tara_grahas_and_nodes"
+          }
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas_and_nodes",
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    2
+                  ],
+                  "from": "Moon"
+                }
+              }
+            }
+          },
+          {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas_and_nodes",
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    12
+                  ],
+                  "from": "Moon"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "adhi.moon",
+      "family": "adhi",
+      "name": "Adhi (from the Moon)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "moon",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.5"
+        },
+        {
+          "citation": "PD 6.42-43"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #12",
+      "unverified": [
+        "Whether all three houses must be occupied (R4 §7 #16)",
+        "Reading of the note's definition: every one of Mercury, Jupiter, Venus is in the 6th, 7th or 8th from the Moon"
+      ],
+      "participants": [
+        "Moon",
+        {
+          "occupants": {
+            "houses": [
+              6,
+              7,
+              8
+            ],
+            "from": "Moon",
+            "in": [
+              "Mercury",
+              "Jupiter",
+              "Venus"
+            ]
+          }
+        }
+      ],
+      "when": {
+        "forall": {
+          "var": "X",
+          "in": [
+            "Mercury",
+            "Jupiter",
+            "Venus"
+          ],
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                6,
+                7,
+                8
+              ],
+              "from": "Moon"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "adhi.strict",
+      "family": "adhi",
+      "name": "Adhi (strict: 6, 7, 8 all occupied)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "strict",
+      "tradition": "classical",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BPHS-S 37.5"
+        },
+        {
+          "citation": "PD 6.42-43"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #12 V-strict",
+      "unverified": [
+        "Whether all three houses must be occupied (R4 §7 #16)"
+      ],
+      "participants": [
+        "Moon",
+        {
+          "occupants": {
+            "houses": [
+              6,
+              7,
+              8
+            ],
+            "from": "Moon",
+            "in": [
+              "Mercury",
+              "Jupiter",
+              "Venus"
+            ]
+          }
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "exists": {
+              "var": "X",
+              "in": [
+                "Mercury",
+                "Jupiter",
+                "Venus"
+              ],
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    6
+                  ],
+                  "from": "Moon"
+                }
+              }
+            }
+          },
+          {
+            "exists": {
+              "var": "X",
+              "in": [
+                "Mercury",
+                "Jupiter",
+                "Venus"
+              ],
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    7
+                  ],
+                  "from": "Moon"
+                }
+              }
+            }
+          },
+          {
+            "exists": {
+              "var": "X",
+              "in": [
+                "Mercury",
+                "Jupiter",
+                "Venus"
+              ],
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    8
+                  ],
+                  "from": "Moon"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "adhi.lagna",
+      "family": "adhi",
+      "name": "Adhi (from the Lagna)",
+      "category": "chandra",
+      "nature": "auspicious",
+      "variant": "lagna",
+      "tradition": "classical",
+      "default": false,
+      "sources": [
+        {
+          "citation": "PD 6.42-43 (from the Moon or Lagna)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #12 V-PD",
+      "unverified": [
+        "Whether all three houses must be occupied (R4 §7 #16)"
+      ],
+      "participants": [
+        {
+          "occupants": {
+            "houses": [
+              6,
+              7,
+              8
+            ],
+            "from": "Lagna",
+            "in": [
+              "Mercury",
+              "Jupiter",
+              "Venus"
+            ]
+          }
+        }
+      ],
+      "when": {
+        "forall": {
+          "var": "X",
+          "in": [
+            "Mercury",
+            "Jupiter",
+            "Venus"
+          ],
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                6,
+                7,
+                8
+              ],
+              "from": "Lagna"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

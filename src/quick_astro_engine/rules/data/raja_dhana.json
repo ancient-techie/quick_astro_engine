@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "title": "Raja, Dhana and Lakshmi yogas (R4 §4 #5, #6, #13)",
+  "modifier_sets": {
+    "raja_exclusions": [
+      {
+        "id": "raja_yoga.exclude.lord_owns_dusthana",
+        "name": "A participating lord also owns a dusthana (6, 8, 12)",
+        "effect": "cancels",
+        "tradition": "classical",
+        "default": true,
+        "sources": [
+          {
+            "citation": "BPHS-S 34.15 ('implement as an exclusion flag', R4 §4 #5)"
+          }
+        ],
+        "unverified": [
+          "BPHS verse numbers need checking against a clean printed copy (R4 §7 #1)"
+        ],
+        "when": {
+          "any": [
+            {
+              "owns_house": {
+                "planet": {
+                  "lord_of": "$hk"
+                },
+                "houses": "dusthana"
+              }
+            },
+            {
+              "owns_house": {
+                "planet": {
+                  "lord_of": "$ht"
+                },
+                "houses": "dusthana"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "raja_yoga.conjunction",
+      "family": "raja_yoga",
+      "name": "Raja yoga (kendra and trikona lords conjunct)",
+      "instance_name": "Raja yoga (lords of {hk} and {ht} conjunct)",
+      "category": "raja",
+      "nature": "auspicious",
+      "variant": "conjunction",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 34.11-13, 34.15, 40.28"
+        },
+        {
+          "citation": "PD 6.37 (9th + 10th lords conjunct in a good house)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #5 (a)",
+      "for_each": [
+        {
+          "var": "hk",
+          "in": [
+            1,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "var": "ht",
+          "in": [
+            1,
+            5,
+            9
+          ]
+        }
+      ],
+      "where": {
+        "distinct": [
+          {
+            "lord_of": "$hk"
+          },
+          {
+            "lord_of": "$ht"
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$hk"
+        },
+        {
+          "lord_of": "$ht"
+        }
+      ],
+      "when": {
+        "conjunct": {
+          "a": {
+            "lord_of": "$hk"
+          },
+          "b": {
+            "lord_of": "$ht"
+          }
+        }
+      },
+      "modifiers": [
+        {
+          "use": "raja_exclusions"
+        }
+      ],
+      "notes": "Kendra lords of {1,4,7,10} with trikona lords of {1,5,9}; the Lagna lord counts on both sides (house 1 is both). Instances naming the same two planets are merged. Exclusion BPHS-S 34.15 is a cancellation modifier."
+    },
+    {
+      "id": "raja_yoga.mutual_aspect",
+      "family": "raja_yoga",
+      "name": "Raja yoga (kendra and trikona lords in mutual aspect)",
+      "instance_name": "Raja yoga (lords of {hk} and {ht} in mutual aspect)",
+      "category": "raja",
+      "nature": "auspicious",
+      "variant": "mutual_aspect",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 34.11-13, 34.15, 40.28"
+        },
+        {
+          "citation": "PD 6.37 (9th + 10th lords conjunct in a good house)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #5 (b)",
+      "for_each": [
+        {
+          "var": "hk",
+          "in": [
+            1,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "var": "ht",
+          "in": [
+            1,
+            5,
+            9
+          ]
+        }
+      ],
+      "where": {
+        "distinct": [
+          {
+            "lord_of": "$hk"
+          },
+          {
+            "lord_of": "$ht"
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$hk"
+        },
+        {
+          "lord_of": "$ht"
+        }
+      ],
+      "when": {
+        "mutual_aspect": {
+          "a": {
+            "lord_of": "$hk"
+          },
+          "b": {
+            "lord_of": "$ht"
+          }
+        }
+      },
+      "modifiers": [
+        {
+          "use": "raja_exclusions"
+        }
+      ],
+      "notes": "Kendra lords of {1,4,7,10} with trikona lords of {1,5,9}; the Lagna lord counts on both sides (house 1 is both). Instances naming the same two planets are merged. Exclusion BPHS-S 34.15 is a cancellation modifier."
+    },
+    {
+      "id": "raja_yoga.exchange",
+      "family": "raja_yoga",
+      "name": "Raja yoga (kendra and trikona lords exchange signs)",
+      "instance_name": "Raja yoga (lords of {hk} and {ht} exchange signs)",
+      "category": "raja",
+      "nature": "auspicious",
+      "variant": "exchange",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 34.11-13, 34.15, 40.28"
+        },
+        {
+          "citation": "PD 6.37 (9th + 10th lords conjunct in a good house)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #5 (c)",
+      "for_each": [
+        {
+          "var": "hk",
+          "in": [
+            1,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "var": "ht",
+          "in": [
+            1,
+            5,
+            9
+          ]
+        }
+      ],
+      "where": {
+        "distinct": [
+          {
+            "lord_of": "$hk"
+          },
+          {
+            "lord_of": "$ht"
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$hk"
+        },
+        {
+          "lord_of": "$ht"
+        }
+      ],
+      "when": {
+        "exchange": {
+          "a": {
+            "lord_of": "$hk"
+          },
+          "b": {
+            "lord_of": "$ht"
+          }
+        }
+      },
+      "modifiers": [
+        {
+          "use": "raja_exclusions"
+        }
+      ],
+      "notes": "Kendra lords of {1,4,7,10} with trikona lords of {1,5,9}; the Lagna lord counts on both sides (house 1 is both). Instances naming the same two planets are merged. Exclusion BPHS-S 34.15 is a cancellation modifier."
+    },
+    {
+      "id": "raja_yoga.placement",
+      "family": "raja_yoga",
+      "name": "Raja yoga (kendra lord in a trikona or trikona lord in a kendra)",
+      "instance_name": "Raja yoga (lords of {hk} and {ht}: placement)",
+      "category": "raja",
+      "nature": "auspicious",
+      "variant": "placement",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 34.11"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #5 (d)",
+      "for_each": [
+        {
+          "var": "hk",
+          "in": [
+            1,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "var": "ht",
+          "in": [
+            1,
+            5,
+            9
+          ]
+        }
+      ],
+      "where": {
+        "distinct": [
+          {
+            "lord_of": "$hk"
+          },
+          {
+            "lord_of": "$ht"
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$hk"
+        },
+        {
+          "lord_of": "$ht"
+        }
+      ],
+      "when": {
+        "any": [
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$hk"
+              },
+              "houses": "trikona",
+              "from": "Lagna"
+            }
+          },
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": "$ht"
+              },
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "raja_exclusions"
+        }
+      ],
+      "notes": "Kendra lords of {1,4,7,10} with trikona lords of {1,5,9}; the Lagna lord counts on both sides (house 1 is both). Instances naming the same two planets are merged. Exclusion BPHS-S 34.15 is a cancellation modifier."
+    },
+    {
+      "id": "dhana_yoga.conjunction",
+      "family": "dhana_yoga",
+      "name": "Dhana yoga (lords conjunct)",
+      "instance_name": "Dhana yoga (lords of {h1} and {h2} conjunct)",
+      "category": "dhana",
+      "nature": "auspicious",
+      "variant": "conjunction",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PVR/Raman-style default; partly classical: BPHS-S 41 (41.16 concerns 5th/9th lords)",
+          "status": "UNVERIFIED as exact BPHS wording"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #6",
+      "unverified": [
+        "The exact BPHS wording for Dhana Yoga as lord-pair combinations (R4 §7 #15)"
+      ],
+      "for_each": [
+        {
+          "var": "h1",
+          "in": [
+            1,
+            2,
+            5,
+            9,
+            11
+          ]
+        },
+        {
+          "var": "h2",
+          "in": [
+            1,
+            2,
+            5,
+            9,
+            11
+          ]
+        }
+      ],
+      "where": {
+        "all": [
+          {
+            "lt": {
+              "a": "$h1",
+              "b": "$h2"
+            }
+          },
+          {
+            "distinct": [
+              {
+                "lord_of": "$h1"
+              },
+              {
+                "lord_of": "$h2"
+              }
+            ]
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$h1"
+        },
+        {
+          "lord_of": "$h2"
+        }
+      ],
+      "when": {
+        "conjunct": {
+          "a": {
+            "lord_of": "$h1"
+          },
+          "b": {
+            "lord_of": "$h2"
+          }
+        }
+      }
+    },
+    {
+      "id": "dhana_yoga.mutual_aspect",
+      "family": "dhana_yoga",
+      "name": "Dhana yoga (lords in mutual aspect)",
+      "instance_name": "Dhana yoga (lords of {h1} and {h2} in mutual aspect)",
+      "category": "dhana",
+      "nature": "auspicious",
+      "variant": "mutual_aspect",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PVR/Raman-style default; partly classical: BPHS-S 41 (41.16 concerns 5th/9th lords)",
+          "status": "UNVERIFIED as exact BPHS wording"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #6",
+      "unverified": [
+        "The exact BPHS wording for Dhana Yoga as lord-pair combinations (R4 §7 #15)"
+      ],
+      "for_each": [
+        {
+          "var": "h1",
+          "in": [
+            1,
+            2,
+            5,
+            9,
+            11
+          ]
+        },
+        {
+          "var": "h2",
+          "in": [
+            1,
+            2,
+            5,
+            9,
+            11
+          ]
+        }
+      ],
+      "where": {
+        "all": [
+          {
+            "lt": {
+              "a": "$h1",
+              "b": "$h2"
+            }
+          },
+          {
+            "distinct": [
+              {
+                "lord_of": "$h1"
+              },
+              {
+                "lord_of": "$h2"
+              }
+            ]
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$h1"
+        },
+        {
+          "lord_of": "$h2"
+        }
+      ],
+      "when": {
+        "mutual_aspect": {
+          "a": {
+            "lord_of": "$h1"
+          },
+          "b": {
+            "lord_of": "$h2"
+          }
+        }
+      }
+    },
+    {
+      "id": "dhana_yoga.exchange",
+      "family": "dhana_yoga",
+      "name": "Dhana yoga (lords exchange signs)",
+      "instance_name": "Dhana yoga (lords of {h1} and {h2} exchange signs)",
+      "category": "dhana",
+      "nature": "auspicious",
+      "variant": "exchange",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "PVR/Raman-style default; partly classical: BPHS-S 41 (41.16 concerns 5th/9th lords)",
+          "status": "UNVERIFIED as exact BPHS wording"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #6",
+      "unverified": [
+        "The exact BPHS wording for Dhana Yoga as lord-pair combinations (R4 §7 #15)"
+      ],
+      "for_each": [
+        {
+          "var": "h1",
+          "in": [
+            1,
+            2,
+            5,
+            9,
+            11
+          ]
+        },
+        {
+          "var": "h2",
+          "in": [
+            1,
+            2,
+            5,
+            9,
+            11
+          ]
+        }
+      ],
+      "where": {
+        "all": [
+          {
+            "lt": {
+              "a": "$h1",
+              "b": "$h2"
+            }
+          },
+          {
+            "distinct": [
+              {
+                "lord_of": "$h1"
+              },
+              {
+                "lord_of": "$h2"
+              }
+            ]
+          }
+        ]
+      },
+      "participants": [
+        {
+          "lord_of": "$h1"
+        },
+        {
+          "lord_of": "$h2"
+        }
+      ],
+      "when": {
+        "exchange": {
+          "a": {
+            "lord_of": "$h1"
+          },
+          "b": {
+            "lord_of": "$h2"
+          }
+        }
+      }
+    },
+    {
+      "id": "lakshmi.bphs",
+      "family": "lakshmi",
+      "name": "Lakshmi",
+      "category": "dhana",
+      "nature": "auspicious",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 36.27-28"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #13",
+      "notes": "'Lagna lord strong' = Shadbala ratio >= 1 (an engine choice in the note); needs a strength provider, otherwise reported as not evaluated.",
+      "participants": [
+        {
+          "lord_of": 9
+        },
+        {
+          "lord_of": 1
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": 9
+              },
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          },
+          {
+            "sign_dignity": {
+              "planet": {
+                "lord_of": 9
+              },
+              "in": [
+                "own",
+                "moolatrikona",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "strength_at_least": {
+              "planet": {
+                "lord_of": 1
+              },
+              "ratio": 1.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lakshmi.bvr",
+      "family": "lakshmi",
+      "name": "Lakshmi (Raman)",
+      "category": "dhana",
+      "nature": "auspicious",
+      "variant": "bvr",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "BVR-300 #27",
+          "status": "secondary (via PyJHora docstrings)"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #13 V-BVR",
+      "participants": [
+        {
+          "lord_of": 9
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": {
+                "lord_of": 9
+              },
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": 9
+              },
+              "houses": [
+                "kendra",
+                "trikona"
+              ],
+              "from": "Lagna"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lakshmi.pd",
+      "family": "lakshmi",
+      "name": "Lakshmi (Phaladeepika)",
+      "category": "dhana",
+      "nature": "auspicious",
+      "variant": "pd",
+      "tradition": "classical",
+      "default": false,
+      "sources": [
+        {
+          "citation": "PD 6.21, 6.24"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #13 V-PD",
+      "participants": [
+        {
+          "lord_of": 9
+        },
+        "Venus"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": {
+                "lord_of": 9
+              },
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": {
+                "lord_of": 9
+              },
+              "houses": [
+                "kendra",
+                "trikona"
+              ],
+              "from": "Lagna"
+            }
+          },
+          {
+            "sign_dignity": {
+              "planet": "Venus",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "Venus",
+              "houses": [
+                "kendra",
+                "trikona"
+              ],
+              "from": "Lagna"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

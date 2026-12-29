@@ -38,6 +38,9 @@ dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"quick_astro_engine.rules" = ["data/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 filterwarnings = ["ignore::RuntimeWarning:skyfield_data"]

@@ -1,0 +1,1288 @@
+{
+  "schema_version": 1,
+  "title": "Doshas: Kuja, Kala Sarpa, Pitru (R4 §4 Doshas; docs/10 rows 26-27)",
+  "modifier_sets": {
+    "kuja_cancellations": [
+      {
+        "id": "kuja_dosha.cancel.mars_in_leo_or_aquarius",
+        "name": "Mars in Leo or Aquarius",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "in_sign": {
+            "planet": "Mars",
+            "signs": [
+              "Leo",
+              "Aquarius"
+            ]
+          }
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.house2_gemini_virgo",
+        "name": "Mars in the 2nd in Gemini or Virgo",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "all": [
+            {
+              "in_house": {
+                "planet": "Mars",
+                "houses": [
+                  2
+                ],
+                "from": "$REF"
+              }
+            },
+            {
+              "in_sign": {
+                "planet": "Mars",
+                "signs": [
+                  "Gemini",
+                  "Virgo"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.house4_aries_scorpio",
+        "name": "Mars in the 4th in Aries or Scorpio",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "all": [
+            {
+              "in_house": {
+                "planet": "Mars",
+                "houses": [
+                  4
+                ],
+                "from": "$REF"
+              }
+            },
+            {
+              "in_sign": {
+                "planet": "Mars",
+                "signs": [
+                  "Aries",
+                  "Scorpio"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.house7_cancer_capricorn",
+        "name": "Mars in the 7th in Cancer or Capricorn",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "all": [
+            {
+              "in_house": {
+                "planet": "Mars",
+                "houses": [
+                  7
+                ],
+                "from": "$REF"
+              }
+            },
+            {
+              "in_sign": {
+                "planet": "Mars",
+                "signs": [
+                  "Cancer",
+                  "Capricorn"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.house8_sagittarius_pisces",
+        "name": "Mars in the 8th in Sagittarius or Pisces",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "all": [
+            {
+              "in_house": {
+                "planet": "Mars",
+                "houses": [
+                  8
+                ],
+                "from": "$REF"
+              }
+            },
+            {
+              "in_sign": {
+                "planet": "Mars",
+                "signs": [
+                  "Sagittarius",
+                  "Pisces"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.house12_taurus_libra",
+        "name": "Mars in the 12th in Taurus or Libra",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "all": [
+            {
+              "in_house": {
+                "planet": "Mars",
+                "houses": [
+                  12
+                ],
+                "from": "$REF"
+              }
+            },
+            {
+              "in_sign": {
+                "planet": "Mars",
+                "signs": [
+                  "Taurus",
+                  "Libra"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.jupiter_or_saturn_influence",
+        "name": "Mars conjunct or aspected by Jupiter or Saturn",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "any": [
+            {
+              "conjunct": {
+                "a": "Mars",
+                "b": [
+                  "Jupiter",
+                  "Saturn"
+                ]
+              }
+            },
+            {
+              "aspects": {
+                "by": [
+                  "Jupiter",
+                  "Saturn"
+                ],
+                "to": "Mars"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.mars_retrograde",
+        "name": "Mars retrograde",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "retrograde": {
+            "planet": "Mars"
+          }
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.mars_combust",
+        "name": "Mars combust",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "combust": {
+            "planet": "Mars"
+          }
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.mars_lagna_lord",
+        "name": "Mars is the Lagna lord",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "owns_house": {
+            "planet": "Mars",
+            "houses": [
+              1
+            ],
+            "from": "Lagna"
+          }
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.cancer_or_leo_lagna",
+        "name": "Cancer or Leo Lagna (Mars a yogakaraka)",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "lagna_in_sign": {
+            "signs": [
+              "Cancer",
+              "Leo"
+            ]
+          }
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.mars_own_exalted_or_friend",
+        "name": "Mars in its own, exaltation or a (natural) friend's sign",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "any": [
+            {
+              "sign_dignity": {
+                "planet": "Mars",
+                "in": [
+                  "own",
+                  "exaltation"
+                ]
+              }
+            },
+            {
+              "sign_lord_relation": {
+                "planet": "Mars",
+                "relation": "natural",
+                "in": [
+                  "friend"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.mars_movable_sign",
+        "name": "Mars in a movable sign",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "sign_modality": {
+            "planet": "Mars",
+            "in": [
+              "movable"
+            ]
+          }
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.mars_conjunct_jupiter_or_venus",
+        "name": "Mars conjunct Jupiter or Venus",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "conjunct": {
+            "a": "Mars",
+            "b": [
+              "Jupiter",
+              "Venus"
+            ]
+          }
+        }
+      },
+      {
+        "id": "kuja_dosha.cancel.jupiter_or_venus_in_lagna",
+        "name": "Jupiter or Venus in the Lagna",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Raman, per PyJHora",
+            "status": "UNVERIFIED in print"
+          }
+        ],
+        "unverified": [
+          "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+        ],
+        "when": {
+          "exists": {
+            "var": "X",
+            "in": [
+              "Jupiter",
+              "Venus"
+            ],
+            "where": {
+              "in_house": {
+                "planet": "$X",
+                "houses": [
+                  1
+                ],
+                "from": "Lagna"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "kuja_dosha.lagna",
+      "family": "kuja_dosha",
+      "name": "Kuja dosha (Sevvai dosham), from the Lagna",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "lagna",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "Later and regional; no classical verse located (srath.com cites 'ancient seers' without a verse)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kuja; docs/10 row 26",
+      "unverified": [
+        "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+      ],
+      "notes": "Cancellations (Raman per PyJHora, all UNVERIFIED) are reported as modifiers and are not applied by default. Not implemented: Mars in rasi-sandhi (no degree threshold in the note) and 'both partners manglik' (needs two charts).",
+      "let": {
+        "REF": "Lagna"
+      },
+      "participants": [
+        "Mars"
+      ],
+      "when": {
+        "in_house": {
+          "planet": "Mars",
+          "houses": [
+            2,
+            4,
+            7,
+            8,
+            12
+          ],
+          "from": "$REF"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "kuja_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "kuja_dosha.moon",
+      "family": "kuja_dosha",
+      "name": "Kuja dosha (Sevvai dosham), from the Moon",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "moon",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "Later and regional; no classical verse located (srath.com cites 'ancient seers' without a verse)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kuja; docs/10 row 26",
+      "unverified": [
+        "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+      ],
+      "notes": "Cancellations (Raman per PyJHora, all UNVERIFIED) are reported as modifiers and are not applied by default. Not implemented: Mars in rasi-sandhi (no degree threshold in the note) and 'both partners manglik' (needs two charts).",
+      "let": {
+        "REF": "Moon"
+      },
+      "participants": [
+        "Mars"
+      ],
+      "when": {
+        "in_house": {
+          "planet": "Mars",
+          "houses": [
+            2,
+            4,
+            7,
+            8,
+            12
+          ],
+          "from": "$REF"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "kuja_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "kuja_dosha.venus",
+      "family": "kuja_dosha",
+      "name": "Kuja dosha (Sevvai dosham), from Venus",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "venus",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "Later and regional; no classical verse located (srath.com cites 'ancient seers' without a verse)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kuja; docs/10 row 26",
+      "unverified": [
+        "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+      ],
+      "notes": "Cancellations (Raman per PyJHora, all UNVERIFIED) are reported as modifiers and are not applied by default. Not implemented: Mars in rasi-sandhi (no degree threshold in the note) and 'both partners manglik' (needs two charts).",
+      "let": {
+        "REF": "Venus"
+      },
+      "participants": [
+        "Mars"
+      ],
+      "when": {
+        "in_house": {
+          "planet": "Mars",
+          "houses": [
+            2,
+            4,
+            7,
+            8,
+            12
+          ],
+          "from": "$REF"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "kuja_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "kuja_dosha.lagna_with_first",
+      "family": "kuja_dosha",
+      "name": "Kuja dosha (Sevvai dosham), from the Lagna, 1st house added",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "lagna_with_first",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later and regional; no classical verse located (srath.com cites 'ancient seers' without a verse)",
+          "status": "UNVERIFIED"
+        },
+        {
+          "citation": "Some traditions add the 1st house (srath.com)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kuja; docs/10 row 26",
+      "unverified": [
+        "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+      ],
+      "notes": "Cancellations (Raman per PyJHora, all UNVERIFIED) are reported as modifiers and are not applied by default. Not implemented: Mars in rasi-sandhi (no degree threshold in the note) and 'both partners manglik' (needs two charts).",
+      "let": {
+        "REF": "Lagna"
+      },
+      "participants": [
+        "Mars"
+      ],
+      "when": {
+        "in_house": {
+          "planet": "Mars",
+          "houses": [
+            1,
+            2,
+            4,
+            7,
+            8,
+            12
+          ],
+          "from": "$REF"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "kuja_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "kuja_dosha.lagna_first_not_second",
+      "family": "kuja_dosha",
+      "name": "Kuja dosha (Sevvai dosham), from the Lagna, 1st instead of 2nd",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "lagna_first_not_second",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later and regional; no classical verse located (srath.com cites 'ancient seers' without a verse)",
+          "status": "UNVERIFIED"
+        },
+        {
+          "citation": "Some add the 1st and drop the 2nd (srath.com); the 2nd is a South-Indian inclusion (PyJHora note)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kuja; docs/10 row 26",
+      "unverified": [
+        "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+      ],
+      "notes": "Cancellations (Raman per PyJHora, all UNVERIFIED) are reported as modifiers and are not applied by default. Not implemented: Mars in rasi-sandhi (no degree threshold in the note) and 'both partners manglik' (needs two charts).",
+      "let": {
+        "REF": "Lagna"
+      },
+      "participants": [
+        "Mars"
+      ],
+      "when": {
+        "in_house": {
+          "planet": "Mars",
+          "houses": [
+            1,
+            4,
+            7,
+            8,
+            12
+          ],
+          "from": "$REF"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "kuja_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "kuja_dosha.moon_first_not_second",
+      "family": "kuja_dosha",
+      "name": "Kuja dosha (Sevvai dosham), from the Moon, 1st instead of 2nd",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "moon_first_not_second",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later and regional; no classical verse located (srath.com cites 'ancient seers' without a verse)",
+          "status": "UNVERIFIED"
+        },
+        {
+          "citation": "From the Moon: {1, 4, 7, 8, 12} (research note R4 §4 Doshas)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kuja; docs/10 row 26",
+      "unverified": [
+        "Any classical source for Kuja dosha, its house set, or the Raman cancellation list (R4 §7 #19)"
+      ],
+      "notes": "Cancellations (Raman per PyJHora, all UNVERIFIED) are reported as modifiers and are not applied by default. Not implemented: Mars in rasi-sandhi (no degree threshold in the note) and 'both partners manglik' (needs two charts).",
+      "let": {
+        "REF": "Moon"
+      },
+      "participants": [
+        "Mars"
+      ],
+      "when": {
+        "in_house": {
+          "planet": "Mars",
+          "houses": [
+            1,
+            4,
+            7,
+            8,
+            12
+          ],
+          "from": "$REF"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "kuja_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "kala_sarpa.rahu_to_ketu",
+      "family": "kala_sarpa",
+      "name": "Kala Sarpa (Rahu to Ketu)",
+      "instance_name": "Kala Sarpa ({h.label}; Rahu in house {h}, grahas from Rahu to Ketu)",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "sign_rahu_to_ketu",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "Not in BPHS or Phaladeepika (dekhopanchang); some cite Manasagari",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kala Sarpa; docs/10 row 27",
+      "unverified": [
+        "Kala Sarpa in Manasagari; the 'Kala Amrita' direction naming (R4 §7 #18)"
+      ],
+      "notes": "By sign: every one of the seven grahas in houses 1-7 counted from Rahu (a graha in Rahu's or Ketu's sign counts as inside). Type named by Rahu's house from the Lagna.",
+      "for_each": [
+        {
+          "var": "h",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "labels": {
+        "h": {
+          "1": "Ananta",
+          "2": "Kulika",
+          "3": "Vasuki",
+          "4": "Shankhapala",
+          "5": "Padma",
+          "6": "Mahapadma",
+          "7": "Takshaka",
+          "8": "Karkotaka",
+          "9": "Shankhachuda",
+          "10": "Ghataka",
+          "11": "Vishadhar",
+          "12": "Sheshanaga"
+        }
+      },
+      "where": {
+        "in_house": {
+          "planet": "Rahu",
+          "houses": [
+            "$h"
+          ],
+          "from": "Lagna"
+        }
+      },
+      "participants": [
+        "Rahu",
+        "Ketu"
+      ],
+      "when": {
+        "forall": {
+          "var": "X",
+          "in": "seven_planets",
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "from": "Rahu"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "kala_sarpa.ketu_to_rahu",
+      "family": "kala_sarpa",
+      "name": "Kala Sarpa (Ketu to Rahu)",
+      "instance_name": "Kala Sarpa ({h.label}; Rahu in house {h}, grahas from Ketu to Rahu)",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "sign_ketu_to_rahu",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "Not in BPHS or Phaladeepika (dekhopanchang); some cite Manasagari",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kala Sarpa; docs/10 row 27",
+      "unverified": [
+        "Kala Sarpa in Manasagari; the 'Kala Amrita' direction naming (R4 §7 #18)"
+      ],
+      "notes": "By sign, the other direction ('Kala Amrita' in some schools, UNVERIFIED).",
+      "for_each": [
+        {
+          "var": "h",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "labels": {
+        "h": {
+          "1": "Ananta",
+          "2": "Kulika",
+          "3": "Vasuki",
+          "4": "Shankhapala",
+          "5": "Padma",
+          "6": "Mahapadma",
+          "7": "Takshaka",
+          "8": "Karkotaka",
+          "9": "Shankhachuda",
+          "10": "Ghataka",
+          "11": "Vishadhar",
+          "12": "Sheshanaga"
+        }
+      },
+      "where": {
+        "in_house": {
+          "planet": "Rahu",
+          "houses": [
+            "$h"
+          ],
+          "from": "Lagna"
+        }
+      },
+      "participants": [
+        "Rahu",
+        "Ketu"
+      ],
+      "when": {
+        "forall": {
+          "var": "X",
+          "in": "seven_planets",
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "from": "Ketu"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "kala_sarpa.longitude",
+      "family": "kala_sarpa",
+      "name": "Kala Sarpa (strict, by longitude)",
+      "instance_name": "Kala Sarpa ({h.label}; strict, by longitude)",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "longitude",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Not in BPHS or Phaladeepika (dekhopanchang); some cite Manasagari",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kala Sarpa; docs/10 row 27",
+      "unverified": [
+        "Kala Sarpa in Manasagari; the 'Kala Amrita' direction naming (R4 §7 #18)"
+      ],
+      "notes": "Every graha's longitude inside one of the two half-circles between the nodes.",
+      "for_each": [
+        {
+          "var": "h",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "labels": {
+        "h": {
+          "1": "Ananta",
+          "2": "Kulika",
+          "3": "Vasuki",
+          "4": "Shankhapala",
+          "5": "Padma",
+          "6": "Mahapadma",
+          "7": "Takshaka",
+          "8": "Karkotaka",
+          "9": "Shankhachuda",
+          "10": "Ghataka",
+          "11": "Vishadhar",
+          "12": "Sheshanaga"
+        }
+      },
+      "where": {
+        "in_house": {
+          "planet": "Rahu",
+          "houses": [
+            "$h"
+          ],
+          "from": "Lagna"
+        }
+      },
+      "participants": [
+        "Rahu",
+        "Ketu"
+      ],
+      "when": {
+        "any": [
+          {
+            "forall": {
+              "var": "X",
+              "in": "seven_planets",
+              "where": {
+                "within_arc": {
+                  "planet": "$X",
+                  "from": "Rahu",
+                  "to": "Ketu"
+                }
+              }
+            }
+          },
+          {
+            "forall": {
+              "var": "X",
+              "in": "seven_planets",
+              "where": {
+                "within_arc": {
+                  "planet": "$X",
+                  "from": "Ketu",
+                  "to": "Rahu"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "kala_sarpa.partial",
+      "family": "kala_sarpa",
+      "name": "Kala Sarpa (partial: one graha outside)",
+      "instance_name": "Kala Sarpa ({h.label}; partial, one graha outside)",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "partial",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Not in BPHS or Phaladeepika (dekhopanchang); some cite Manasagari",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Kala Sarpa; docs/10 row 27",
+      "unverified": [
+        "Kala Sarpa in Manasagari; the 'Kala Amrita' direction naming (R4 §7 #18)"
+      ],
+      "for_each": [
+        {
+          "var": "h",
+          "in": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "labels": {
+        "h": {
+          "1": "Ananta",
+          "2": "Kulika",
+          "3": "Vasuki",
+          "4": "Shankhapala",
+          "5": "Padma",
+          "6": "Mahapadma",
+          "7": "Takshaka",
+          "8": "Karkotaka",
+          "9": "Shankhachuda",
+          "10": "Ghataka",
+          "11": "Vishadhar",
+          "12": "Sheshanaga"
+        }
+      },
+      "where": {
+        "in_house": {
+          "planet": "Rahu",
+          "houses": [
+            "$h"
+          ],
+          "from": "Lagna"
+        }
+      },
+      "participants": [
+        "Rahu",
+        "Ketu"
+      ],
+      "when": {
+        "any": [
+          {
+            "count_exactly": {
+              "var": "X",
+              "in": "seven_planets",
+              "n": 6,
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "from": "Rahu"
+                }
+              }
+            }
+          },
+          {
+            "count_exactly": {
+              "var": "X",
+              "in": "seven_planets",
+              "n": 6,
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "from": "Ketu"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pitru_dosha.ninth_house",
+      "family": "pitru_dosha",
+      "name": "Pitru dosha (Sun, Moon or Rahu in the 9th)",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "ninth_house",
+      "tradition": "popular_modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "No classical source found; PyJHora's docstring cites a newspaper (Times of India)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Pitru ('Do not ship by default'); docs/10 row 27",
+      "unverified": [
+        "The Pitru dosha source (R4 §7 #20)"
+      ],
+      "notes": "Shipped disabled: the note gives example conditions ('such as'), not a definition. Each listed condition is its own rule.",
+      "participants": [
+        {
+          "occupants": {
+            "houses": [
+              9
+            ],
+            "from": "Lagna",
+            "in": [
+              "Sun",
+              "Moon",
+              "Rahu"
+            ]
+          }
+        }
+      ],
+      "when": {
+        "exists": {
+          "var": "X",
+          "in": [
+            "Sun",
+            "Moon",
+            "Rahu"
+          ],
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                9
+              ],
+              "from": "Lagna"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pitru_dosha.ketu_fourth",
+      "family": "pitru_dosha",
+      "name": "Pitru dosha (Ketu in the 4th)",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "ketu_fourth",
+      "tradition": "popular_modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "No classical source found; PyJHora's docstring cites a newspaper (Times of India)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Pitru ('Do not ship by default'); docs/10 row 27",
+      "unverified": [
+        "The Pitru dosha source (R4 §7 #20)"
+      ],
+      "notes": "Shipped disabled: the note gives example conditions ('such as'), not a definition. Each listed condition is its own rule.",
+      "participants": [
+        "Ketu"
+      ],
+      "when": {
+        "in_house": {
+          "planet": "Ketu",
+          "houses": [
+            4
+          ],
+          "from": "Lagna"
+        }
+      }
+    },
+    {
+      "id": "pitru_dosha.luminary_node",
+      "family": "pitru_dosha",
+      "name": "Pitru dosha (Sun or Moon conjunct a node)",
+      "category": "dosha",
+      "nature": "adverse",
+      "variant": "luminary_node",
+      "tradition": "popular_modern",
+      "default": false,
+      "sources": [
+        {
+          "citation": "No classical source found; PyJHora's docstring cites a newspaper (Times of India)",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 Doshas: Pitru ('Do not ship by default'); docs/10 row 27",
+      "unverified": [
+        "The Pitru dosha source (R4 §7 #20)"
+      ],
+      "notes": "Shipped disabled: the note gives example conditions ('such as'), not a definition. Each listed condition is its own rule.",
+      "participants": [
+        "Sun",
+        "Moon",
+        "Rahu",
+        "Ketu"
+      ],
+      "when": {
+        "any": [
+          {
+            "conjunct": {
+              "a": "Sun",
+              "b": "nodes"
+            }
+          },
+          {
+            "conjunct": {
+              "a": "Moon",
+              "b": "nodes"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

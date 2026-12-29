@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "title": "Yogas reckoned from the Sun (R4 §4 #4, #15)",
+  "rules": [
+    {
+      "id": "budha_aditya.conjunction",
+      "family": "budha_aditya",
+      "name": "Budha-Aditya (Nipuna)",
+      "category": "surya",
+      "nature": "auspicious",
+      "variant": "conjunction",
+      "tradition": "later",
+      "default": true,
+      "sources": [
+        {
+          "citation": "Not found in BPHS-S 36-41 or PD 6; later tradition",
+          "status": "UNVERIFIED source"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #4",
+      "unverified": [
+        "Classical source for Budha-Aditya (R4 §7 #12)"
+      ],
+      "notes": "An orb variant is listed in the note without a value; not implemented.",
+      "participants": [
+        "Sun",
+        "Mercury"
+      ],
+      "when": {
+        "conjunct": {
+          "a": "Sun",
+          "b": "Mercury"
+        }
+      }
+    },
+    {
+      "id": "budha_aditya.not_combust",
+      "family": "budha_aditya",
+      "name": "Budha-Aditya (Mercury not combust)",
+      "category": "surya",
+      "nature": "auspicious",
+      "variant": "not_combust",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later tradition (R4 §4 #4 V: Mercury not combust)",
+          "status": "UNVERIFIED source"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #4 V",
+      "unverified": [
+        "Classical source for Budha-Aditya (R4 §7 #12)"
+      ],
+      "participants": [
+        "Sun",
+        "Mercury"
+      ],
+      "when": {
+        "all": [
+          {
+            "conjunct": {
+              "a": "Sun",
+              "b": "Mercury"
+            }
+          },
+          {
+            "not": {
+              "combust": {
+                "planet": "Mercury"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vesi.bphs",
+      "family": "vesi",
+      "name": "Vesi",
+      "category": "surya",
+      "nature": "mixed",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 38.1-4"
+        },
+        {
+          "citation": "PD 6.8-10"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #15",
+      "notes": "Benefic/malefic sub-types are not split out in v1.0.",
+      "participants": [
+        "Sun",
+        {
+          "occupants": {
+            "houses": [
+              2
+            ],
+            "from": "Sun",
+            "in": "tara_grahas"
+          }
+        }
+      ],
+      "when": {
+        "exists": {
+          "var": "X",
+          "in": "tara_grahas",
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                2
+              ],
+              "from": "Sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vasi.bphs",
+      "family": "vasi",
+      "name": "Vasi",
+      "category": "surya",
+      "nature": "mixed",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 38.1-4"
+        },
+        {
+          "citation": "PD 6.8-10"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #15",
+      "notes": "Benefic/malefic sub-types are not split out in v1.0.",
+      "participants": [
+        "Sun",
+        {
+          "occupants": {
+            "houses": [
+              12
+            ],
+            "from": "Sun",
+            "in": "tara_grahas"
+          }
+        }
+      ],
+      "when": {
+        "exists": {
+          "var": "X",
+          "in": "tara_grahas",
+          "where": {
+            "in_house": {
+              "planet": "$X",
+              "houses": [
+                12
+              ],
+              "from": "Sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ubhayachari.bphs",
+      "family": "ubhayachari",
+      "name": "Ubhayachari",
+      "category": "surya",
+      "nature": "mixed",
+      "variant": "bphs",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 38.1-4"
+        },
+        {
+          "citation": "PD 6.8-10"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #15",
+      "participants": [
+        "Sun",
+        {
+          "occupants": {
+            "houses": [
+              2,
+              12
+            ],
+            "from": "Sun",
+            "in": "tara_grahas"
+          }
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas",
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    2
+                  ],
+                  "from": "Sun"
+                }
+              }
+            }
+          },
+          {
+            "exists": {
+              "var": "X",
+              "in": "tara_grahas",
+              "where": {
+                "in_house": {
+                  "planet": "$X",
+                  "houses": [
+                    12
+                  ],
+                  "from": "Sun"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "title": "Pancha Mahapurusha yogas (R4 §4 #1)",
+  "modifier_sets": {
+    "mahapurusha_cancellations": [
+      {
+        "id": "mahapurusha.cancel.conjunct_sun_or_moon",
+        "name": "Mahapurusha planet conjunct the Sun or the Moon (V3)",
+        "effect": "cancels",
+        "tradition": "later",
+        "default": false,
+        "sources": [
+          {
+            "citation": "Some later authors (research note R4 §4 #1 V3)",
+            "status": "UNVERIFIED: not in BPHS-S 75 visible text"
+          }
+        ],
+        "unverified": [
+          "Pancha Mahapurusha cancellation by Sun or Moon conjunction (R4 §7 #17)"
+        ],
+        "when": {
+          "conjunct": {
+            "a": "$P",
+            "b": [
+              "Sun",
+              "Moon"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "ruchaka.lagna",
+      "family": "ruchaka",
+      "name": "Ruchaka (Pancha Mahapurusha)",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "lagna",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 75.1-2"
+        },
+        {
+          "citation": "PD 6.1-4"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Mars"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "ruchaka.moon",
+      "family": "ruchaka",
+      "name": "Ruchaka (Pancha Mahapurusha), from the Moon",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "moon",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later tradition: V1 'also count kendras from the Moon' (research note R4 §4 #1); not in BPHS-S 75 or PD 6",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [
+        "Moon-based Pancha Mahapurusha has no located classical source"
+      ],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Mars"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Moon"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "bhadra.lagna",
+      "family": "bhadra",
+      "name": "Bhadra (Pancha Mahapurusha)",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "lagna",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 75.1-2"
+        },
+        {
+          "citation": "PD 6.1-4"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Mercury"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "bhadra.moon",
+      "family": "bhadra",
+      "name": "Bhadra (Pancha Mahapurusha), from the Moon",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "moon",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later tradition: V1 'also count kendras from the Moon' (research note R4 §4 #1); not in BPHS-S 75 or PD 6",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [
+        "Moon-based Pancha Mahapurusha has no located classical source"
+      ],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Mercury"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Moon"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "hamsa.lagna",
+      "family": "hamsa",
+      "name": "Hamsa (Pancha Mahapurusha)",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "lagna",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 75.1-2"
+        },
+        {
+          "citation": "PD 6.1-4"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Jupiter"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "hamsa.moon",
+      "family": "hamsa",
+      "name": "Hamsa (Pancha Mahapurusha), from the Moon",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "moon",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later tradition: V1 'also count kendras from the Moon' (research note R4 §4 #1); not in BPHS-S 75 or PD 6",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [
+        "Moon-based Pancha Mahapurusha has no located classical source"
+      ],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Jupiter"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Moon"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "malavya.lagna",
+      "family": "malavya",
+      "name": "Malavya (Pancha Mahapurusha)",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "lagna",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 75.1-2"
+        },
+        {
+          "citation": "PD 6.1-4"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Venus"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "malavya.moon",
+      "family": "malavya",
+      "name": "Malavya (Pancha Mahapurusha), from the Moon",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "moon",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later tradition: V1 'also count kendras from the Moon' (research note R4 §4 #1); not in BPHS-S 75 or PD 6",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [
+        "Moon-based Pancha Mahapurusha has no located classical source"
+      ],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Venus"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Moon"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "sasa.lagna",
+      "family": "sasa",
+      "name": "Sasa (Pancha Mahapurusha)",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "lagna",
+      "tradition": "classical",
+      "default": true,
+      "sources": [
+        {
+          "citation": "BPHS-S 75.1-2"
+        },
+        {
+          "citation": "PD 6.1-4"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Saturn"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Lagna"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    },
+    {
+      "id": "sasa.moon",
+      "family": "sasa",
+      "name": "Sasa (Pancha Mahapurusha), from the Moon",
+      "category": "mahapurusha",
+      "nature": "auspicious",
+      "variant": "moon",
+      "tradition": "later",
+      "default": false,
+      "sources": [
+        {
+          "citation": "Later tradition: V1 'also count kendras from the Moon' (research note R4 §4 #1); not in BPHS-S 75 or PD 6",
+          "status": "UNVERIFIED"
+        }
+      ],
+      "reference": "docs/research/04_strength_ashtakavarga_yogas.md §4 #1; docs/10 row 25",
+      "unverified": [
+        "Moon-based Pancha Mahapurusha has no located classical source"
+      ],
+      "notes": "Own sign or exaltation sign by sign (moolatrikona is inside the own sign for all five planets, so variant V2 'include moolatrikona' changes nothing).",
+      "let": {
+        "P": "Saturn"
+      },
+      "participants": [
+        "$P"
+      ],
+      "when": {
+        "all": [
+          {
+            "sign_dignity": {
+              "planet": "$P",
+              "in": [
+                "own",
+                "exaltation"
+              ]
+            }
+          },
+          {
+            "in_house": {
+              "planet": "$P",
+              "houses": "kendra",
+              "from": "Moon"
+            }
+          }
+        ]
+      },
+      "modifiers": [
+        {
+          "use": "mahapurusha_cancellations"
+        }
+      ]
+    }
+  ]
+}
