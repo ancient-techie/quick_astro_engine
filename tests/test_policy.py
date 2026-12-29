@@ -127,6 +127,11 @@ FORBIDDEN = {
     ),
     "sidereal": ("chart", "astronomy", "panchang", "vargas", "dasha", "strength", "rules"),
     "chart": ("panchang", "vargas", "dasha", "strength", "rules"),
+    "vargas": ("panchang", "dasha", "strength", "rules", "transit"),
+    "dasha": ("panchang", "strength", "rules", "transit"),
+    "panchang": ("vargas", "dasha", "strength", "rules", "transit"),
+    "strength": ("rules", "transit"),
+    "rules": ("transit",),
 }
 
 
