@@ -63,7 +63,7 @@ All are implemented as options with the stated default and marked `UNVERIFIED` i
 
 ## Open items found during implementation (Phases 3 and 8)
 
-* **Panchangam:** Tamil almanac tables (Gowri, Nalla Neram, Soolam/Parigaram, Tamil yogam) ship **empty** until the owner supplies almanac pages (`TamilAlmanacTables`); month-start rule (default: sankranti before sunset); samvatsara anchor (1987 = Prabhava); ritu pairing and Tamil spellings; Amrita Kalam table (single source); Mula Varjyam (56 vs 20); second Durmuhurtam table; night Gulika/Yama rule; lunar-month naming citation.
+* **Panchangam:** Gowri table now ships from the published Pambu Panchangam table (via Drik Panchang; Saturday-night row as published); Soolam/Parigaram, fixed Nalla Neram and Tamil yogam remain **empty** until the owner supplies almanac pages (`TamilAlmanacTables`); month-start rule confirmed by a Thirukanitha source; samvatsara anchor (1987 = Prabhava); ritu pairing and Tamil spellings; Amrita Kalam table (single source); Mula Varjyam (56 vs 20); second Durmuhurtam table; night Gulika/Yama rule; lunar-month naming citation.
 * **Transits and matching:** every Ashtakoota table (Varna, Vashya, Yoni cells, Gana, Graha Maitri scale) and every Porutham pass rule (Dina, Stree Deergha 13, Rasi set, Vasya lists, Rajju, Vedha); Phaladeepika gochara/vedha table; Sade Sati/Kantaka house sets; parihara rules. Kuja dosha comparison between two charts and male/female yoni are not implemented. The web search tool returned no table text, so these need a printed Muhurta Chintamani/Phaladeepika or the owner's almanac.
 
 ## Effort and confidence

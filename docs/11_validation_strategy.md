@@ -47,6 +47,22 @@ Planetary tolerances are far tighter than astrology needs: a 1-minute birth-time
 | Same, after removing the common frame offset (Horizons uses IAU 1976/1980 precession-nutation, Skyfield IAU 2006/2000A) | Moon 0.012″, Mercury/Venus/Mars ≤ 0.005″, Jupiter 0.072″, Saturn 0.051″ (barycentre vs planet centre) |
 | Latitude | ≤ 0.07″ |
 
+## Panchangam vs a Thirukanitha reference (29 Dec 2026)
+
+Compared with Drik Panchang's Tamil (Thiru Ganita) daily pages for Chennai on 8 dates in 2024–2026, using our `UPPER_LIMB_REFRACTED` sunrise (the definition Drik uses). Drik prints whole minutes, so a difference of 0–59 s means the same printed minute. Drik is a proprietary site, so its values were compared but not committed.
+
+| Element | Compared | Result |
+|---|---|---|
+| Tithi / Karana ends | 28 | all within 90 s (most within the printed minute) |
+| Nakshatra ends | 8 | all within 61 s |
+| Yoga ends | 9 | all within 90 s |
+| Sunrise / sunset | 16 | all within 32 s |
+| Rahu Kalam, Amrita Kalam, Varjyam starts | 27 | within 60 s, once Mula's second Varjyam (20 ghatis) is on, now the default |
+
+The residual ~30 s on some tithi/karana ends is consistent with a different aberration convention (to confirm against the printed almanac).
+
+Also confirmed from the same source: the Tamil month starts the same day when the sankranti is before sunset, otherwise the next day, which is our default.
+
 ## Measured so far (prototype on DE440, 300 random instants, 1901–2050)
 
 Maximum absolute differences against Swiss Ephemeris in Moshier mode (pyswisseph 2.10.3, no SE data files):

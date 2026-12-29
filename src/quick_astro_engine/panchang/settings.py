@@ -161,7 +161,16 @@ class PanchangSettings:
     ayana_rule: AyanaRule = AyanaRule.SIDEREAL_SANKRANTI
     durmuhurtam_table: DurmuhurtamTable = DurmuhurtamTable.COMMON
     varjyam_duration: VarjyamDuration = VarjyamDuration.SCALED
-    #: Also report the second Mula Varjyam at 20 ghatis (PyJHora/Ramakumar).
-    mula_varjyam_at_20: bool = False
+    #: Also report the second Mula Varjyam at 20 ghatis.  On by default: the
+    #: Thirukanitha reference (Drik Panchang, Chennai 2024-11-05) lists it.
+    mula_varjyam_at_20: bool = True
     nalla_neram_rule: NallaNeramRule = NallaNeramRule.FROM_GOWRI
-    tamil_tables: TamilAlmanacTables = field(default_factory=TamilAlmanacTables)
+    #: Default: the published Pambu Gowri table (panchang/tamil_tables.py);
+    #: Soolam, fixed Nalla Neram and Tamil yogam stay empty until supplied.
+    tamil_tables: TamilAlmanacTables = field(default_factory=lambda: _default_tables())
+
+
+def _default_tables() -> TamilAlmanacTables:
+    from .tamil_tables import GOWRI_PAMBU
+
+    return GOWRI_PAMBU

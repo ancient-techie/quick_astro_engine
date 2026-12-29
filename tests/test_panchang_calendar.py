@@ -251,11 +251,13 @@ def test_chandrashtamam(backend):
     assert p.chandrashtamam[0].moon_sign_index == p.moon_at_sunrise.sign_index
 
 
-def test_tamil_tables_empty_by_default(backend):
+def test_default_tamil_tables(backend):
+    # Gowri comes from the published Pambu table; the other tables stay
+    # empty until the owner's almanac supplies them.
     p = day(backend, date(2024, 4, 13))
-    assert p.gowri == () and p.nalla_neram == () and p.tamil_yogam == ()
-    assert p.soolam is None
-    assert any("Gowri" in n for n in p.notes)
+    assert len(p.gowri) == 16 and p.nalla_neram
+    assert p.tamil_yogam == () and p.soolam is None
+    assert not any("Gowri table not supplied" in n for n in p.notes)
 
 
 # Synthetic tables: they test the MECHANISM only and are not almanac data.
