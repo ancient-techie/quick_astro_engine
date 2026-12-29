@@ -2,19 +2,24 @@
 
 An open-source (Apache-2.0), fully offline Vedic astrology calculation engine in Python. Planet positions come from NASA JPL's DE440 ephemeris through [Skyfield](https://rhodesmill.org/skyfield/). Astronomy, mathematics and traditional rules are kept in separate layers, and every traditional choice is a named setting.
 
-**Status:** Phase 1 design is under review ([docs/](docs/README.md)). Phase 2 has a working, cross-checked prototype of the astronomical core and the D1 chart.
+**Status: v0.9.0 (release candidate).** All Parashari features in the design are implemented and tested (1,260 tests). v1.0.0 follows once results are checked against the owner's reference data (Jagannatha Hora exports, Tamil Thirukanitha almanac pages, JPL Horizons fixtures). See [docs/13_roadmap.md](docs/13_roadmap.md).
 
-## What works today
+## Features
 
-* Apparent geocentric positions and speeds for the Sun, Moon and planets (true ecliptic of date).
-* Rahu/Ketu as mean or true nodes.
-* Ascendant, MC, and whole-sign, equal and Sripati houses.
-* Seven ayanamsa models, including Lahiri as defined by the Indian Astronomical Ephemeris.
-* Sign, nakshatra, pada and nakshatra lord.
-* Birth time from an IANA time zone, a fixed offset or local mean time, with DST checks.
-* Sunrise and sunset.
+| Area | What you get |
+|---|---|
+| Astronomy | JPL DE440 positions and speeds, mean/true Rahu-Ketu, ascendant, whole-sign/equal/Sripati/Placidus houses, sunrise/sunset, moon phases, sankrantis |
+| Ayanamsa | Lahiri (IAE), Lahiri ICRC/1940, Raman, KP, Yukteshwar, Fagan-Bradley, True Chitra, True Pushya, or your own value |
+| Panchangam | Tithi, vara, nakshatra, yoga, karana with start/end times; Tamil month/date and year; Rahu Kalam, Yamagandam, Kuligai, Abhijit, Durmuhurtam, Varjyam, Amrita Kalam, horas; Gulika/Mandi |
+| Charts | D1 with dignity, friendships, aspects, combustion, planetary war, lordships, functional nature; D2–D60 (BPHS + 50 named variants) |
+| Dasha | Vimshottari to 5 levels, selectable year length |
+| Strength | Shadbala (every component), Ishta/Kashta, Bhava Bala, Ashtakavarga with reductions |
+| Rules | 75 yoga/dosha rules with citations, variants and explanations |
+| Transits | Ingresses, stations, natal conjunctions, Sade Sati, gochara, Ashtakavarga transits |
+| Matching | Ashtakoota (36 points), Tamil 10 Porutham |
+| Output | Typed results, JSON with provenance, `qae` CLI, optional local HTTP API |
 
-Measured against Swiss Ephemeris over 1901–2050: Sun and planets within 0.8″, Lahiri ayanamsa within 0.002″. Details: [docs/11_validation_strategy.md](docs/11_validation_strategy.md).
+Measured against Swiss Ephemeris over 1901–2050: Sun and planets within 0.8″, ayanamsas within 0.03″, Placidus cusps within 0.0004″; a full horoscope takes about 40 ms. Details: [docs/11_validation_strategy.md](docs/11_validation_strategy.md), [docs/user_guide.md](docs/user_guide.md).
 
 ## Install (development)
 

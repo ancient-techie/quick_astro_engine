@@ -19,7 +19,24 @@ Environment: 2 vCPU Linux sandbox, Python 3.13, Skyfield 1.55, NumPy 2.6, DE421 
 
 At about 8 ms a chart, one core produces about 120 D1 charts a second without any optimisation. The ephemeris is memory-mapped, so a 114 MB DE440 file costs page-cache, not heap.
 
-## Where time will go in later phases (estimates to verify)
+## Measured on v0.9.0 (`scripts/benchmark.py`, same machine)
+
+| Scenario | Median |
+|---|---|
+| D1 chart | 8.2 ms |
+| All 16 vargas | 1.8 ms |
+| Vimshottari, 3 levels (729 periods) | 12.9 ms |
+| Shadbala (all components) | 9.1 ms |
+| Ashtakavarga | 0.2 ms |
+| Yoga/dosha rules (75) | 9.9 ms |
+| **Full horoscope** (D1 + vargas + dasha + Shadbala + Bhava Bala + AV + yogas) | **39.7 ms** |
+| Panchangam day (all elements, muhurtas, Tamil calendar) | 294 ms |
+| 100 D1 charts | 825 ms |
+| Max RSS | 53 MiB |
+
+NFR-7 (full chart ≤ 150 ms) is met. The Panchangam is dominated by root-finding (about 40 boundary searches); vectorised bracketing is the first optimisation candidate if needed.
+
+## Where time will go in later phases (original estimates)
 
 | Component | Expected cost driver | Mitigation |
 |---|---|---|

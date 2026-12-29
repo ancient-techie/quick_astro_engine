@@ -16,8 +16,9 @@ from __future__ import annotations
 from datetime import datetime
 
 from ..astronomy.backend import AstronomyBackend
+from ..chart.ayanamsa import resolve
 from ..constants import Body
-from ..sidereal.ayanamsa import MODELS, Ayanamsa
+from ..sidereal.ayanamsa import Ayanamsa
 
 
 class Sky:
@@ -25,7 +26,7 @@ class Sky:
 
     def __init__(self, backend: AstronomyBackend, ayanamsa: Ayanamsa) -> None:
         self.backend = backend
-        self.model = MODELS[ayanamsa]
+        self.model = resolve(ayanamsa, backend)  # type: ignore[arg-type]
         self._cache: dict[datetime, tuple[float, float, float]] = {}
         self.evaluations = 0
 

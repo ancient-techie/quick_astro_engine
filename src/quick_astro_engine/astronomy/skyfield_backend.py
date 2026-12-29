@@ -20,12 +20,13 @@ from functools import lru_cache
 from pathlib import Path
 
 from skyfield import almanac
-from skyfield.api import Loader, wgs84
+from skyfield.api import Loader, Star, wgs84
 from skyfield.framelib import ecliptic_frame
 
 from ..constants import Body
 from .backend import EarthOrientation, EclipticPosition
 from .lunar_nodes import mean_node_longitude, true_node_from_state
+from .stars import FixedStar
 
 _DEG = 180.0 / math.pi
 _ASEC = 1.0 / 3600.0
@@ -205,6 +206,33 @@ class SkyfieldBackend:
             latitude_speed=0.0,
             distance_speed_au=0.0,
         )
+
+    def star_longitude_jd_tt(self, jd_tt: float, star: FixedStar, apparent: bool = True) -> float:
+        """Geocentric ecliptic longitude of a fixed star, true equinox of date.
+
+        ``apparent=True`` includes annual aberration and light deflection;
+        ``False`` gives the astrometric direction (proper motion and parallax
+        only) rotated to the true ecliptic and equinox of date.
+        """
+        t = self._ts.tt_jd(jd_tt)
+        target = Star(
+            ra_hours=star.ra_deg / 15.0,
+            dec_degrees=star.dec_deg,
+            ra_mas_per_year=star.pm_ra_mas_per_year,
+            dec_mas_per_year=star.pm_dec_mas_per_year,
+            parallax_mas=star.parallax_mas,
+            radial_km_per_s=star.radial_km_per_s,
+        )
+        pos = self._earth.at(t).observe(target)
+        if apparent:
+            pos = pos.apparent()
+        _, lon, _ = pos.frame_latlon(ecliptic_frame)
+        return float(lon.degrees) % 360.0
+
+    def nutation_longitude_jd_tt(self, jd_tt: float) -> float:
+        """Nutation in longitude (degrees) at a TT Julian Date."""
+        d_psi, _ = self._ts.tt_jd(jd_tt)._nutation_angles_radians
+        return float(d_psi) * _DEG
 
     # -- Earth orientation --------------------------------------------------
 

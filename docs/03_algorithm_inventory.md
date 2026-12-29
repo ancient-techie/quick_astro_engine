@@ -19,8 +19,8 @@ Status: ✅ implemented and tested · 🟡 specified · ⚪ needs a source check
 | 9 | Ascendant, MC | M | atan2 formulas from RAMC, ε, φ; polar "ascendant in the east" rule | Meeus ch. 13–14; R2 §3 | ✅ incl. polar rule |
 | 10 | Whole-sign, equal, Porphyry/Sripati houses | M/T | Formulas | R2 §3 | ✅ |
 | 11 | Placidus houses (KP) | M | Iterative semi-arc trisection | R2 §3 | ✅ |
-| 12 | Sunrise/sunset | A/T | Skyfield search with configurable horizon: centre geometric (Hindu) / upper limb + 34′ refraction | R1 §1, R2 §4 | ✅ backend; convention setting 🟡 |
-| 13 | Moon phases, new/full moon, sankranti | A | Root-finding on elongation and sidereal solar longitude | R2 §5 | 🟡 |
+| 12 | Sunrise/sunset | A/T | Skyfield search with configurable horizon: centre geometric (Hindu) / upper limb + 34′ refraction | R1 §1, R2 §4 | ✅ |
+| 13 | Moon phases, new/full moon, sankranti | A | Root-finding on elongation and sidereal solar longitude | R2 §5 | ✅ |
 | 14 | Retrograde / station | A | Sign of geocentric longitude speed; station = speed root | R3 §6 | ✅ retrograde flag |
 | 15 | Combustion | T | Angular distance from Sun ≤ orb (Surya Siddhanta orbs; Mercury 12°/14°, Venus 8°/10° retro/direct) | R3 §6, R2 §7 | ✅ |
 
@@ -29,25 +29,25 @@ Status: ✅ implemented and tested · 🟡 specified · ⚪ needs a source check
 | # | Algorithm | Tag | Method | Reference | Status |
 |---|---|---|---|---|---|
 | 16 | Epoch-defined ayanamsas | T + M | Mean value at J2000 + IAU 2006 p_A; true = mean + Δψ | R2 §1 | ✅ Lahiri, Lahiri-ICRC, Lahiri-1940, Raman, KP-old, Yukteshwar, Fagan-Bradley |
-| 17 | Star-based ayanamsas | T + A | True Chitra: λ(Spica) − 180°; Pushya-paksha: λ(δ Cnc) − 106° | R2 §1 | 🟡 |
+| 17 | Star-based ayanamsas | T + A | True Chitra: λ(Spica) − 180°; Pushya-paksha: λ(δ Cnc) − 106° | R2 §1 | ✅ (match Swiss Ephemeris to 0.03″) |
 | 18 | Sign, nakshatra, pada | M | floor(λ·n/360) with n = 12, 27, 108 | R2 §5 | ✅ |
 
 ## Panchangam
 
 | # | Algorithm | Tag | Method | Reference | Status |
 |---|---|---|---|---|---|
-| 19 | Tithi | M | (λ☾ − λ☉)/12°; independent of ayanamsa | R2 §5 | 🟡 |
-| 20 | Nakshatra (Moon) | M | sidereal λ☾ / 13°20′ | R2 §5 | 🟡 |
-| 21 | Yoga | M | (sidereal λ☉ + λ☾)/13°20′ | R2 §5 | 🟡 |
-| 22 | Karana | M/T | half-tithi; 7 movable cycling + 4 fixed (Shakuni, Chatushpada, Naga, Kimstughna) | R2 §5 | 🟡 |
-| 23 | Vara | T | weekday of the sunrise that begins the Vedic day | R2 §4 | 🟡 |
-| 24 | Element end-times | M | bracket on a grid, refine with Brent/secant to < 1 s | R2 §5 | 🟡 |
-| 25 | Lunar month, adhika/kshaya, samvatsara | T | amanta (default) / purnimanta; month named by sidereal Sun at new moon; southern 60-year cycle | R2 §5 | 🟡 (Jovian samvatsara ⚪) |
-| 26 | Rahu Kalam, Yamagandam, Gulika Kalam | T | day ÷ 8, weekday segment table | R2 §6 | 🟡 |
-| 27 | Abhijit, Durmuhurtam | T | day ÷ 15 muhurtas; weekday table | R2 §6 | 🟡 (Durmuhurtam table ⚪) |
-| 28 | Varjyam, Amrita Kalam | T | nakshatra-specific ghati offset scaled to actual nakshatra length | R2 §6 | 🟡 (Amrita table ⚪) |
-| 29 | Gulika / Mandi (points) | T | ascendant at start (Gulika) / middle (Mandi) of Saturn's portion | R2 §6 | 🟡 |
-| 30 | Hora (planetary hours) | T | Chaldean order from the day lord | R2 §6 | 🟡 |
+| 19 | Tithi | M | (λ☾ − λ☉)/12°; independent of ayanamsa | R2 §5 | ✅ |
+| 20 | Nakshatra (Moon) | M | sidereal λ☾ / 13°20′ | R2 §5 | ✅ |
+| 21 | Yoga | M | (sidereal λ☉ + λ☾)/13°20′ | R2 §5 | ✅ |
+| 22 | Karana | M/T | half-tithi; 7 movable cycling + 4 fixed (Shakuni, Chatushpada, Naga, Kimstughna) | R2 §5 | ✅ |
+| 23 | Vara | T | weekday of the sunrise that begins the Vedic day | R2 §4 | ✅ |
+| 24 | Element end-times | M | bracket on a grid, refine with Brent/secant to < 1 s | R2 §5 | ✅ |
+| 25 | Lunar month, adhika/kshaya, samvatsara | T | amanta (default) / purnimanta; month named by sidereal Sun at new moon; southern 60-year cycle | R2 §5 | ✅ (⚪ Jovian samvatsara ⚪) |
+| 26 | Rahu Kalam, Yamagandam, Gulika Kalam | T | day ÷ 8, weekday segment table | R2 §6 | ✅ |
+| 27 | Abhijit, Durmuhurtam | T | day ÷ 15 muhurtas; weekday table | R2 §6 | ✅ (⚪ Durmuhurtam table ⚪) |
+| 28 | Varjyam, Amrita Kalam | T | nakshatra-specific ghati offset scaled to actual nakshatra length | R2 §6 | ✅ (⚪ Amrita table ⚪) |
+| 29 | Gulika / Mandi (points) | T | ascendant at start (Gulika) / middle (Mandi) of Saturn's portion | R2 §6 | ✅ |
+| 30 | Hora (planetary hours) | T | Chaldean order from the day lord | R2 §6 | ✅ |
 
 ## Charts
 
@@ -90,4 +90,4 @@ Status: ✅ implemented and tested · 🟡 specified · ⚪ needs a source check
 |---|---|---|---|---|---|
 | 51 | Yoga / dosha detection | T | declarative predicates over computed charts; each rule cites a source and names its variant | R4 §4–5 | ✅ |
 
-**Total:** 51 algorithm families. 16 are implemented in the prototype (fully or in part). Every 🟡 has a written formula in the research notes. Every ⚪ needs a clean printed source or an owner decision before release (list in 14_risks_feasibility.md).
+**Total:** 51 algorithm families, all implemented in v0.9.0. Items marked ⚪ are implemented with the best-sourced table or reading and still need a clean printed source or owner data (list in 14_risks_feasibility.md).

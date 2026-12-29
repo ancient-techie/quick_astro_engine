@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
-from .sidereal.ayanamsa import Ayanamsa
+from .sidereal.ayanamsa import Ayanamsa, AyanamsaModel
 
 
 class NodeType(str, Enum):
@@ -27,7 +27,7 @@ class HouseSystem(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class Settings:
-    ayanamsa: Ayanamsa = Ayanamsa.LAHIRI
+    ayanamsa: Ayanamsa | AyanamsaModel = Ayanamsa.LAHIRI  # or a custom model
     node_type: NodeType = NodeType.MEAN
     house_system: HouseSystem = HouseSystem.WHOLE_SIGN
     include_outer_planets: bool = False

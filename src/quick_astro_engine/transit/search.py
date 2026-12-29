@@ -40,9 +40,9 @@ from enum import Enum
 
 from ..astronomy.lunar_nodes import mean_node_longitude
 from ..astronomy.skyfield_backend import SkyfieldBackend, get_backend
+from ..chart.ayanamsa import resolve
 from ..constants import NAKSHATRAS, SIGNS, Body
 from ..settings import NodeType, Settings
-from ..sidereal.ayanamsa import MODELS
 
 #: (M) Refinement tolerance: final bracket width in days (0.5 s).
 TIME_TOLERANCE_DAYS = 0.5 / 86_400.0
@@ -293,7 +293,7 @@ class _Tracker:
         self.epoch = epoch
         self.settings = settings
         self.be = backend
-        self.model = MODELS[settings.ayanamsa]
+        self.model = resolve(settings.ayanamsa, backend)
         self.true_node = settings.node_type is NodeType.TRUE
         self.is_node = body in (Body.RAHU, Body.KETU)
         self._sid: dict[float, float] = {}

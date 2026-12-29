@@ -18,7 +18,8 @@ nutation in longitude, so that
                        = mean-equinox longitude - mean ayanamsa.
 
 This is the convention used by Swiss Ephemeris and Jagannatha Hora.
-Anchors and sources: docs/research/02_ayanamsa_panchangam_houses.md sec. 1.\nTrue Chitrapaksha (star-based, Spica at 180 deg) is planned for Phase 3.
+Anchors and sources: docs/research/02_ayanamsa_panchangam_houses.md sec. 1.
+Star-based models (True Chitra, True Pushya) are evaluated in chart/ayanamsa.py.
 """
 
 from __future__ import annotations
@@ -67,6 +68,9 @@ class Ayanamsa(str, Enum):
     KP_OLD = "kp_old"
     YUKTESHWAR = "yukteshwar"
     FAGAN_BRADLEY = "fagan_bradley"
+    # Star-based: evaluated with the ephemeris (chart/ayanamsa.py).
+    TRUE_CHITRA = "true_chitra"
+    TRUE_PUSHYA = "true_pushya"
 
 
 def dms(d: int, m: int, s: float) -> float:

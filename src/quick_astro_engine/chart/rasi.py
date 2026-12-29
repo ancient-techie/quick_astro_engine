@@ -14,8 +14,9 @@ from ..astronomy.backend import EclipticPosition
 from ..astronomy.skyfield_backend import SkyfieldBackend, get_backend
 from ..constants import NAVAGRAHA, Body
 from ..settings import HouseSystem, NodeType, Settings
-from ..sidereal.ayanamsa import MODELS, tropical_to_sidereal
+from ..sidereal.ayanamsa import tropical_to_sidereal
 from ..sidereal.nakshatra import SiderealPlacement, placement
+from .ayanamsa import resolve
 from .birth import BirthData
 
 
@@ -61,7 +62,7 @@ def rasi_chart(
     be = backend or get_backend()
     when = birth.to_utc()
     eo = be.earth_orientation(when)
-    ayan = MODELS[settings.ayanamsa].true(eo.jd_tt, eo.nutation_longitude)
+    ayan = resolve(settings.ayanamsa, be).true(eo.jd_tt, eo.nutation_longitude)
 
     ramc = houses.ramc_degrees(eo.gast_hours, birth.longitude)
     asc_trop = houses.ascendant(ramc, eo.true_obliquity, birth.latitude)

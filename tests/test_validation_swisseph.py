@@ -105,3 +105,19 @@ def test_polar_ascendant_eastern_rule_matches_swisseph():
             ours = houses.ascendant(ramc, 23.44, lat)
         _, ascmc = swe.houses_armc(ramc, lat, 23.44, b"O")
         assert abs(_diff(ours, ascmc[0])) < 0.001, (ramc, lat)
+
+
+def test_star_based_ayanamsas_match_swisseph(be):
+    from quick_astro_engine.chart.ayanamsa import resolve
+
+    for ours_key, se_mode in (
+        (Ayanamsa.TRUE_CHITRA, swe.SIDM_TRUE_CITRA),
+        (Ayanamsa.TRUE_PUSHYA, swe.SIDM_TRUE_PUSHYA),
+    ):
+        swe.set_sid_mode(se_mode)
+        model = resolve(ours_key, be)
+        for when, _ in _samples(40, seed=9):
+            eo = be.earth_orientation(when)
+            ours = model.true(eo.jd_tt, eo.nutation_longitude)
+            theirs = swe.get_ayanamsa_ex_ut(eo.jd_ut1, FLAGS)[1]
+            assert abs(_diff(ours, theirs)) < 0.1, (ours_key, when)

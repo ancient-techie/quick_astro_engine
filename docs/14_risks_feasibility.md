@@ -61,6 +61,11 @@ All are implemented as options with the stated default and marked `UNVERIFIED` i
 * **Ashtakavarga:** who counts as an occupant in Ekadhipatya shodhana (default: seven planets).
 * **Yogas:** Kuja dosha cancellations reported but not applied; Neecha Bhanga PD 7.26 reading of "kendra from the Moon"; Adhi yoga reading; Raja-yoga dusthana exclusion applied by default; Pitru dosha off by default; Kuja rasi-sandhi, "both partners manglik", Budha-Aditya orb, Vesi/Vasi sub-types not implemented.
 
+## Open items found during implementation (Phases 3 and 8)
+
+* **Panchangam:** Tamil almanac tables (Gowri, Nalla Neram, Soolam/Parigaram, Tamil yogam) ship **empty** until the owner supplies almanac pages (`TamilAlmanacTables`); month-start rule (default: sankranti before sunset); samvatsara anchor (1987 = Prabhava); ritu pairing and Tamil spellings; Amrita Kalam table (single source); Mula Varjyam (56 vs 20); second Durmuhurtam table; night Gulika/Yama rule; lunar-month naming citation.
+* **Transits and matching:** every Ashtakoota table (Varna, Vashya, Yoni cells, Gana, Graha Maitri scale) and every Porutham pass rule (Dina, Stree Deergha 13, Rasi set, Vasya lists, Rajju, Vedha); Phaladeepika gochara/vedha table; Sade Sati/Kantaka house sets; parihara rules. Kuja dosha comparison between two charts and male/female yoni are not implemented. The web search tool returned no table text, so these need a printed Muhurta Chintamani/Phaladeepika or the owner's almanac.
+
 ## Effort and confidence
 
 About 20–24 engineer-weeks to v1.0 (see 13_roadmap.md). Confidence:

@@ -34,6 +34,13 @@ qae dasha $B --depth 3 --year savana_360
 qae strength $B                    # Shadbala summary + Sarvashtakavarga
 qae yogas $B                       # yogas/doshas with explanations (--all for every rule)
 qae horoscope $B > me.json         # everything above as one JSON document
+qae sadesati $B                    # Sade Sati and Ashtama Shani periods
+
+qae panchang --date 2025-04-14 --lat 13.0827 --lon 80.2707 --tz Asia/Kolkata
+qae ingress --body saturn --from 2025-01-01 --to 2026-12-31      # sidereal sign changes
+qae match --bride-date 1992-02-10 --bride-time 06:15 --bride-lat 13.08 --bride-lon 80.27 --bride-tz Asia/Kolkata \
+          --groom-date 1989-08-21 --groom-time 06:15 --groom-lat 13.08 --groom-lon 80.27 --groom-tz Asia/Kolkata
+qae serve                          # local JSON API on http://127.0.0.1:8765/v1/...
 ```
 
 Births during a repeated daylight-saving hour need `--fold 0` (first occurrence) or `--fold 1` (second). Clock times skipped by daylight saving are rejected.
@@ -89,6 +96,41 @@ from quick_astro_engine.rules import find_yogas
 report = find_yogas(chart, strength={b: p.ratio for b, p in sb.planets.items()})
 for m in report:
     print(m.name, m.status.value, m.tradition.value, m.explanation)
+```
+
+### Panchangam (Tamil Thirukanitha style)
+
+```python
+from datetime import date
+from quick_astro_engine.panchang import panchangam
+pc = panchangam(date(2025, 4, 14), 13.0827, 80.2707, timezone="Asia/Kolkata")
+print(pc.tamil_date.month, pc.tamil_date.day, pc.samvatsara.name, pc.vara.name)
+for t in pc.tithis:
+    print(t.name, t.start, t.end)
+print(pc.rahu_kalam.start, pc.rahu_kalam.end)
+```
+
+The Tamil daily tables (Gowri Nalla Neram, Nalla Neram, Soolam, Tamil yogam) are empty until they are loaded from your almanac through `PanchangSettings` / `TamilAlmanacTables`. Gulika and Mandi as points: `quick_astro_engine.panchang.upagraha.gulika_mandi(birth)`.
+
+### Transits and matching
+
+```python
+from datetime import datetime, UTC
+from quick_astro_engine.transit import find_ingresses, saturn_transits_for_chart, ashtakoota, porutham
+ing = find_ingresses(Body.JUPITER, datetime(2025, 1, 1, tzinfo=UTC), datetime(2027, 1, 1, tzinfo=UTC))
+ss = saturn_transits_for_chart(chart, datetime(2020, 1, 1, tzinfo=UTC), datetime(2040, 1, 1, tzinfo=UTC))
+ak = ashtakoota(chart, chart)                                # bride, groom: charts or Moon longitudes
+print(ak.total, [(k.name, k.points) for k in ak.kootas])
+print(porutham(chart, chart).matched_count)
+```
+
+### Star-based and custom ayanamsas
+
+```python
+from quick_astro_engine.sidereal.ayanamsa import Ayanamsa, AyanamsaModel
+rasi_chart(birth, Settings(ayanamsa=Ayanamsa.TRUE_CHITRA))   # Spica fixed at 180°
+mine = AyanamsaModel("mine", "My ayanamsa", 2451545.0, 23.85, "my source")  # value at J2000 TT
+rasi_chart(birth, Settings(ayanamsa=mine))
 ```
 
 ### Everything at once, and JSON

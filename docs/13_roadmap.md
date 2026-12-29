@@ -2,7 +2,7 @@
 
 Deliverable 13. Effort is in **focused engineer-weeks for one experienced Python developer** working with Claude. It includes tests and docs but not waiting time for reference data. Complexity: L (arithmetic/tables), M (spherical astronomy or root-finding), H (many interacting conventions).
 
-Status as of 29 Dec 2026: Phase 1 is complete (core conventions approved). Phase 2 is about 80% done. Remaining: Horizons fixture capture (owner runs one script), moon phases and sankranti search, and the sunrise convention once the almanac pages arrive.
+**Status, 29 Dec 2026 (v0.9.0):** Phases 1–8 and 10 are implemented and tested (1,240+ tests). Phase 9 validation is done against independent software and published astronomical data. Validation against the owner's references is still waiting on data: the JPL Horizons fixture script, Jagannatha Hora exports, and Thirukanitha almanac pages. v1.0.0 will be tagged once those pass.
 
 ---
 

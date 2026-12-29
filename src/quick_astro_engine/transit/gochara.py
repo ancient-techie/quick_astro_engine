@@ -17,11 +17,12 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 
 from ..astronomy.skyfield_backend import SkyfieldBackend, get_backend
+from ..chart.ayanamsa import resolve
 from ..chart.rasi import RasiChart
 from ..chart.signs import house_from
 from ..constants import NAVAGRAHA, Body
 from ..settings import NodeType, Settings
-from ..sidereal.ayanamsa import MODELS, tropical_to_sidereal
+from ..sidereal.ayanamsa import tropical_to_sidereal
 from ..sidereal.nakshatra import SiderealPlacement, placement
 from ..strength.ashtakavarga import ashtakavarga
 from ..strength.settings import StrengthSettings
@@ -66,7 +67,7 @@ def transit_positions(
     st = settings or natal.settings
     be = backend or get_backend()
     eo = be.earth_orientation(when)
-    ayan = MODELS[st.ayanamsa].true(eo.jd_tt, eo.nutation_longitude)
+    ayan = resolve(st.ayanamsa, be).true(eo.jd_tt, eo.nutation_longitude)
     lagna = natal.lagna.sign_index
     moon = natal.grahas[Body.MOON].sidereal.sign_index
     positions: dict[Body, TransitPosition] = {}
