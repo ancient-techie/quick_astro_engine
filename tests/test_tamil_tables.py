@@ -30,3 +30,10 @@ def test_mula_second_varjyam_default():
     pc = panchangam(date(2024, 11, 5), 13.0827, 80.2707, timezone="Asia/Kolkata", settings=st)
     starts = [w.start.astimezone(pc.zone).strftime("%H:%M") for w in pc.varjyam]
     assert any(s.startswith("18:1") for s in starts), starts
+
+
+def test_soolam_default_directions():
+    # Drik Panchang (Thiru Ganita), Chennai, Monday 14 Apr 2025: Disha Shool East.
+    pc = panchangam(date(2025, 4, 14), 13.0827, 80.2707, timezone="Asia/Kolkata")
+    assert pc.soolam is not None
+    assert "East" in str(pc.soolam)

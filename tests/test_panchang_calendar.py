@@ -256,7 +256,7 @@ def test_default_tamil_tables(backend):
     # empty until the owner's almanac supplies them.
     p = day(backend, date(2024, 4, 13))
     assert len(p.gowri) == 16 and p.nalla_neram
-    assert p.tamil_yogam == () and p.soolam is None
+    assert p.tamil_yogam == () and p.soolam is not None
     assert not any("Gowri table not supplied" in n for n in p.notes)
 
 

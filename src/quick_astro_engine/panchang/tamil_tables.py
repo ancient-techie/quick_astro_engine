@@ -47,11 +47,27 @@ GOWRI_NIGHT = (
     (L, D, S, SO, U, V, A, SO),  # Saturday (as published; UNVERIFIED)
 )
 
+#: Soolam (Disha Shool) direction by weekday, Sunday first, as shown on Drik
+#: Panchang's Tamil daily pages for Chennai, 13-19 April 2025 (Thiru Ganita).
+#: The Parigaram remedies are not given there, so they are left empty.
+SOOLAM = (
+    ("West", ""),  # Sunday
+    ("East", ""),  # Monday
+    ("North", ""),  # Tuesday
+    ("North", ""),  # Wednesday
+    ("South", ""),  # Thursday
+    ("West", ""),  # Friday
+    ("East", ""),  # Saturday
+)
+
 GOWRI_PAMBU = TamilAlmanacTables(
     gowri_day=GOWRI_DAY,
     gowri_night=GOWRI_NIGHT,
+    soolam=SOOLAM,
     source=(
-        "Gowri: Pambu Panchangam table as published by drikpanchang.com "
-        "(read 2026-12-29); UNVERIFIED against the owner's almanac"
+        "Gowri: Pambu Panchangam table as published by drikpanchang.com; "
+        "Soolam directions: drikpanchang.com Tamil daily pages (read "
+        "2026-12-29); UNVERIFIED against the owner's almanac; Parigaram, "
+        "fixed Nalla Neram and Tamil yogam not supplied"
     ),
 )
