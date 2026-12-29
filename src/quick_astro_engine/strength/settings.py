@@ -24,7 +24,7 @@ yuddha_amount              RAMAN (tri-bala / disc)      BPHS (Shadbala differenc
 luminary_cheshta           doubled inside Kala Bala     Sun Ayana / Moon Paksha
                                                         as Cheshta
 drik_mode                  all aspects quartered        Jupiter/Mercury in full
-ashtakavarga_table         Table A (Raman)              Table B (BPHS-S reading)
+ashtakavarga_table         Table B (BPHS)               Table B (BPHS)
 =========================  ===========================  ==========================
 
 Evidence for the RAMAN column of ``declination`` and ``drik_mode``: for Raman's
@@ -250,7 +250,11 @@ class AshtakavargaTable(str, Enum):
 
     #: Table A: Phaladeepika XXII.4 text / Raman / Varahamihira's reading.
     A_RAMAN = "a_raman"
-    #: Table B: BPHS-S 66.46-48 OCR reading (PyJHora "Parashari" default).
+    #: Table B: BPHS (R. Santhanam translation, ch. 66, vv. 20-22 Moon and
+    #: 35-38 Venus).  Those verses list the karana (no-bindu) places per
+    #: house; their counts total 47 and 44, i.e. 96 - 49 and 96 - 52, and the
+    #: complements give exactly these cells.  Checked on 29 Dec 2026 from the
+    #: archive.org full text.  Default for both profiles.
     B_BPHS = "b_bphs"
 
 
@@ -288,7 +292,8 @@ _PROFILE_DEFAULTS: dict[StrengthProfile, dict[str, Enum]] = {
         "drik_mode": DrikMode.QUARTER_ALL,
         "yuddha_amount": YuddhaAmount.RAMAN,
         "luminary_cheshta": LuminaryCheshta.RAMAN_DOUBLED_IN_KALA,
-        "ashtakavarga_table": AshtakavargaTable.A_RAMAN,
+        # Ashtakavarga follows BPHS in both profiles (verified, see enum).
+        "ashtakavarga_table": AshtakavargaTable.B_BPHS,
     },
     StrengthProfile.BPHS: {
         "saptavargaja_series": SaptavargajaSeries.BPHS,

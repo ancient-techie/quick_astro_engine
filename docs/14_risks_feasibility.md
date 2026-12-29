@@ -39,7 +39,7 @@ From the research notes' "Unverified" lists, consolidated:
 2. **Panchangam tables:** Durmuhurtam (Thu/Fri and Tuesday night), Amrita Kalam, Mula Varjyam (56 vs 20 + 56), night Rahu Kalam, Mandi ghati verse.
 3. **Moon combustion orb:** 12° not found in Surya Siddhanta ch. 9.
 4. **Vargas:** D60 benefic/malefic labels; Raman hora, Kalachakra and nadi navamsa rules.
-5. **Ashtakavarga:** printed BPHS reading of the Moon/Venus variant cells; shodhana wording; Virgo multiplier (5 vs 6).
+5. **Ashtakavarga:** ~~Moon/Venus variant cells~~ resolved (BPHS ch. 66, Table B); still open: shodhana wording; Virgo multiplier (5 vs 6).
 6. **Raman's *Graha and Bhava Balas*,** read directly: Saptavargaja series, Drekkana order, Yuddha formula, Bhava Dig Bala, Sun minimum.
 7. **Yoga sources:** classical sources for Chandra-Mangala and Budha-Aditya; Phaladeepika 7.30 Neecha Bhanga condition; Kuja dosha house set.
 8. **Rahu/Ketu dignity and aspects:** no primary citation; off by default.
@@ -58,7 +58,7 @@ All are implemented as options with the stated default and marked `UNVERIFIED` i
 * **Aspect strength:** whether Raman caps the special-aspect add-on at 60 virupas (Saturn 60–90° reaches 90 uncapped).
 * **Dasha:** Yogini table and start rule; Ashtottari start rule and applicability.
 * **Shadbala:** Raman's Cheshta mean-longitude tables (Mercury differs by ~4 virupas from his example); which planets make Mercury malefic; twilight rule (off); 7-rupa Bhava minimum; equal vs unequal horas; whether Raman folds Dig Bala (his example shows 64.30 > 60).
-* **Ashtakavarga:** who counts as an occupant in Ekadhipatya shodhana (default: seven planets).
+* **Ashtakavarga:** benefic-place tables verified against BPHS ch. 66 (Santhanam) on 29 Dec 2026 (Moon and Venus every cell; Mars, Jupiter and Saturn per-house counts); still open: who counts as an occupant in Ekadhipatya shodhana (default: seven planets).
 * **Yogas:** Kuja dosha cancellations reported but not applied; Neecha Bhanga PD 7.26 reading of "kendra from the Moon"; Adhi yoga reading; Raja-yoga dusthana exclusion applied by default; Pitru dosha off by default; Kuja rasi-sandhi, "both partners manglik", Budha-Aditya orb, Vesi/Vasi sub-types not implemented.
 
 ## Open items found during implementation (Phases 3 and 8)

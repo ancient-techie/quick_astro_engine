@@ -484,3 +484,15 @@ def test_yuddha_bphs_amount():
 def test_no_war_for_sun_moon_or_wide_pairs():
     pos = dict(BASE, **{MO: 100.2, MA: 101.5})  # Sun-Moon close; Mars 1.5 from Sun
     assert shadbala_from_inputs(_inputs(pos=pos)).wars == ()
+
+
+def test_required_rupas_match_bphs_27_32_33():
+    # BPHS 27.32-33 (Santhanam): 390, 360, 300, 420, 390, 330 and 300 virupas
+    # for the Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn.
+    from quick_astro_engine.constants import Body
+    from quick_astro_engine.strength.tables import REQUIRED_RUPAS
+
+    virupas = [390, 360, 300, 420, 390, 330, 300]
+    bodies = [Body.SUN, Body.MOON, Body.MARS, Body.MERCURY, Body.JUPITER, Body.VENUS, Body.SATURN]
+    for body, v in zip(bodies, virupas, strict=True):
+        assert REQUIRED_RUPAS[body] * 60 == v

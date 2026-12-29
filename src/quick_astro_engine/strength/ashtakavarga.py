@@ -115,7 +115,9 @@ BAV_COMMON: dict[Body, dict[str, frozenset[int]]] = {
 #: (T) Variant cells, R4 §3.1-3.2.  Table A: Phaladeepika XXII.4 text (Jupiter
 #: row from its footnote, Varahamihira's reading) and Raman/astrobix (Venus from
 #: Mars per Raman and tempora.ltd).  Table B: BPHS-S 66.46-48 / 66.56-58 OCR
-#: reading and PD main text (UNVERIFIED against a clean printed copy, R4 §7 #9).
+#: reading and PD main text.  Table B verified against the Santhanam
+#: translation (ch. 66 vv. 20-22, 35-38) via the complement of the karana
+#: lists, whose totals check (47 = 96 - 49, 44 = 96 - 52).  Table B is the default.
 BAV_VARIANTS: dict[AshtakavargaTable, dict[Body, dict[str, frozenset[int]]]] = {
     AshtakavargaTable.A_RAMAN: {
         _MO: {
@@ -152,7 +154,7 @@ EKADHIPATYA_PAIRS: tuple[tuple[int, int], ...] = ((0, 7), (2, 5), (8, 11), (1, 6
 
 
 def bav_table(
-    table: AshtakavargaTable = AshtakavargaTable.A_RAMAN,
+    table: AshtakavargaTable = AshtakavargaTable.B_BPHS,
 ) -> dict[Body, dict[str, frozenset[int]]]:
     """(T) Full benefic-place table: ``[planet][contributor] -> houses``."""
     out = {p: dict(rows) for p, rows in BAV_COMMON.items()}

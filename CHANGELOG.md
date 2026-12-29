@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+* Ashtakavarga: BPHS Table B is now the default for both strength profiles. Verified against BPHS ch. 66 (Santhanam): Moon and Venus tables cell by cell; Mars, Jupiter and Saturn per-house counts.
+* Shadbala minimums confirmed against BPHS 27.32–33.
+* Soolam directions by weekday ship by default.
+
 ## 0.9.1 (29 Dec 2026)
 
 * Validated against 1,400 JPL Horizons positions (≤ 0.07″ after the frame-model offset) and a Thirukanitha Panchangam reference (Drik Panchang, Chennai, within 90 s).
