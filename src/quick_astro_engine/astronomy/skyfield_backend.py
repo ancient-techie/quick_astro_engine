@@ -168,12 +168,12 @@ class SkyfieldBackend:
             ecliptic_frame
         )
         return EclipticPosition(
-            longitude=lon.degrees % 360.0,
-            latitude=lat.degrees,
-            distance_au=dist.au,
-            longitude_speed=lon_rate.degrees.per_day,
-            latitude_speed=lat_rate.degrees.per_day,
-            distance_speed_au=dist_rate.au_per_d,
+            longitude=float(lon.degrees) % 360.0,
+            latitude=float(lat.degrees),
+            distance_au=float(dist.au),
+            longitude_speed=float(lon_rate.degrees.per_day),
+            latitude_speed=float(lat_rate.degrees.per_day),
+            distance_speed_au=float(dist_rate.au_per_d),
         )
 
     def lunar_node(self, moment_utc: datetime, true_node: bool = False) -> EclipticPosition:
@@ -194,14 +194,14 @@ class SkyfieldBackend:
             d_psi, _ = tt._nutation_angles_radians
             return (mean_node_longitude(jd_tt) + d_psi * _DEG) % 360.0
 
-        lon = node(jd)
+        lon = float(node(jd))
         step = 1.0 / 24.0
         diff = (node(jd + step) - node(jd - step) + 540.0) % 360.0 - 180.0
         return EclipticPosition(
             longitude=lon,
             latitude=0.0,
             distance_au=0.0,
-            longitude_speed=diff / (2 * step),
+            longitude_speed=float(diff / (2 * step)),
             latitude_speed=0.0,
             distance_speed_au=0.0,
         )

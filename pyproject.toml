@@ -23,6 +23,9 @@ dependencies = [
     "tzdata>=2024.1",      # Apache-2.0; IANA tz database for zoneinfo on systems without one
 ]
 
+[project.scripts]
+qae = "quick_astro_engine.cli:main"
+
 [project.optional-dependencies]
 # JPL DE440 (1550-2650, ~114 MB) via PyPI, unmodified NAIF kernel in an MIT wrapper.
 ephemeris = ["naif-de440>=2020.12.21"]
