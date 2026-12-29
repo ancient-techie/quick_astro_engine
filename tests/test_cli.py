@@ -42,3 +42,15 @@ def test_varga(capsys):
     assert main(["varga", *BIRTH, "--tz", "Asia/Kolkata", "-d", "60", "--json"]) == 0
     doc = json.loads(capsys.readouterr().out)
     assert doc["data"]["division"] == 60
+
+
+def test_strength_yogas_horoscope(capsys):
+    assert main(["strength", *BIRTH, "--tz", "Asia/Kolkata"]) == 0
+    out = capsys.readouterr().out
+    assert "Sarvashtakavarga" in out and "= 337" in out
+    assert main(["yogas", *BIRTH, "--tz", "Asia/Kolkata", "--all"]) == 0
+    assert capsys.readouterr().out.strip()
+    assert main(["horoscope", *BIRTH, "--tz", "Asia/Kolkata"]) == 0
+    doc = json.loads(capsys.readouterr().out)
+    assert doc["kind"] == "horoscope"
+    assert set(doc["data"]) >= {"chart", "vargas", "dasha", "shadbala", "ashtakavarga", "yogas"}

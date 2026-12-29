@@ -221,6 +221,76 @@ def cmd_varga(args: argparse.Namespace) -> int:
     return 0
 
 
+def _birth_settings(p: argparse.ArgumentParser) -> None:
+    add_birth(p)
+    add_settings(p)
+
+
+@command("strength", "Shadbala, Bhava Bala and Ashtakavarga", _birth_settings)
+def cmd_strength(args: argparse.Namespace) -> int:
+    from .strength import ashtakavarga, bhava_bala, shadbala
+
+    birth, settings = birth_from(args), settings_from(args)
+    chart = _chart(args)
+    sb = shadbala(birth, settings, chart=chart)
+    av = ashtakavarga(chart)
+    if args.json:
+        bb = bhava_bala(birth, settings, chart=chart)
+        print(to_json({"shadbala": sb, "bhava_bala": bb, "ashtakavarga": av}, "strength"))
+        return 0
+    print(f"{'Planet':8s} {'Rupas':>7s} {'Need':>5s} {'Ratio':>6s}  Ishta  Kashta")
+    for body, p in sb.planets.items():
+        print(
+            f"{body.value:8s} {p.total_rupas:7.2f} {p.required_rupas:5.1f} {p.ratio:6.2f} "
+            f"{p.ishta_phala:6.2f} {p.kashta_phala:6.2f}"
+        )
+    print(
+        "\nSarvashtakavarga (Aries..Pisces):",
+        " ".join(f"{x:2d}" for x in av.sav),
+        f"= {av.sav_total}",
+    )
+    return 0
+
+
+def _yoga_options(p: argparse.ArgumentParser) -> None:
+    _birth_settings(p)
+    p.add_argument(
+        "--all", action="store_true", help="include non-default and later-tradition rules"
+    )
+
+
+@command("yogas", "Yogas and doshas with explanations", _yoga_options)
+def cmd_yogas(args: argparse.Namespace) -> int:
+    from .rules import find_yogas
+    from .strength import shadbala
+
+    chart = _chart(args)
+    ratios = {
+        b: p.ratio
+        for b, p in shadbala(birth_from(args), settings_from(args), chart=chart).planets.items()
+    }
+    report = find_yogas(chart, profile="all" if args.all else None, strength=ratios)
+    if args.json:
+        print(to_json(report, "yogas"))
+        return 0
+    if not report.matches:
+        print("No yogas from the selected rules.")
+    for m in report.matches:
+        who = ", ".join(getattr(b, "value", str(b)) for b in m.participants)
+        flag = "" if m.tradition.value == "classical" else f"  [{m.tradition.value}]"
+        print(f"{m.name} ({m.status.value}){flag}: {who}")
+        print(f"    {m.explanation}")
+    return 0
+
+
+@command("horoscope", "Everything: D1, vargas, dasha, strength, yogas (JSON)", _birth_settings)
+def cmd_horoscope(args: argparse.Namespace) -> int:
+    from .report import horoscope
+
+    print(to_json(horoscope(birth_from(args), settings_from(args)), "horoscope"))
+    return 0
+
+
 # -- entry point ---------------------------------------------------------------------
 
 
