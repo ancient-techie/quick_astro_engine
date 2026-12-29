@@ -128,6 +128,32 @@ print(ak.total, [(k.name, k.points) for k in ak.kootas])
 print(porutham(chart, chart).matched_count)
 ```
 
+### Many instants at once
+
+A timeline, an animation or a search over decades asks for thousands of
+positions; one chart per instant spends nearly all its time on set-up. The
+batch functions take an array of instants and make one vectorised call per
+body (each element equal to the chart's value to a few milliarcseconds):
+
+```python
+import numpy as np
+from datetime import datetime, UTC
+from quick_astro_engine.astronomy.skyfield_backend import get_backend
+from quick_astro_engine.chart.batch import sidereal_positions, ascendants
+from quick_astro_engine.constants import Body
+
+be = get_backend()
+start = be.utc_jd(datetime(2026, 1, 1, tzinfo=UTC))      # civil Julian Date
+days = start + np.arange(366)                            # a year, daily
+pos = sidereal_positions(days, (Body.SATURN, Body.RAHU))
+print(pos[Body.SATURN].longitude[:3], pos[Body.SATURN].speed[:3])
+lagna = ascendants(days, 13.0827, 80.2707)               # Chennai
+```
+
+Moonrise and moonset: `be.moon_events(start_utc, end_utc, lat, lon)` (the
+apparent upper limb), or `ecliptic_point=True` for the "Hindu" rising of the
+Moon's ecliptic point.
+
 ### Star-based and custom ayanamsas
 
 ```python

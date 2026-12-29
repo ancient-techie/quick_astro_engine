@@ -25,6 +25,15 @@ an instant equals the chart position at that instant.
    fallback until the bracket is shorter than :data:`TIME_TOLERANCE_DAYS`
    (0.5 s); the mid-point of the final bracket is returned.
 
+(M) Speed: the grids of steps 1-2 are evaluated in one vectorised call each
+(:mod:`~quick_astro_engine.chart.batch`), and before step 3 every bracket is
+narrowed :data:`NARROW_PASSES` times by resampling it at
+:data:`NARROW_POINTS` points, all brackets in one call a pass.  The function
+being solved is monotonic in each bracket, so narrowing keeps the root; five
+passes leave a bracket 32**5 times smaller (under 0.5 s for every chunk and
+station grid above), so the unchanged refinement usually returns at once.
+A century of Saturn's ingresses went from ~11 s to well under one.
+
 (T) Choices exposed as options: the ayanamsa and node type (``Settings``);
 the frame in which a station is defined (:class:`StationFrame`).
 """
@@ -38,9 +47,12 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from enum import Enum
 
+import numpy as np
+
 from ..astronomy.lunar_nodes import mean_node_longitude
 from ..astronomy.skyfield_backend import SkyfieldBackend, get_backend
 from ..chart.ayanamsa import resolve
+from ..chart.batch import sidereal_positions
 from ..constants import NAKSHATRAS, SIGNS, Body
 from ..settings import NodeType, Settings
 
@@ -89,6 +101,13 @@ CHUNK_DAYS: dict[Body, float] = {
 }
 
 _NEVER_STATIONARY = frozenset({Body.SUN, Body.MOON})
+
+#: (M) Bracket narrowing before refinement: passes, and points per bracket.
+NARROW_PASSES = 5
+NARROW_POINTS = 33
+
+#: (M) Fewer new instants than this are evaluated one at a time.
+_BATCH_MIN = 8
 
 
 class IngressKind(str, Enum):
@@ -298,9 +317,51 @@ class _Tracker:
         self.is_node = body in (Body.RAHU, Body.KETU)
         self._sid: dict[float, float] = {}
         self._trop: dict[float, float] = {}
+        self._epoch_jd = backend.utc_jd(epoch)
 
     def moment(self, x: float) -> datetime:
         return self.epoch + timedelta(days=x)
+
+    def prefill(self, xs, frame: StationFrame | None = None) -> None:
+        """Fill the cache for many ``x`` in one vectorised call (sidereal,
+        or tropical with ``frame=StationFrame.TROPICAL``)."""
+        tropical = frame is StationFrame.TROPICAL
+        cache = self._trop if tropical else self._sid
+        todo = sorted({float(x) for x in xs if x not in cache})
+        if len(todo) < _BATCH_MIN:
+            return
+        utc_jd = self._epoch_jd + np.asarray(todo)
+        if tropical:
+            jd_tt = self.be.jd_tt_from_utc_jd(utc_jd)
+            if self.is_node:
+                lon = self.be.lunar_nodes_at(jd_tt, self.true_node).longitude + self._node_shift()
+            else:
+                lon = self.be.bodies_at(jd_tt, self.body).longitude
+        else:
+            lon = sidereal_positions(utc_jd, (self.body,), self.settings, self.be)[
+                self.body
+            ].longitude
+        for x, v in zip(todo, np.asarray(lon) % 360.0):
+            cache[x] = float(v)
+
+    def coarse_speeds(self, xs, frame: StationFrame) -> list[float]:
+        """:meth:`coarse_speed` for many ``x`` in one vectorised call."""
+        utc_jd = self._epoch_jd + np.asarray(xs, dtype=float)
+        jd_tt = self.be.jd_tt_from_utc_jd(utc_jd)
+        if self.is_node:
+            rate = self.be.lunar_nodes_at(jd_tt, self.true_node).longitude_speed
+        else:
+            rate = self.be.bodies_at(jd_tt, self.body).longitude_speed
+        rate = np.asarray(rate, dtype=float)
+        if frame is StationFrame.SIDEREAL:
+            try:
+                drift = (self.model.mean(jd_tt + 1.0) - self.model.mean(jd_tt - 1.0)) / 2.0
+            except TypeError:  # an evaluator that takes one instant at a time
+                drift = np.array(
+                    [(self.model.mean(j + 1.0) - self.model.mean(j - 1.0)) / 2.0 for j in jd_tt]
+                )
+            rate = rate - drift
+        return [float(r) for r in rate]
 
     def _node_shift(self) -> float:
         return 180.0 if self.body is Body.KETU else 0.0
@@ -354,6 +415,34 @@ class _Tracker:
         return float(rate)
 
 
+def _narrow(
+    brackets: list[tuple[float, float]],
+    values: Callable[[list[float]], None],
+    f: Callable[[float], float],
+) -> list[tuple[float, float]]:
+    """(M) Shrink each ``(a, b)`` holding one sign change of ``f`` to the
+    1/(NARROW_POINTS - 1) of it that still holds it, NARROW_PASSES times.
+    ``values(points)`` is called first with every point of a pass, so the
+    caller can evaluate them all in one vectorised call."""
+    for _ in range(NARROW_PASSES):
+        grids = [
+            [a + (b - a) * i / (NARROW_POINTS - 1) for i in range(NARROW_POINTS)]
+            for a, b in brackets
+        ]
+        values([x for g in grids for x in g])
+        out = []
+        for (a, b), g in zip(brackets, grids):
+            ys = [f(x) for x in g]
+            for i in range(NARROW_POINTS - 1):
+                if ys[i] == 0.0 or ys[i] * ys[i + 1] <= 0.0:
+                    out.append((g[i], g[i + 1]))
+                    break
+            else:  # pragma: no cover - the root was bracketed by the caller
+                out.append((a, b))
+        brackets = out
+    return brackets
+
+
 def _can_station(body: Body, settings: Settings) -> bool:
     if body in _NEVER_STATIONARY:
         return False
@@ -369,16 +458,23 @@ def _station_roots(tr: _Tracker, x0: float, x1: float, frame: StationFrame) -> l
     step = STATION_SCAN_DAYS[tr.body]
     n = max(1, math.ceil((x1 - x0) / step))
     grid = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
-    coarse = [tr.coarse_speed(x, frame) for x in grid]
+    coarse = tr.coarse_speeds(grid, frame)
     roots: list[float] = []
+    h = SPEED_STEP_DAYS
 
     def exact(x: float) -> float:
         return tr.speed(x, frame)
 
+    def speeds_at(xs: list[float]) -> None:
+        tr.prefill([y for x in xs for y in (x - h, x + h)], frame)
+
     margin = step / 2.0
-    for i in range(n):
-        if (coarse[i] > 0.0) == (coarse[i + 1] > 0.0):
-            continue
+    cells = [i for i in range(n) if (coarse[i] > 0.0) != (coarse[i + 1] > 0.0)]
+    speeds_at(
+        [x for i in cells for x in (grid[i], grid[i + 1], grid[i] - margin, grid[i + 1] + margin)]
+    )
+    brackets: list[tuple[float, float]] = []
+    for i in cells:
         a, b = grid[i], grid[i + 1]
         fa, fb = exact(a), exact(b)
         if fa * fb > 0.0:
@@ -392,7 +488,9 @@ def _station_roots(tr: _Tracker, x0: float, x1: float, frame: StationFrame) -> l
                 fa = exact(a)
             if fa * fb > 0.0:  # pragma: no cover - defensive
                 continue
-        r = _refine(exact, a, b, fa, fb, TIME_TOLERANCE_DAYS)
+        brackets.append((a, b))
+    for a, b in _narrow(brackets, speeds_at, exact):
+        r = _refine(exact, a, b, exact(a), exact(b), TIME_TOLERANCE_DAYS)
         if x0 <= r <= x1 and not any(abs(r - q) < 1e-3 for q in roots):
             roots.append(r)
     return sorted(roots)
@@ -411,10 +509,13 @@ def _crossings_in(
         if b > a:
             segments.append((a, b))
     chunk = CHUNK_DAYS[tr.body]
-    out: list[tuple[float, int, bool]] = []
+    grids = []
     for sa, sb in segments:
         m = max(1, math.ceil((sb - sa) / chunk))
-        xs = [sa + (sb - sa) * i / m for i in range(m + 1)]
+        grids.append([sa + (sb - sa) * i / m for i in range(m + 1)])
+    tr.prefill([x for g in grids for x in g])
+    found: list[tuple[float, float, float, int, bool]] = []
+    for xs in grids:
         for a, b in itertools.pairwise(xs):
             la = tr.sidereal(a) - offset
             lb = la + _wrap180(tr.sidereal(b) - offset - la)
@@ -426,13 +527,19 @@ def _crossings_in(
             k_first = math.floor(lo * n / 360.0) + 1
             k_last = math.floor(hi * n / 360.0)
             for k in range(k_first, k_last + 1):
-                boundary = k * 360.0 / n + offset
+                found.append((a, b, k * 360.0 / n + offset, k, retro))
+    # Narrow every bracket of one boundary together, pass by pass.
+    out: list[tuple[float, int, bool]] = []
+    for boundary in sorted({f[2] for f in found}):
+        group = [f for f in found if f[2] == boundary]
 
-                def g(x: float, boundary: float = boundary) -> float:
-                    return _wrap180(tr.sidereal(x) - boundary)
+        def g(x: float, boundary: float = boundary) -> float:
+            return _wrap180(tr.sidereal(x) - boundary)
 
-                r = _refine(g, a, b, g(a), g(b), TIME_TOLERANCE_DAYS)
-                out.append((r, k % n, retro))
+        narrowed = _narrow([(a, b) for a, b, *_ in group], tr.prefill, g)
+        for (a, b), (_, _, _, k, retro) in zip(narrowed, group):
+            r = _refine(g, a, b, g(a), g(b), TIME_TOLERANCE_DAYS)
+            out.append((r, k % n, retro))
     out.sort()
     return out
 

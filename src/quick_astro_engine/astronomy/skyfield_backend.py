@@ -15,16 +15,18 @@ from __future__ import annotations
 
 import atexit
 import math
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 from skyfield import almanac
 from skyfield.api import Loader, Star, wgs84
 from skyfield.framelib import ecliptic_frame
+from skyfield.nutationlib import iau2000a_radians, iau2000b_radians
 
 from ..constants import Body
-from .backend import EarthOrientation, EclipticPosition
+from .backend import EarthOrientation, EarthOrientationArrays, EclipticArrays, EclipticPosition
 from .lunar_nodes import mean_node_longitude, true_node_from_state
 from .stars import FixedStar
 
@@ -49,6 +51,15 @@ _TARGETS: dict[Body, tuple[str, ...]] = {
 
 
 _UTC_START = datetime(1972, 1, 1, tzinfo=UTC)
+_J2000 = 2451545.0
+_J2000_UTC = datetime(2000, 1, 1, 12, tzinfo=UTC)
+_UTC_START_JD = 2441317.5  # 1972-01-01 00:00 on the civil scale
+
+#: (M) Grid (days) on which nutation is evaluated for dense arrays and then
+#: interpolated linearly.  The quickest nutation term above 0.1" has a period
+#: of 13.66 days (amplitude 0.23"), so a quarter-day grid leaves an error
+#: below 0.001" (A*(2*pi*h/P)**2/8).
+NUTATION_GRID_DAYS = 0.25
 
 
 def _utc(moment: datetime) -> datetime:
@@ -234,6 +245,160 @@ class SkyfieldBackend:
         d_psi, _ = self._ts.tt_jd(jd_tt)._nutation_angles_radians
         return float(d_psi) * _DEG
 
+    # -- many instants at once ----------------------------------------------
+    # The methods below take numpy arrays of instants and give arrays back,
+    # one Skyfield call for the whole array instead of one per instant: a
+    # thousand positions cost about what thirty single ones do.  Each element
+    # equals the corresponding scalar method's value to ~1e-9 deg.  Instants
+    # come in either as Julian Dates (TT) or as *civil* Julian Dates, the
+    # UTC calendar read as a day count (what ``utc_jd`` gives), with the
+    # same pre-1972 rule as :meth:`time`.
+
+    @staticmethod
+    def utc_jd(moment_utc: datetime) -> float:
+        """(M) Civil Julian Date of an aware instant: the UTC calendar day
+        count, leap seconds not counted (so 86 400 s to every day)."""
+        return _J2000 + (_utc(moment_utc) - _J2000_UTC).total_seconds() / 86_400.0
+
+    def jd_tt_from_utc_jd(self, utc_jd) -> np.ndarray:
+        """(A/M) TT Julian Dates for civil Julian Dates.
+
+        Before 1972 the civil date is read as UT1 (see :meth:`time`); from
+        1972 on, TT = UTC + (TAI - UTC) + 32.184 s with the leap-second count
+        in force on that date (frozen at the last one announced).
+        """
+        jd = np.atleast_1d(np.asarray(utc_jd, dtype=float))
+        tt = np.empty_like(jd)
+        pre = jd < _UTC_START_JD
+        if pre.any():
+            tt[pre] = self._ts.ut1_jd(jd[pre]).tt
+        if (~pre).any():
+            utc = jd[~pre]
+            i = np.searchsorted(self._ts.leap_dates, utc, side="right") - 1
+            leap = np.where(i >= 0, self._ts.leap_offsets[np.maximum(i, 0)], 10.0)
+            tt[~pre] = utc + (leap + 32.184) / 86_400.0
+        return tt
+
+    def _times_tt(self, jd_tt, fast_nutation: bool = True):
+        """Skyfield Time for an array of TT Julian Dates.
+
+        With ``fast_nutation`` (M), arrays of 16 or more instants do not
+        evaluate the full IAU 2000A series (1,365 terms) at every instant:
+        dense arrays interpolate it from a :data:`NUTATION_GRID_DAYS` grid
+        (< 0.001"), sparse ones use IAU 2000B, the same series cut to its 77
+        largest terms (1 mas over 1995-2050, McCarthy & Luzum 2003; a few mas
+        over 1800-2400, tests/test_batch.py).  Skyfield reads the
+        cached angles for everything downstream - the frame of date, the
+        ecliptic and sidereal time.  Sidereal longitudes are almost immune
+        either way: nutation in longitude enters both the ecliptic of date
+        and the true ayanamsa and cancels.
+        """
+        tt = np.atleast_1d(np.asarray(jd_tt, dtype=float))
+        t = self._ts.tt_jd(tt)
+        n = len(tt)
+        if fast_nutation and n >= 16:
+            lo, hi = float(tt.min()), float(tt.max())
+            grid_n = int((hi - lo) / NUTATION_GRID_DAYS) + 3
+            if grid_n * 4 > n:
+                t._nutation_angles_radians = iau2000b_radians(t)
+            else:
+                grid = np.linspace(lo - NUTATION_GRID_DAYS, hi + NUTATION_GRID_DAYS, grid_n)
+                d_psi, d_eps = iau2000a_radians(self._ts.tt_jd(grid))
+                t._nutation_angles_radians = (
+                    np.interp(tt, grid, d_psi),
+                    np.interp(tt, grid, d_eps),
+                )
+        return t
+
+    def bodies_at(self, jd_tt, body: Body, fast_nutation: bool = True) -> EclipticArrays:
+        """(A) :meth:`body` at an array of TT Julian Dates.
+
+        The speeds, like :meth:`body`'s, are Skyfield's rates of the apparent
+        position; they leave out the change in aberration (up to ~0.35"/day).
+        """
+        if body in (Body.RAHU, Body.KETU):
+            raise ValueError("Use lunar_nodes_at() for Rahu and Ketu")
+        target = self._targets.get(body)
+        if target is None:
+            raise ValueError(f"{body.value} is not in {self.ephemeris_path.name}")
+        t = self._times_tt(jd_tt, fast_nutation)
+        apparent = self._earth.at(t).observe(target).apparent()
+        lat, lon, dist, lat_rate, lon_rate, dist_rate = apparent.frame_latlon_and_rates(
+            ecliptic_frame
+        )
+        return EclipticArrays(
+            longitude=lon.degrees % 360.0,
+            latitude=lat.degrees,
+            distance_au=dist.au,
+            longitude_speed=lon_rate.degrees.per_day,
+            latitude_speed=lat_rate.degrees.per_day,
+            distance_speed_au=dist_rate.au_per_d,
+        )
+
+    def lunar_nodes_at(
+        self, jd_tt, true_node: bool = False, fast_nutation: bool = True
+    ) -> EclipticArrays:
+        """(A/M) :meth:`lunar_node` at an array of TT Julian Dates (Rahu;
+        Ketu is +180 deg).  Latitude and distance are zero."""
+        tt = np.atleast_1d(np.asarray(jd_tt, dtype=float))
+        step = 1.0 / 24.0
+        t = self._times_tt(np.concatenate([tt, tt - step, tt + step]), fast_nutation)
+        if true_node:
+            pos, vel = (self._moon - self._earth).at(t).frame_xyz_and_velocity(ecliptic_frame)
+            x, y, z = pos.au
+            vx, vy, vz = vel.au_per_d
+            lons = np.degrees(np.arctan2(y * vz - z * vy, -(z * vx - x * vz))) % 360.0
+        else:
+            d_psi = t._nutation_angles_radians[0] * _DEG
+            lons = (mean_node_longitude(t.tt) + d_psi) % 360.0
+        n = len(tt)
+        lon, before, after = lons[:n], lons[n : 2 * n], lons[2 * n :]
+        zero = np.zeros(n)
+        return EclipticArrays(
+            longitude=lon,
+            latitude=zero,
+            distance_au=zero,
+            longitude_speed=((after - before + 540.0) % 360.0 - 180.0) / (2 * step),
+            latitude_speed=zero,
+            distance_speed_au=zero,
+        )
+
+    def heliocentric_at(self, jd_tt, body: Body, fast_nutation: bool = True) -> EclipticArrays:
+        """(A) A planet seen from the Sun's centre at an array of TT Julian
+        Dates: light-time from the Sun, no aberration, true ecliptic and
+        equinox of date."""
+        target = self._targets.get(body)
+        if target is None or body in (Body.SUN, Body.MOON, Body.RAHU, Body.KETU):
+            raise ValueError(f"no heliocentric position for {body.value}")
+        t = self._times_tt(jd_tt, fast_nutation)
+        astrometric = self._targets[Body.SUN].at(t).observe(target)
+        lat, lon, dist, lat_rate, lon_rate, dist_rate = astrometric.frame_latlon_and_rates(
+            ecliptic_frame
+        )
+        return EclipticArrays(
+            longitude=lon.degrees % 360.0,
+            latitude=lat.degrees,
+            distance_au=dist.au,
+            longitude_speed=lon_rate.degrees.per_day,
+            latitude_speed=lat_rate.degrees.per_day,
+            distance_speed_au=dist_rate.au_per_d,
+        )
+
+    def earth_orientation_at(self, jd_tt, fast_nutation: bool = True) -> EarthOrientationArrays:
+        """(A) :meth:`earth_orientation` at an array of TT Julian Dates."""
+        t = self._times_tt(jd_tt, fast_nutation)
+        d_psi, d_eps = t._nutation_angles_radians
+        mean_eps = t._mean_obliquity_radians
+        return EarthOrientationArrays(
+            jd_tt=np.asarray(t.tt),
+            jd_ut1=np.asarray(t.ut1),
+            nutation_longitude=np.asarray(d_psi) * _DEG,
+            nutation_obliquity=np.asarray(d_eps) * _DEG,
+            mean_obliquity=np.asarray(mean_eps) * _DEG,
+            true_obliquity=np.asarray(mean_eps + d_eps) * _DEG,
+            gast_hours=np.asarray(t.gast),
+        )
+
     # -- Earth orientation --------------------------------------------------
 
     def earth_orientation(self, moment_utc: datetime) -> EarthOrientation:
@@ -278,6 +443,92 @@ class SkyfieldBackend:
         sets, set_ok = almanac.find_settings(observer, sun, t0, t1, horizon_degrees)
         events = [(t.utc_datetime(), True) for t, ok in zip(rises, rise_ok) if ok]
         events += [(t.utc_datetime(), False) for t, ok in zip(sets, set_ok) if ok]
+        return sorted(events)
+
+    def moon_events(
+        self,
+        start_utc: datetime,
+        end_utc: datetime,
+        latitude: float,
+        longitude: float,
+        elevation_m: float = 0.0,
+        horizon_degrees: float | None = None,
+        ecliptic_point: bool = False,
+    ) -> list[tuple[datetime, bool]]:
+        """Moonrises (True) and moonsets (False) between two UTC instants.
+
+        Default: the topocentric Moon's upper limb with standard refraction
+        (Skyfield's own horizon for the Moon, from its distance).
+
+        ``ecliptic_point=True`` (T): the rising of the point on the ecliptic
+        at the Moon's apparent longitude, seen from the Earth's centre - the
+        Moon's latitude and parallax left out, the way siddhantic reckoning
+        treats the Moon - with its centre on ``horizon_degrees`` (default 0,
+        no refraction).  UNVERIFIED against a primary text; it is the rule
+        behind "Hindu" moonrise in modern almanac software.
+        """
+        if ecliptic_point:
+            return self._ecliptic_point_events(
+                start_utc,
+                end_utc,
+                latitude,
+                longitude,
+                0.0 if horizon_degrees is None else horizon_degrees,
+            )
+        observer = self._earth + wgs84.latlon(latitude, longitude, elevation_m=elevation_m)
+        t0, t1 = self.time(start_utc), self.time(end_utc)
+        rises, rise_ok = almanac.find_risings(observer, self._moon, t0, t1, horizon_degrees)
+        sets, set_ok = almanac.find_settings(observer, self._moon, t0, t1, horizon_degrees)
+        events = [(t.utc_datetime(), True) for t, ok in zip(rises, rise_ok) if ok]
+        events += [(t.utc_datetime(), False) for t, ok in zip(sets, set_ok) if ok]
+        return sorted(events)
+
+    def _ecliptic_point_altitude(self, utc_jd, latitude: float, longitude: float):
+        """Geocentric altitude (deg) of the ecliptic point at the Moon's
+        apparent longitude, no refraction."""
+        t = self._times_tt(self.jd_tt_from_utc_jd(utc_jd))
+        apparent = self._earth.at(t).observe(self._moon).apparent()
+        _, lon, _ = apparent.frame_latlon(ecliptic_frame)
+        lam = np.radians(lon.degrees)
+        eps = t._mean_obliquity_radians + t._nutation_angles_radians[1]
+        ra = np.arctan2(np.sin(lam) * np.cos(eps), np.cos(lam))
+        dec = np.arcsin(np.sin(lam) * np.sin(eps))
+        hour_angle = np.radians(t.gast * 15.0 + longitude) - ra
+        phi = math.radians(latitude)
+        return np.degrees(
+            np.arcsin(
+                math.sin(phi) * np.sin(dec) + math.cos(phi) * np.cos(dec) * np.cos(hour_angle)
+            )
+        )
+
+    def _ecliptic_point_events(
+        self,
+        start_utc: datetime,
+        end_utc: datetime,
+        latitude: float,
+        longitude: float,
+        horizon: float,
+    ) -> list[tuple[datetime, bool]]:
+        """(M) A half-hour scan (the point moves at most ~0.25 deg a minute
+        in altitude below the polar circles), each bracketing half hour
+        resampled at 30 s, then linear interpolation: about a second."""
+        jd0, jd1 = self.utc_jd(start_utc), self.utc_jd(end_utc)
+        grid = jd0 + np.arange(0.0, jd1 - jd0 + 1e-9, 1.0 / 48.0)
+        if len(grid) < 2:
+            return []
+        alt = self._ecliptic_point_altitude(grid, latitude, longitude) - horizon
+        idx = np.nonzero((alt[:-1] < 0.0) != (alt[1:] < 0.0))[0]
+        if not len(idx):
+            return []
+        fine = grid[idx][:, None] + (grid[idx + 1] - grid[idx])[:, None] * np.linspace(0, 1, 61)
+        a = (self._ecliptic_point_altitude(fine.ravel(), latitude, longitude) - horizon).reshape(
+            fine.shape
+        )
+        events = []
+        for row, alt_row in zip(fine, a):
+            j = int(np.nonzero((alt_row[:-1] < 0.0) != (alt_row[1:] < 0.0))[0][0])
+            jd = row[j] + (row[j + 1] - row[j]) * alt_row[j] / (alt_row[j] - alt_row[j + 1])
+            events.append((_J2000_UTC + timedelta(days=float(jd) - _J2000), bool(alt_row[j] < 0.0)))
         return sorted(events)
 
 

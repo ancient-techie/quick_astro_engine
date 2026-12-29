@@ -34,7 +34,7 @@ from .elements import (
     yoga_spans,
 )
 from .settings import MonthStartRule, PanchangSettings
-from .sky import Sky
+from .sky import InterpolatedSky, Sky
 from .sun import DayTimes, day_times, horizon_altitude, local_midnight
 
 
@@ -174,7 +174,9 @@ def panchangam(
     settings = settings or PanchangSettings()
     zone = _zone(timezone, utc_offset_hours)
     be = _get_backend(backend)
-    sky = Sky(be, settings.ayanamsa)
+    # The interpolated Sky needs the batch API; any other backend gets the
+    # one-instant-at-a-time Sky (same answers, slower).
+    sky = (InterpolatedSky if hasattr(be, "bodies_at") else Sky)(be, settings.ayanamsa)
     alt = horizon_altitude(settings.sunrise, settings.horizon_dip, elevation_m)
 
     cache: dict[date, DayTimes] = {}

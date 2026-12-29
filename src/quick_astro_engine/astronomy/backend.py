@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Protocol, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 
 from ..constants import Body
 
@@ -31,6 +31,33 @@ class EclipticPosition:
     longitude_speed: float  # degrees per day
     latitude_speed: float  # degrees per day
     distance_speed_au: float  # AU per day
+
+
+@dataclass(frozen=True, slots=True)
+class EclipticArrays:
+    """:class:`EclipticPosition` for many instants at once: each field is a
+    numpy array, element *i* belonging to instant *i* (see
+    :meth:`SkyfieldBackend.bodies_at`)."""
+
+    longitude: Any  # numpy.ndarray, degrees, [0, 360)
+    latitude: Any
+    distance_au: Any
+    longitude_speed: Any  # degrees per day
+    latitude_speed: Any
+    distance_speed_au: Any
+
+
+@dataclass(frozen=True, slots=True)
+class EarthOrientationArrays:
+    """:class:`EarthOrientation` for many instants at once (numpy arrays)."""
+
+    jd_tt: Any
+    jd_ut1: Any
+    nutation_longitude: Any
+    nutation_obliquity: Any
+    mean_obliquity: Any
+    true_obliquity: Any
+    gast_hours: Any
 
 
 @dataclass(frozen=True, slots=True)
