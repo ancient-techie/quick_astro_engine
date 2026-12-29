@@ -22,7 +22,7 @@ Status: ✅ implemented and tested · 🟡 specified · ⚪ needs a source check
 | 12 | Sunrise/sunset | A/T | Skyfield search with configurable horizon: centre geometric (Hindu) / upper limb + 34′ refraction | R1 §1, R2 §4 | ✅ backend; convention setting 🟡 |
 | 13 | Moon phases, new/full moon, sankranti | A | Root-finding on elongation and sidereal solar longitude | R2 §5 | 🟡 |
 | 14 | Retrograde / station | A | Sign of geocentric longitude speed; station = speed root | R3 §6 | ✅ retrograde flag |
-| 15 | Combustion | T | Angular distance from Sun ≤ orb (Surya Siddhanta orbs; Mercury 12°/14°, Venus 8°/10° retro/direct) | R3 §6, R2 §7 | 🟡 (Moon 12° orb ⚪) |
+| 15 | Combustion | T | Angular distance from Sun ≤ orb (Surya Siddhanta orbs; Mercury 12°/14°, Venus 8°/10° retro/direct) | R3 §6, R2 §7 | ✅ |
 
 ## Sidereal layer
 
@@ -54,40 +54,40 @@ Status: ✅ implemented and tested · 🟡 specified · ⚪ needs a source check
 | # | Algorithm | Tag | Method | Reference | Status |
 |---|---|---|---|---|---|
 | 31 | D1 assembly | M | combine 3–18 | — | ✅ |
-| 32 | D2–D60 vargas, BPHS rules | T | per-division mapping functions; half-open boundaries in integer arc-seconds | R3 §1 | 🟡 |
-| 33 | Varga variants (D2, D3, D24, D60 and others) | T | named alternative mappings | R3 §1.3 | 🟡 (some ⚪) |
-| 34 | Exaltation / debilitation / moolatrikona / own | T | BPHS 3.49–54 tables | R3 §3 | 🟡 |
-| 35 | Natural, temporary, compound friendship | T/M | BPHS 3.55–58 | R3 §3 | 🟡 |
-| 36 | Graha drishti (house-based) | T | 7th for all; Mars 4/8, Jupiter 5/9, Saturn 3/10; nodes none by default | R3 §4 | 🟡 |
-| 37 | Sphuta drishti (virupas) | M/T | piecewise linear by angular distance; Raman add-on for specials | R3 §4.2 | 🟡 |
-| 38 | Lordship, functional nature, yogakaraka | T | algorithmic from BPHS 34 principles; table as test data | R3 §5 | 🟡 |
+| 32 | D2–D60 vargas, BPHS rules | T | per-division mapping functions; half-open boundaries in integer arc-seconds | R3 §1 | ✅ |
+| 33 | Varga variants (D2, D3, D24, D60 and others) | T | named alternative mappings | R3 §1.3 | ✅ |
+| 34 | Exaltation / debilitation / moolatrikona / own | T | BPHS 3.49–54 tables | R3 §3 | ✅ |
+| 35 | Natural, temporary, compound friendship | T/M | BPHS 3.55–58 | R3 §3 | ✅ |
+| 36 | Graha drishti (house-based) | T | 7th for all; Mars 4/8, Jupiter 5/9, Saturn 3/10; nodes none by default | R3 §4 | ✅ |
+| 37 | Sphuta drishti (virupas) | M/T | piecewise linear by angular distance; Raman add-on for specials | R3 §4.2 | ✅ |
+| 38 | Lordship, functional nature, yogakaraka | T | algorithmic from BPHS 34 principles; table as test data | R3 §5 | ✅ |
 
 ## Dasha
 
 | # | Algorithm | Tag | Method | Reference | Status |
 |---|---|---|---|---|---|
-| 39 | Vimshottari balance | M/T | (1 − fraction of Moon's nakshatra traversed) × lord's years | R3 §2.2 | 🟡 |
-| 40 | Sub-periods to 5 levels | M | parent × lord years / 120, starting from parent lord | R3 §2.3 | 🟡 |
-| 41 | Year length | T | 365.25 d default; 360, 365.2422, 365.25636 options | R3 §2.4 | 🟡 |
+| 39 | Vimshottari balance | M/T | (1 − fraction of Moon's nakshatra traversed) × lord's years | R3 §2.2 | ✅ |
+| 40 | Sub-periods to 5 levels | M | parent × lord years / 120, starting from parent lord | R3 §2.3 | ✅ |
+| 41 | Year length | T | 365.25 d default; 360, 365.2422, 365.25636 options | R3 §2.4 | ✅ |
 
 ## Strength
 
 | # | Algorithm | Tag | Method | Reference | Status |
 |---|---|---|---|---|---|
-| 42 | Sthana Bala (5 parts) | T/M | Uchcha, Saptavargaja, Ojayugma, Kendradi, Drekkana | R4 §1.1 | 🟡 |
-| 43 | Dig Bala | M/T | distance from powerless point / 3 | R4 §1.2 | 🟡 |
-| 44 | Kala Bala (9 parts) | A/T | Nathonnatha, Paksha, Tribhaga, Abda, Masa, Vara, Hora, Ayana (declination), Yuddha | R4 §1.3 | 🟡 |
-| 45 | Cheshta Bala | A/T | seeghrochcha / cheshta kendra from mean and true longitudes; speed method optional | R4 §1.4 | 🟡 |
-| 46 | Naisargika, Drik Bala | T/M | fixed values; aspect virupas | R4 §1.5–1.6 | 🟡 |
-| 47 | Ishta / Kashta Phala | M/T | √(Uchcha × Cheshta) (Raman) | R4 §1.8 | 🟡 |
-| 48 | Bhava Bala | T | lord strength + bhava dig + bhava drishti + additions | R4 §2 | 🟡 |
-| 49 | Ashtakavarga BAV/SAV | T | benefic-place tables; totals 48/49/39/54/56/52/39 = 337 | R4 §3 | 🟡 (Moon/Venus variant cells ⚪) |
-| 50 | Trikona / Ekadhipatya shodhana, Shodhya Pinda | T | reduction rules, multipliers | R4 §3.4–3.6 | 🟡 (wording ⚪) |
+| 42 | Sthana Bala (5 parts) | T/M | Uchcha, Saptavargaja, Ojayugma, Kendradi, Drekkana | R4 §1.1 | ✅ |
+| 43 | Dig Bala | M/T | distance from powerless point / 3 | R4 §1.2 | ✅ |
+| 44 | Kala Bala (9 parts) | A/T | Nathonnatha, Paksha, Tribhaga, Abda, Masa, Vara, Hora, Ayana (declination), Yuddha | R4 §1.3 | ✅ |
+| 45 | Cheshta Bala | A/T | seeghrochcha / cheshta kendra from mean and true longitudes; speed method optional | R4 §1.4 | ✅ |
+| 46 | Naisargika, Drik Bala | T/M | fixed values; aspect virupas | R4 §1.5–1.6 | ✅ |
+| 47 | Ishta / Kashta Phala | M/T | √(Uchcha × Cheshta) (Raman) | R4 §1.8 | ✅ |
+| 48 | Bhava Bala | T | lord strength + bhava dig + bhava drishti + additions | R4 §2 | ✅ |
+| 49 | Ashtakavarga BAV/SAV | T | benefic-place tables; totals 48/49/39/54/56/52/39 = 337 | R4 §3 | ✅ |
+| 50 | Trikona / Ekadhipatya shodhana, Shodhya Pinda | T | reduction rules, multipliers | R4 §3.4–3.6 | ✅ |
 
 ## Rules
 
 | # | Algorithm | Tag | Method | Reference | Status |
 |---|---|---|---|---|---|
-| 51 | Yoga / dosha detection | T | declarative predicates over computed charts; each rule cites a source and names its variant | R4 §4–5 | 🟡 |
+| 51 | Yoga / dosha detection | T | declarative predicates over computed charts; each rule cites a source and names its variant | R4 §4–5 | ✅ |
 
 **Total:** 51 algorithm families. 16 are implemented in the prototype (fully or in part). Every 🟡 has a written formula in the research notes. Every ⚪ needs a clean printed source or an owner decision before release (list in 14_risks_feasibility.md).

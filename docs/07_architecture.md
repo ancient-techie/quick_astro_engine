@@ -112,7 +112,7 @@ src/quick_astro_engine/
     birth.py              birth data validation, civil time → UTC
     rasi.py               D1
   panchang/   vargas/   dasha/   strength/   rules/   transit/   output/   (later phases)
-data/rules/               yoga and dosha definitions (YAML, with citations)
+  rules/data/*.json       yoga and dosha definitions (JSON, with citations; shipped as package data)
 tests/                    unit, integration, regression, validation
 docs/                     these documents
 ```
@@ -139,6 +139,6 @@ class AstronomyBackend(Protocol):
 | New house system | Function in `astronomy/houses.py` + enum value |
 | New varga convention | Register a mapping function under a `(division, convention)` key |
 | New dasha system | Implement `DashaSystem` (sequence, years, starting rule, year length) |
-| New yoga / dosha | Add a YAML rule; no code change unless a new predicate is needed |
+| New yoga / dosha | Add a JSON rule in `rules/data/`; no code change unless a new predicate is needed |
 | Jaimini / KP / Western | New packages on top of `chart.rasi`; KP needs Placidus and sub-lords |
 | Second ephemeris backend | Implement `AstronomyBackend`; run the same validation suite |

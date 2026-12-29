@@ -49,13 +49,13 @@ Each row is a named setting. The default is what the engine uses unless told oth
 | 18 | **Saptavargaja points** | BPHS 45/30/20/15/10/4/2; Raman 45/30/22.5/15/7.5/3.75/1.875 | **Raman**, BPHS as a profile | Matches most software and Raman's worked examples | R4 §1.1 |
 | 19 | Drekkana Bala gender order | BPHS M-F-N; Raman M-N-F | Raman | Profile switch | R4 §1.1 |
 | 20 | Cheshta Bala | seeghrochcha method; speed heuristic | seeghrochcha | Textual | R4 §1.4 |
-| 21 | Ayana Bala obliquity | 24° (Raman), true ε | 24° | Matches Raman tables | R4 §1.3 |
+| 21 | Ayana Bala obliquity | 24° (Raman), true ε | 24° (Raman profile: declination of the ecliptic point with ε = 24°, and Drik Bala takes a quarter of every aspect, which is needed to reproduce Raman's worked example; BPHS profile: true declination, full Jupiter/Mercury aspects) | Matches Raman tables | R4 §1.3 |
 | 22 | Yuddha (planetary war) | BPHS vs Raman amount; winner by latitude vs brightness | Raman amount, northern latitude wins | Most common | R4 §1.3 |
 | 23 | **Sun minimum Shadbala** | 6.5 rupas (BPHS), 5 (one reading of Raman) | **6.5** | BPHS and Phaladeepika | R4 §1.7 |
 | 24 | Ashtakavarga Moon/Venus tables | variant A, variant B | B for the "BPHS" profile, A for the "Raman" profile | Totals equal; cells differ | R4 §3.2 |
 | 25 | Pancha Mahapurusha reference | from Lagna only; also from Moon | Lagna only | BPHS, Phaladeepika | R4 §4 |
 | 26 | Kuja dosha | houses {2,4,7,8,12} or {1,2,4,7,8,12}; from Lagna/Moon/Venus | {2,4,7,8,12} from Lagna; Moon and Venus reported separately | Later tradition; regional | R4 §4 |
-| 27 | Kala Sarpa, Pitru dosha | report / omit | report, tagged "later tradition" | Not in BPHS | R4 §4 |
+| 27 | Kala Sarpa, Pitru dosha | report / omit | Kala Sarpa reported, tagged "later tradition"; **Pitru dosha off by default** (only newspaper-level sources found; one flag turns it on) | Not in BPHS | R4 §4 |
 
 **Profiles.** Defaults are grouped into named profiles so users switch many settings at once: `parashari_default` (this table), `jagannatha_hora` (aimed at matching JH, to be confirmed with reference exports), `raman`, and `kp`.
 

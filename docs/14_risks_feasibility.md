@@ -48,6 +48,19 @@ From the research notes' "Unverified" lists, consolidated:
 11. **Tamil Thirukanitha conventions:** sunrise definition, month day-start rule, ayanamsa variant, Nalla Neram and Gowri Nalla Neram tables, Soolam directions, Tamil yogam (Amirtha/Siddha/Marana) table. Confirm from the chosen almanac.
 12. **Vakya Panchangam is out of scope.** It uses traditional verse formulas, not modern astronomy, and will not match this engine.
 
+## Open items found during implementation (Phases 4–7)
+
+All are implemented as options with the stated default and marked `UNVERIFIED` in code.
+
+* **Vargas:** D10 "reverse 9th" reading; D60 benefic/malefic labels (#13, #57 disputed); Kashinatha and Raman hora, Kalachakra and nadi navamsa not implemented (no sourced definition); varga-group verse numbers.
+* **Dignity and status:** alternative moolatrikona ranges; Rahu/Ketu dignity and aspect variants; Moon combustion orb 12°; 1° planetary-war rule; deeptamsa orbs; Laghu Parashari 8th-lord exemptions (off by default).
+* **Functional nature:** computed from BPHS 34 principles; 54 of 59 BPHS classifications match. The 5 differences (Cancer–Jupiter, Virgo–Mercury, Libra–Mars, Capricorn–Mercury, Capricorn–Moon) are documented convention differences.
+* **Aspect strength:** whether Raman caps the special-aspect add-on at 60 virupas (Saturn 60–90° reaches 90 uncapped).
+* **Dasha:** Yogini table and start rule; Ashtottari start rule and applicability.
+* **Shadbala:** Raman's Cheshta mean-longitude tables (Mercury differs by ~4 virupas from his example); which planets make Mercury malefic; twilight rule (off); 7-rupa Bhava minimum; equal vs unequal horas; whether Raman folds Dig Bala (his example shows 64.30 > 60).
+* **Ashtakavarga:** who counts as an occupant in Ekadhipatya shodhana (default: seven planets).
+* **Yogas:** Kuja dosha cancellations reported but not applied; Neecha Bhanga PD 7.26 reading of "kendra from the Moon"; Adhi yoga reading; Raja-yoga dusthana exclusion applied by default; Pitru dosha off by default; Kuja rasi-sandhi, "both partners manglik", Budha-Aditya orb, Vesi/Vasi sub-types not implemented.
+
 ## Effort and confidence
 
 About 20–24 engineer-weeks to v1.0 (see 13_roadmap.md). Confidence:
