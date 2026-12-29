@@ -58,6 +58,26 @@ def test_whole_sign_and_equal():
     assert houses.equal_cusps(47.3)[1] == pytest.approx(77.3)
 
 
+def test_polar_latitudes():
+    with pytest.warns(houses.PolarAscendantWarning):
+        houses.ascendant(100.0, 23.44, 70.0)
+    with pytest.raises(ValueError, match="polar"):
+        houses.placidus_cusps(100.0, 23.44, 70.0)
+
+
+def test_placidus_angles_and_symmetry():
+    cusps = houses.placidus_cusps(123.0, 23.44, 45.0)
+    assert cusps[0] == pytest.approx(houses.ascendant(123.0, 23.44, 45.0))
+    assert cusps[9] == pytest.approx(houses.midheaven(123.0, 23.44))
+    for i in range(6):
+        assert (cusps[i + 6] - cusps[i]) % 360 == pytest.approx(180.0)
+    # At the equator Placidus equals Porphyry only for the angles, but the
+    # houses must still be in zodiacal order.
+    eq = houses.placidus_cusps(10.0, 23.44, 0.0)
+    gaps = [(eq[(i + 1) % 12] - eq[i]) % 360 for i in range(12)]
+    assert all(0 < g < 60 for g in gaps) and sum(gaps) == pytest.approx(360.0)
+
+
 def test_ascendant_rejects_pole():
     with pytest.raises(ValueError):
         houses.ascendant(0.0, 23.44, 90.0)

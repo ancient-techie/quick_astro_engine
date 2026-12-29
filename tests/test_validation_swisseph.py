@@ -84,3 +84,24 @@ def test_ascendant_and_mc(be):
         _, ascmc = swe.houses_ex(eo.jd_ut1, lat, lon, b"O", FLAGS)
         assert abs(_diff(asc, ascmc[0])) < 5.0
         assert abs(_diff(mc, ascmc[1])) < 5.0
+
+
+def test_placidus_matches_swisseph():
+    rng = random.Random(11)
+    for _ in range(500):
+        ramc, lat, eps = rng.uniform(0, 360), rng.uniform(-60, 60), rng.uniform(23.0, 24.0)
+        ours = houses.placidus_cusps(ramc, eps, lat)
+        cusps, _ = swe.houses_armc(ramc, lat, eps, b"P")
+        for a, b in zip(ours, cusps):
+            assert abs(_diff(a, b)) < 0.01, (ramc, lat)  # arcsec
+
+
+def test_polar_ascendant_eastern_rule_matches_swisseph():
+    rng = random.Random(12)
+    for _ in range(300):
+        ramc = rng.uniform(0, 360)
+        lat = rng.choice([-1, 1]) * rng.uniform(67.0, 80.0)
+        with pytest.warns(houses.PolarAscendantWarning):
+            ours = houses.ascendant(ramc, 23.44, lat)
+        _, ascmc = swe.houses_armc(ramc, lat, 23.44, b"O")
+        assert abs(_diff(ours, ascmc[0])) < 0.001, (ramc, lat)

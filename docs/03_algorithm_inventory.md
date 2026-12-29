@@ -16,9 +16,9 @@ Status: ✅ implemented and tested · 🟡 specified · ⚪ needs a source check
 | 6 | Greenwich apparent sidereal time | A | Skyfield `gast` | IERS 2010 | ✅ |
 | 7 | Mean lunar node | A/M | Chapront et al. 1998 polynomial (Meeus 47.7) + Δψ | R2 §2 | ✅ |
 | 8 | True (osculating) lunar node | M | Node of h = r × v of geocentric Moon | R2 §2 | ✅ |
-| 9 | Ascendant, MC | M | atan2 formulas from RAMC, ε, φ; polar "ascendant in the east" rule | Meeus ch. 13–14; R2 §3 | ✅ (polar rule 🟡) |
+| 9 | Ascendant, MC | M | atan2 formulas from RAMC, ε, φ; polar "ascendant in the east" rule | Meeus ch. 13–14; R2 §3 | ✅ incl. polar rule |
 | 10 | Whole-sign, equal, Porphyry/Sripati houses | M/T | Formulas | R2 §3 | ✅ |
-| 11 | Placidus houses (KP) | M | Iterative semi-arc trisection | R2 §3 | 🟡 |
+| 11 | Placidus houses (KP) | M | Iterative semi-arc trisection | R2 §3 | ✅ |
 | 12 | Sunrise/sunset | A/T | Skyfield search with configurable horizon: centre geometric (Hindu) / upper limb + 34′ refraction | R1 §1, R2 §4 | ✅ backend; convention setting 🟡 |
 | 13 | Moon phases, new/full moon, sankranti | A | Root-finding on elongation and sidereal solar longitude | R2 §5 | 🟡 |
 | 14 | Retrograde / station | A | Sign of geocentric longitude speed; station = speed root | R3 §6 | ✅ retrograde flag |
@@ -90,4 +90,4 @@ Status: ✅ implemented and tested · 🟡 specified · ⚪ needs a source check
 |---|---|---|---|---|---|
 | 51 | Yoga / dosha detection | T | declarative predicates over computed charts; each rule cites a source and names its variant | R4 §4–5 | 🟡 |
 
-**Total:** 51 algorithm families. 15 are implemented in the prototype (fully or in part). Every 🟡 has a written formula in the research notes. Every ⚪ needs a clean printed source or an owner decision before release (list in 14_risks_feasibility.md).
+**Total:** 51 algorithm families. 16 are implemented in the prototype (fully or in part). Every 🟡 has a written formula in the research notes. Every ⚪ needs a clean printed source or an owner decision before release (list in 14_risks_feasibility.md).

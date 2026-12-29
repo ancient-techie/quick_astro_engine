@@ -13,6 +13,7 @@ lunar nodes (:mod:`.lunar_nodes`), ascendant and house cusps
 
 from __future__ import annotations
 
+import atexit
 import math
 from datetime import UTC, datetime
 from functools import lru_cache
@@ -97,6 +98,7 @@ class SkyfieldBackend:
         loader = Loader(str(path.parent), expire=False, verbose=False)
         self.ephemeris_path = path
         self._eph = loader(path.name)
+        atexit.register(self._eph.close)
         # builtin=True: leap seconds and Delta T from files shipped inside
         # Skyfield, so no download is ever attempted.
         self._ts = loader.timescale(builtin=True)
@@ -149,7 +151,13 @@ class SkyfieldBackend:
     # -- positions ----------------------------------------------------------
 
     def body(self, moment_utc: datetime, body: Body) -> EclipticPosition:
-        t = self.time(moment_utc)
+        return self._body_at(self.time(moment_utc), body)
+
+    def body_jd_tt(self, jd_tt: float, body: Body) -> EclipticPosition:
+        """Same as :meth:`body` for an instant given as a TT Julian Date."""
+        return self._body_at(self._ts.tt_jd(jd_tt), body)
+
+    def _body_at(self, t, body: Body) -> EclipticPosition:
         if body in (Body.RAHU, Body.KETU):
             raise ValueError("Use lunar_node() for Rahu and Ketu")
         target = self._targets.get(body)

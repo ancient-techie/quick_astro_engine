@@ -2,7 +2,7 @@
 
 Deliverable 13. Effort is in **focused engineer-weeks for one experienced Python developer** working with Claude. It includes tests and docs but not waiting time for reference data. Complexity: L (arithmetic/tables), M (spherical astronomy or root-finding), H (many interacting conventions).
 
-Status as of 29 Dec 2026: Phase 1 is in review and Phase 2 has a working prototype (D1 chart, cross-checked).
+Status as of 29 Dec 2026: Phase 1 is complete (core conventions approved). Phase 2 is about 80% done. Remaining: Horizons fixture capture (owner runs one script), moon phases and sankranti search, and the sunrise convention once the almanac pages arrive.
 
 ---
 
@@ -16,7 +16,7 @@ Status as of 29 Dec 2026: Phase 1 is in review and Phase 2 has a working prototy
 * **Testing:** n/a. A feasibility prototype was built to measure accuracy and speed.
 * **Risks:** unverified traditional tables; JH reference data not yet supplied.
 
-### Phase 2 · Astronomical foundation and planetary positions — *prototype done*
+### Phase 2 · Astronomical foundation and planetary positions — *about 80% done*
 
 * **Requirements:** backend protocol; Skyfield + DE440s/DE440; apparent positions and speeds; mean/true nodes; nutation, obliquity, GAST; Asc/MC; whole-sign, equal, Sripati and Placidus houses; sunrise/sunset with selectable definition; moon phases; birth-time handling (IANA, offset, LMT, DST); pre-1972 UT1 handling; kernel coverage checks.
 * **Dependencies:** skyfield, jplephem, numpy, tzdata; kernel file.

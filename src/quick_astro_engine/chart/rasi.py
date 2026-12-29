@@ -75,6 +75,13 @@ def rasi_chart(
     elif settings.house_system is HouseSystem.EQUAL:
         starts = houses.equal_cusps(asc)
         middles = [(s + 15.0) % 360.0 for s in starts]
+    elif settings.house_system is HouseSystem.PLACIDUS:
+        trop = houses.placidus_cusps(ramc, eo.true_obliquity, birth.latitude)
+        starts = [tropical_to_sidereal(c, ayan) for c in trop]
+        middles = [
+            (starts[i] + ((starts[(i + 1) % 12] - starts[i]) % 360.0) / 2.0) % 360.0
+            for i in range(12)
+        ]
     else:
         middles, starts = houses.sripati_bhavas(asc, mc)
 

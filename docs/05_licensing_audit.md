@@ -66,7 +66,11 @@ Deliverable 5. Every licence was checked against the installed package's `dist-i
 | Hipparcos star data (a few stars) | ESA, freely usable with citation | Cite ESA 1997 / van Leeuwen 2007 |
 | Traditional tables (nakshatras, BAV tables, dasha years, friendship) | Facts from ancient texts; not copyrightable | Cite text; do not copy modern translators' prose |
 
-## Policy enforced in CI (Phase 2 task)
+## Policy enforced in CI
+
+Implemented in `tests/test_policy.py` (runs on every push): runtime licence allow-list over the installed dependency closure, a ban on Swiss Ephemeris imports in `src/`, and the layer rule from 07_architecture.md. Planned additions are SBOM generation and REUSE headers.
+
+Original plan:
 
 1. `pip-licenses --from=mixed --allow-only="MIT;BSD License;BSD-3-Clause;BSD-2-Clause;Apache Software License;Apache-2.0;Mozilla Public License 2.0 (MPL 2.0);Python Software Foundation License"` over the **runtime** closure. Any GPL, AGPL, LGPL or unknown licence fails the build.
 2. Grep gate: `src/` must not contain `import swisseph`.

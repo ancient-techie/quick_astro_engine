@@ -12,9 +12,9 @@ Deliverable 2. Status: ✅ prototype done · 🟡 designed · ⚪ blocked on a s
 | Astronomy | Mean / true Rahu–Ketu | AST | 2 | ✅ |
 | Astronomy | Nutation, obliquity, sidereal time | AST | 2 | ✅ |
 | Astronomy | Ascendant, MC | AST | 2 | ✅ |
-| Astronomy | Polar-latitude ascendant rule + warning | AST | 2 | 🟡 |
+| Astronomy | Polar-latitude ascendant rule + warning | AST | 2 | ✅ |
 | Astronomy | Houses: whole-sign, equal, Sripati | AST | 2 | ✅ |
-| Astronomy | Houses: Placidus (KP) | AST | 2 | 🟡 |
+| Astronomy | Houses: Placidus (KP) | AST | 2 | ✅ |
 | Astronomy | Sunrise/sunset (selectable definition) | AST | 2 | ✅ backend |
 | Astronomy | Moon phases, eclipses (later), sankranti times | AST | 3 | 🟡 |
 | Astronomy | Planetary stations, declination | AST | 4 | 🟡 |

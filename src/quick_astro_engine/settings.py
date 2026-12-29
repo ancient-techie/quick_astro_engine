@@ -22,6 +22,7 @@ class HouseSystem(str, Enum):
     WHOLE_SIGN = "whole_sign"
     EQUAL = "equal"  # ascendant degree = start of house 1
     SRIPATI = "sripati"  # Porphyry madhyas, sandhis at midpoints
+    PLACIDUS = "placidus"  # KP; cusps are house starts
 
 
 @dataclass(frozen=True, slots=True)
