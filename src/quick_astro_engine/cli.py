@@ -125,6 +125,102 @@ def cmd_chart(args: argparse.Namespace) -> int:
     return 0
 
 
+def _chart(args: argparse.Namespace):
+    from .chart.rasi import rasi_chart
+
+    return rasi_chart(birth_from(args), settings_from(args))
+
+
+def _dasha_options(p: argparse.ArgumentParser) -> None:
+    add_birth(p)
+    add_settings(p)
+    p.add_argument("--depth", type=int, default=2, choices=range(1, 6), help="levels to list")
+    from .dasha import YearLength
+
+    p.add_argument(
+        "--year",
+        default=YearLength.JULIAN_365_25.value,
+        choices=[y.value for y in YearLength if y.name != "CUSTOM"],
+        help="dasha year length",
+    )
+
+
+def _periods(period, depth: int) -> dict:
+    node = {
+        "lord": period.lord.value,
+        "level": period.level,
+        "start": period.start.isoformat(),
+        "end": period.end.isoformat(),
+    }
+    if depth > 1:
+        node["sub_periods"] = [_periods(p, depth - 1) for p in period.sub_periods()]
+    return node
+
+
+@command("dasha", "Vimshottari dasha periods", _dasha_options)
+def cmd_dasha(args: argparse.Namespace) -> int:
+    import json
+
+    from .dasha import DashaSettings, YearLength, to_birth_timezone, vimshottari
+    from .output import provenance
+
+    birth = birth_from(args)
+    chart = _chart(args)
+    timeline = vimshottari(chart, DashaSettings(year_length=YearLength(args.year)))
+    if args.json:
+        doc = {
+            "schema": "qae/1",
+            "kind": "vimshottari",
+            "provenance": provenance(chart),
+            "data": {
+                "year_length": args.year,
+                "balance_years": float(timeline.balance_years),
+                "periods": [_periods(m, args.depth) for m in timeline.mahadashas],
+            },
+        }
+        print(json.dumps(doc, indent=2))
+        return 0
+
+    def show(period, depth: int) -> None:
+        start = to_birth_timezone(period.start, birth).strftime("%Y-%m-%d %H:%M")
+        end = to_birth_timezone(period.end, birth).strftime("%Y-%m-%d %H:%M")
+        names = "-".join(lord.value for lord in period.lords)
+        print(f"{'  ' * (period.level - 1)}{names:30s} {start}  to  {end}")
+        if depth > 1:
+            for child in period.sub_periods():
+                show(child, depth - 1)
+
+    print(f"Balance at birth: {float(timeline.balance_years):.4f} years ({args.year})")
+    for m in timeline.mahadashas:
+        show(m, args.depth)
+    return 0
+
+
+def _varga_options(p: argparse.ArgumentParser) -> None:
+    add_birth(p)
+    add_settings(p)
+    p.add_argument("--division", "-d", type=int, default=9, help="e.g. 9 for D9")
+    from .vargas import VargaConvention
+
+    p.add_argument("--convention", choices=[c.value for c in VargaConvention], help="default: BPHS")
+
+
+@command("varga", "Divisional chart (D2-D60)", _varga_options)
+def cmd_varga(args: argparse.Namespace) -> int:
+    from .vargas import VargaConvention, varga_chart
+
+    conv = VargaConvention(args.convention) if args.convention else None
+    vc = varga_chart(_chart(args), args.division, conv)
+    if args.json:
+        print(to_json(vc, f"varga_d{args.division}"))
+        return 0
+    print(f"D{vc.division} ({vc.convention.value}){'  UNVERIFIED' if vc.unverified else ''}")
+    rows = [("Lagna", vc.lagna)] + [(b.value, p) for b, p in vc.grahas.items()]
+    for name, p in rows:
+        print(f"{name:8s} {p.sign:12s} house {p.house:2d}")
+    return 0
+
+
 # -- entry point ---------------------------------------------------------------------
 
 
