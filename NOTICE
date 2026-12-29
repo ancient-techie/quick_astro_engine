@@ -3,6 +3,10 @@ Copyright 2026 The quick_astro_engine contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
+Place data (quick_astro_engine/places/data) is derived from GeoNames
+(https://www.geonames.org), licensed under CC BY 4.0, via the geonamescache
+package (MIT).
+
 Third-party components used at run time are listed, with their licenses and
 attribution requirements, in THIRD_PARTY_LICENSES.md.  Astronomical
 ephemeris data (JPL Development Ephemerides) is NOT bundled in this source

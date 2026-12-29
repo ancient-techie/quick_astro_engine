@@ -41,6 +41,10 @@ qae ingress --body saturn --from 2025-01-01 --to 2026-12-31      # sidereal sign
 qae match --bride-date 1992-02-10 --bride-time 06:15 --bride-lat 13.08 --bride-lon 80.27 --bride-tz Asia/Kolkata \
           --groom-date 1989-08-21 --groom-time 06:15 --groom-lat 13.08 --groom-lon 80.27 --groom-tz Asia/Kolkata
 qae serve                          # local JSON API on http://127.0.0.1:8765/v1/...
+qae chart --date 1990-05-01 --time 10:30 --place "Chennai"      # offline city lookup instead of lat/lon/tz
+qae place Hyderabad --country PK
+qae eclipses --from 2026-01-01 --to 2027-12-31
+qae choghadiya --date 2025-04-13 --place Chennai
 ```
 
 Births during a repeated daylight-saving hour need `--fold 0` (first occurrence) or `--fold 1` (second). Clock times skipped by daylight saving are rejected.

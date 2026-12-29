@@ -89,3 +89,17 @@ def test_ingress_sadesati_match(capsys):
     assert main(["match", *pair]) == 0
     out = capsys.readouterr().out
     assert "Ashtakoota" in out and "Porutham" in out
+
+
+def test_place_eclipses_choghadiya(capsys):
+    assert main(["place", "Chennai"]) == 0
+    assert "Asia/Kolkata" in capsys.readouterr().out
+    assert main(["chart", "--date", "1990-05-01", "--time", "10:30", "--place", "Chennai"]) == 0
+    assert "Lagna" in capsys.readouterr().out
+    assert main(["eclipses", "--from", "2024-01-01", "--to", "2024-12-31"]) == 0
+    out = capsys.readouterr().out
+    assert "2024-04-08" in out and "solar" in out
+    assert main(["choghadiya", "--date", "2025-04-13", "--place", "Chennai"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("Day") == 8 and out.count("Night") == 8
+    assert main(["chart", "--date", "1990-05-01", "--time", "10:30"]) == 2  # no place given

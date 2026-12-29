@@ -6,7 +6,7 @@ Deliverable 2. Status (29 Dec 2026, v0.9.0): ✅ implemented and tested · 🟡 
 |---|---|---|---|---|
 | Input | Birth data validation; IANA / offset / LMT; DST gap and overlap | CHT | 2 | ✅ |
 | Input | Pre-1955 Indian local time override table (Bombay, Calcutta, Madras time) | CHT | 3 | ⚪ needs primary source |
-| Input | Place lookup from a bundled GeoNames extract (CC BY 4.0) | OUT | 10 | 🟡 |
+| Input | Offline place lookup (GeoNames cities ≥ 15,000, CC BY 4.0) | OUT | 10 | ✅ |
 | Astronomy | Sun, Moon, Mercury–Saturn apparent positions and speeds | AST | 2 | ✅ |
 | Astronomy | Uranus, Neptune, Pluto (optional) | AST | 2 | ✅ |
 | Astronomy | Mean / true Rahu–Ketu | AST | 2 | ✅ |
@@ -16,7 +16,7 @@ Deliverable 2. Status (29 Dec 2026, v0.9.0): ✅ implemented and tested · 🟡 
 | Astronomy | Houses: whole-sign, equal, Sripati | AST | 2 | ✅ |
 | Astronomy | Houses: Placidus (KP) | AST | 2 | ✅ |
 | Astronomy | Sunrise/sunset (selectable definition) | AST | 2 | ✅ |
-| Astronomy | Moon phases and sankranti times (eclipses: not implemented) | AST | 3 | ✅ |
+| Astronomy | Moon phases, sankranti times, lunar and solar eclipses (global; local solar visibility not implemented) | AST | 3 | ✅ |
 | Astronomy | Planetary stations, declination | AST | 4 | ✅ |
 | Sidereal | Epoch ayanamsas (7 models) | SID | 2 | ✅ |
 | Sidereal | Star-based ayanamsas (True Chitra, Pushya-paksha) | SID | 3 | ✅ |
@@ -27,7 +27,7 @@ Deliverable 2. Status (29 Dec 2026, v0.9.0): ✅ implemented and tested · 🟡 
 | Panchangam | Abhijit Muhurta | PAN | 3 | ✅ |
 | Panchangam | Durmuhurtam | PAN | 3 | ✅ mechanism; ⚪ table variants |
 | Panchangam | Varjyam, Amrita Kalam | PAN | 3 | ✅ mechanism; ⚪ Amrita table single-source |
-| Panchangam | Hora (Choghadiya: not implemented) | PAN | 3 | ✅ |
+| Panchangam | Hora, Choghadiya | PAN | 3 | ✅ (⚪ Choghadiya good/bad labels) |
 | Panchangam | Tamil solar month and date (sankranti-based), Tamil samvatsara, ritu, ayana | PAN | 3 | ✅ (day-start rule ⚪) |
 | Panchangam | Lunar month (amanta/purnimanta), adhika/kshaya | PAN | 3 | ✅ |
 | Panchangam | Tamil daily items: Nalla Neram, Gowri Nalla Neram, Soolam and Parigaram, Chandrashtamam, Amirtha/Siddha/Marana yogam, nazhigai times | PAN | 3 | ✅ mechanism and Chandrashtamam; ⚪ Gowri/Nalla Neram/Soolam/Tamil-yogam tables ship empty until the owner's almanac pages arrive |
@@ -51,7 +51,7 @@ Deliverable 2. Status (29 Dec 2026, v0.9.0): ✅ implemented and tested · 🟡 
 | Rules | Pancha Mahapurusha, Gaja Kesari, Chandra-Mangala, Budha-Aditya, Raja, Dhana, Vipareeta, Neecha Bhanga, Kemadruma, Sunapha/Anapha/Durudhara, Adhi, Lakshmi, Parivartana | RUL | 7 | ✅ |
 | Rules | Kuja dosha, Kala Sarpa, Pitru dosha (tagged later tradition) | RUL | 7 | ✅ |
 | Transit | Ingress and station search, Sade Sati, Ashtama/Kantaka Shani, gochara with vedha, Ashtakavarga transit | TRN | 8 | ✅ (⚪ gochara/vedha table) |
-| Compatibility | Ashtakoota (36 points) and Tamil 10 Porutham | TRN | 8 | ✅ (⚪ all tables UNVERIFIED); Kuja dosha comparison between two charts: not implemented |
+| Compatibility | Ashtakoota (36 points) and Tamil 10 Porutham | TRN | 8 | ✅ (⚪ all tables UNVERIFIED); Kuja dosha comparison between two charts ✅ (report only; balance rule optional) |
 | Output | Typed results; JSON with schema version and provenance | OUT | 2–10 | ✅ |
 | Output | CLI (`qae`), local HTTP API (`qae serve`) | OUT | 10 | ✅ |
 | Quality | Validation suite, regression fixtures, benchmarks, SBOM, licence gate | — | 2–10 | ✅ (validation ✅ started) |

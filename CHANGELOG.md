@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1 (29 Dec 2026)
+
+* Validated against 1,400 JPL Horizons positions (≤ 0.07″ after the frame-model offset) and a Thirukanitha Panchangam reference (Drik Panchang, Chennai, within 90 s).
+* Gowri Panchangam table (Pambu, as published) by default; second Mula Varjyam on by default.
+* New: lunar and solar eclipses, Choghadiya, Kuja dosha comparison for two charts, offline place lookup (GeoNames) and `--place` on every command.
+* Swiss Ephemeris removed (ADR 0002); PyPI release workflow (trusted publishing).
+
 ## 0.9.0 (release candidate, 29 Dec 2026)
 
 * Panchangam (Tamil Thirukanitha reference): five limbs with times, Tamil solar calendar, samvatsara, amanta month, muhurtas, Varjyam, Amrita Kalam, horas, Gulika/Mandi points; Tamil almanac tables pluggable.

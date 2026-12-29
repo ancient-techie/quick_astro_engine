@@ -37,10 +37,11 @@ def command(name: str, help_text: str, configure: Callable[[argparse.ArgumentPar
 
 
 def add_place(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--lat", type=float, required=True, help="latitude, degrees north")
-    p.add_argument("--lon", type=float, required=True, help="longitude, degrees east")
+    p.add_argument("--place", help='city name, e.g. "Chennai" or "Hyderabad, PK" (offline lookup)')
+    p.add_argument("--lat", type=float, help="latitude, degrees north")
+    p.add_argument("--lon", type=float, help="longitude, degrees east")
     p.add_argument("--elevation", type=float, default=0.0, help="metres above sea level")
-    zone = p.add_mutually_exclusive_group(required=True)
+    zone = p.add_mutually_exclusive_group()
     zone.add_argument("--tz", help="IANA time zone, e.g. Asia/Kolkata")
     zone.add_argument("--offset", type=float, help="fixed UTC offset in hours, e.g. 5.5")
     zone.add_argument("--lmt", action="store_true", help="local mean time from longitude")
@@ -63,7 +64,31 @@ def add_settings(p: argparse.ArgumentParser) -> None:
     p.add_argument("--json", action="store_true", help="print the JSON envelope")
 
 
+def resolve_place(args: argparse.Namespace) -> None:
+    """Fill lat/lon/tz from --place; check that a location and zone are given."""
+    if getattr(args, "place", None):
+        from .places import find_place
+
+        found = find_place(args.place, limit=1)
+        if not found:
+            raise ValueError(f"place not found: {args.place}")
+        pl = found[0]
+        args.lat = pl.latitude if args.lat is None else args.lat
+        args.lon = pl.longitude if args.lon is None else args.lon
+        if args.tz is None and args.offset is None and not args.lmt:
+            args.tz = pl.timezone
+        print(
+            f"# {pl.name}, {pl.country}: {pl.latitude:.4f}, {pl.longitude:.4f}, {pl.timezone}",
+            file=sys.stderr,
+        )
+    if args.lat is None or args.lon is None:
+        raise ValueError("give --place or both --lat and --lon")
+    if args.tz is None and args.offset is None and not args.lmt:
+        raise ValueError("give --tz, --offset or --lmt (or a --place)")
+
+
 def birth_from(args: argparse.Namespace) -> BirthData:
+    resolve_place(args)
     t = args.time if args.time.count(":") == 2 else args.time + ":00"
     local = datetime.fromisoformat(f"{args.date}T{t}")
     return BirthData(
@@ -309,6 +334,7 @@ def cmd_panchang(args: argparse.Namespace) -> int:
 
     from .panchang import panchangam
 
+    resolve_place(args)
     if args.lmt:
         raise ValueError("panchang needs --tz or --offset")
     pc = panchangam(
@@ -471,6 +497,71 @@ def cmd_serve(args: argparse.Namespace) -> int:
     from .server import serve
 
     serve(args.host, args.port)
+    return 0
+
+
+def _place_options(p: argparse.ArgumentParser) -> None:
+    p.add_argument("query")
+    p.add_argument("--country", help="ISO country code, e.g. IN")
+    p.add_argument("--limit", type=int, default=5)
+
+
+@command("place", "Offline place lookup (GeoNames, CC BY 4.0)", _place_options)
+def cmd_place(args: argparse.Namespace) -> int:
+    from .places import find_place
+
+    for pl in find_place(args.query, country=args.country, limit=args.limit):
+        print(
+            f"{pl.name}, {pl.country}  {pl.latitude:.4f} {pl.longitude:.4f}  {pl.timezone}  pop {pl.population}"
+        )
+    return 0
+
+
+def _eclipse_options(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--from", dest="start", required=True, help="YYYY-MM-DD (UTC)")
+    p.add_argument("--to", dest="end", required=True, help="YYYY-MM-DD (UTC)")
+
+
+@command("eclipses", "Solar and lunar eclipses (global)", _eclipse_options)
+def cmd_eclipses(args: argparse.Namespace) -> int:
+    from datetime import UTC
+
+    from .astronomy.eclipses import lunar_eclipses, solar_eclipses
+
+    start = datetime.fromisoformat(args.start).replace(tzinfo=UTC)
+    end = datetime.fromisoformat(args.end).replace(tzinfo=UTC)
+    rows = [("solar", e) for e in solar_eclipses(start, end)] + [
+        ("lunar", e) for e in lunar_eclipses(start, end)
+    ]
+    for kind, e in sorted(rows, key=lambda r: r[1].instant):
+        print(f"{e.instant:%Y-%m-%d %H:%M} UTC  {kind:5s} {e.kind.value}")
+    return 0
+
+
+def _choghadiya_options(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--date", required=True)
+    add_place(p)
+
+
+@command("choghadiya", "Choghadiya day and night segments", _choghadiya_options)
+def cmd_choghadiya(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from .panchang.choghadiya import choghadiya
+
+    resolve_place(args)
+    ch = choghadiya(
+        date.fromisoformat(args.date),
+        args.lat,
+        args.lon,
+        timezone=args.tz,
+        utc_offset_hours=args.offset,
+    )
+    for label, segs in (("Day", ch.day), ("Night", ch.night)):
+        for sg in segs:
+            print(
+                f"{label:5s} {sg.name.value:6s} {sg.nature.value:8s} {sg.start.astimezone(ch.zone):%H:%M} - {sg.end.astimezone(ch.zone):%H:%M}"
+            )
     return 0
 
 

@@ -11,6 +11,12 @@ Runtime dependencies of `quick-astro-engine` (to be generated automatically by `
 | certifi | MPL-2.0 | Kenneth Reitz et al. (unmodified) | https://github.com/certifi/python-certifi |
 | tzdata | Apache-2.0; IANA data public domain | Python Software Foundation; IANA contributors | https://github.com/python/tzdata |
 
+## Bundled data
+
+| Data | Licence | Attribution |
+|---|---|---|
+| Cities ≥ 15,000 population and countries (`places/data/`) | CC BY 4.0 | GeoNames (https://www.geonames.org), extracted with geonamescache (MIT) |
+
 ## Data (optional extras, not part of this source tree)
 
 | Data | Terms | Attribution |
