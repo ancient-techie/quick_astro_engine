@@ -18,7 +18,7 @@ Measured accuracy is far inside astrological needs, and a D1 chart takes about 8
 |---|---|---|---|---|---|
 | R1 | Traditional tables taken from OCR or secondary sources are wrong in individual cells (Ashtakavarga variants, Durmuhurtam, Amrita Kalam, D60 labels) | Medium | High (wrong results that look plausible) | Each table cites its source; blocked (⚪) items need a clean printed source; cell-level tests against JH exports | Provide or approve printed sources: Santhanam BPHS, Raman *Graha and Bhava Balas* |
 | R2 | JH defaults are undocumented, so "matches JH" is ambiguous | High | Medium | Owner exports reference charts with every JH option recorded; build a `jagannatha_hora` profile from them | Export 10–20 charts |
-| R3 | Users compare with Drik-style websites that use other conventions (sunrise, ayanamsa variant, Varjyam table) | High | Medium (perceived bugs) | Conventions shown in every output; documented comparison guide | Choose the regional almanac to match |
+| R3 | Users compare with Drik-style websites that use other conventions (sunrise, ayanamsa variant, Varjyam table) | High | Medium (perceived bugs) | Conventions shown in every output; documented comparison guide | Reference chosen: Tamil Thirukanitha. Name the publisher and supply sample pages |
 | R4 | JPL kernel redistribution terms are informal (NAIF rules page, no SPDX licence) | Low | Medium | Ship unmodified, attribute, keep out of the Apache tree; users can supply their own file | None |
 | R5 | Skyfield private attributes (nutation, obliquity) change in a future release | Low | Medium | Pinned version range; a test asserts known J2000 values | None |
 | R6 | ΔT tables in Skyfield update between versions, shifting recent and future charts by a fraction of a second | Medium | Low | Record Skyfield version and ΔT in result provenance | None |
@@ -45,6 +45,8 @@ From the research notes' "Unverified" lists, consolidated:
 8. **Rahu/Ketu dignity and aspects:** no primary citation; off by default.
 9. **Pre-1955 Indian time zones:** primary sources.
 10. **DE440 checksum:** check once against NAIF's official list.
+11. **Tamil Thirukanitha conventions:** sunrise definition, month day-start rule, ayanamsa variant, Nalla Neram and Gowri Nalla Neram tables, Soolam directions, Tamil yogam (Amirtha/Siddha/Marana) table. Confirm from the chosen almanac.
+12. **Vakya Panchangam is out of scope.** It uses traditional verse formulas, not modern astronomy, and will not match this engine.
 
 ## Effort and confidence
 

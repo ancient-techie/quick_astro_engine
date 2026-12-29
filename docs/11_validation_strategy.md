@@ -11,7 +11,7 @@ Deliverable 11. Accuracy is the core requirement, so every number the engine pro
 | Solstices, equinoxes, phases | USNO / HM Nautical Almanac Office published times | Skyfield almanac | Astronomical facts with published minutes |
 | Sunrise / sunset | USNO, Rashtriya Panchang (Positional Astronomy Centre) | Jagannatha Hora | Convention-dependent: limb, refraction, elevation |
 | Ayanamsa | ICRC 1956 definition, Indian Astronomical Ephemeris annual values | Swiss Ephemeris, JH | Mean vs true (nutation) stated per value |
-| Panchangam | Rashtriya Panchang; one regional almanac chosen by the project owner | JH; Drik-style sites for spot checks only (proprietary, not redistributed) | End-times compared in minutes |
+| Panchangam | **A Tamil Thirukanitha (Drik) almanac** (owner decision); Rashtriya Panchang for the shared astronomical elements | JH; Drik-style sites for spot checks only (proprietary, not redistributed) | End-times compared in minutes |
 | D1, vargas, dasha, Shadbala, Ashtakavarga | Jagannatha Hora exports (reference charts) | Worked examples in B.V. Raman's *Graha and Bhava Balas*, BPHS | Conventions set to match JH options when comparing |
 | Yogas | Hand-verified charts with written reasoning | JH yoga list | Rule-by-rule, citing the text |
 

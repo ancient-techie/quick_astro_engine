@@ -32,7 +32,7 @@ Status as of 29 Dec 2026: Phase 1 is in review and Phase 2 has a working prototy
 * **Dependencies:** Phase 2.
 * **Complexity:** M (root-finding) to H (calendar rules, nakshatra ghati tables).
 * **Effort:** 3 weeks.
-* **Acceptance:** one full year of daily Panchangam for 3 cities matches the chosen reference almanac within 1 minute (convention differences documented).
+* **Acceptance:** one full year of daily Panchangam for Chennai (plus 2 other Tamil Nadu cities if the almanac lists them) matches the chosen Tamil Thirukanitha almanac within 1 minute, and Tamil month and date match exactly (convention differences documented).
 * **Testing:** boundary tests around every element change; kshaya/adhika tithi days; polar-day guard.
 * **Risks:** regional Panchangam conventions differ (sunrise definition, Varjyam tables); reference almanac licensing (compare only, don't redistribute).
 

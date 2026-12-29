@@ -16,10 +16,11 @@ Each row is a named setting. The default is what the engine uses unless told oth
 | 2 | Ayanamsa propagation | J2000 anchor + IAU 2006 p_A; SE-style epoch projection | J2000 anchor | Clean-room, ≤ 0.002″ from SE over 1700–2300 | R2 §1.2 |
 | 3 | **Rahu/Ketu** | mean, true | **mean** | Jagannatha Hora default (stated by P.V.R. Narasimha Rao) | R2 §2 |
 | 4 | **House system** | whole-sign, equal, Sripati, Placidus | **whole-sign** for the Rasi chart, Sripati for the Bhava chart (Bhava Bala, Dig Bala) | Parashari practice | R2 §3 |
-| 5 | **Sunrise definition** | disc centre, no refraction ("Hindu"); upper limb + refraction (Drik/astronomical) | **disc centre, no refraction** | Classical definition; about 2–4 min later than the astronomical sunrise | R2 §4 |
+| 5 | **Sunrise definition** | disc centre, no refraction ("Hindu"); upper limb + refraction (Drik/astronomical) | **disc centre, no refraction (provisional)** | Classical definition. To be confirmed against the chosen Thirukanitha almanac's printed sunrise times | R2 §4 |
 | 6 | Elevation dip | off, on | off | Common almanac practice | R2 §4 |
-| 7 | **Lunar month** | amanta, purnimanta | **amanta** | South and West India; flag for North | R2 §5 |
-| 8 | Samvatsara | southern (luni-solar), northern (Jovian) | southern | Deterministic | R2 §5 |
+| 7 | **Month system** | Tamil solar (sidereal sankranti), amanta lunar, purnimanta lunar | **Tamil solar months (Chithirai–Panguni) as the civil month; amanta lunar month also reported** | Owner decision 29 Dec 2026: Tamil Thirukanitha reference | R2 §5 |
+| 8 | Samvatsara | Tamil (solar year from Chithirai 1), southern luni-solar, northern Jovian | **Tamil, from Chithirai 1** | Matches the Tamil reference | R2 §5 |
+| 8a | Tamil month day-start rule | sankranti before sunset → same day; other regional rules | before sunset → same day (to verify against the almanac) | Commonly stated Tamil rule; unverified | — |
 | 9 | Durmuhurtam table | two published variants | most-published table, configurable | Sources disagree for Thu/Fri | R2 §6 |
 | 10 | Varjyam / Amrita duration | scaled to nakshatra length; fixed 96 min | scaled | Ghati logic is proportional | R2 §6 |
 | 11 | Gulika / Mandi | start / middle of Saturn's portion | Gulika = start, Mandi = middle | BPHS 3.70; reported JH default | R2 §6 |

@@ -28,7 +28,10 @@ Deliverable 2. Status: ✅ prototype done · 🟡 designed · ⚪ blocked on a s
 | Panchangam | Durmuhurtam | PAN | 3 | ⚪ table variants |
 | Panchangam | Varjyam, Amrita Kalam | PAN | 3 | ⚪ Amrita table single-source |
 | Panchangam | Hora, Choghadiya | PAN | 3 | 🟡 |
-| Panchangam | Lunar month (amanta/purnimanta), adhika/kshaya, samvatsara, ritu, ayana | PAN | 3 | 🟡 |
+| Panchangam | Tamil solar month and date (sankranti-based), Tamil samvatsara, ritu, ayana | PAN | 3 | 🟡 (day-start rule ⚪) |
+| Panchangam | Lunar month (amanta/purnimanta), adhika/kshaya | PAN | 3 | 🟡 |
+| Panchangam | Tamil daily items: Nalla Neram, Gowri Nalla Neram, Soolam and Parigaram, Chandrashtamam, Amirtha/Siddha/Marana yogam, nazhigai times | PAN | 3 | ⚪ tables from the chosen almanac |
+| Output | Tamil names for all Panchangam elements | OUT | 3 | 🟡 |
 | Chart | D1 placements and houses | CHT | 2 | ✅ |
 | Chart | Dignity, moolatrikona, own sign, friendship (3 kinds) | CHT | 4 | 🟡 |
 | Chart | Combustion, retrograde, planetary war | CHT | 4 | 🟡 |

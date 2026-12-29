@@ -27,6 +27,7 @@ Decision records: [adr/](adr/). Source-level research notes (with citations, con
 3. The project is licensed Apache-2.0. ([ADR 0003](adr/0003-project-license.md))
 4. Pre-1972 civil time is treated as UT1. ([ADR 0004](adr/0004-pre-1972-time.md))
 5. Ayanamsas are stored as J2000 anchors propagated with IAU 2006 precession. ([ADR 0005](adr/0005-ayanamsa-model.md))
+6. The Panchangam reference is a Tamil Thirukanitha almanac. ([ADR 0006](adr/0006-panchangam-reference.md))
 
 ## Decisions waiting for the owner
 
@@ -41,4 +42,4 @@ The 27 convention defaults in [10_formula_references.md §A](10_formula_referenc
 * Saptavargaja series;
 * Sun minimum Shadbala.
 
-Inputs needed from the owner are listed in [14_risks_feasibility.md](14_risks_feasibility.md): Jagannatha Hora reference exports, printed sources, and the regional almanac to match.
+Inputs needed from the owner are listed in [14_risks_feasibility.md](14_risks_feasibility.md): Jagannatha Hora reference exports, printed sources, and the name and sample pages of the Tamil Thirukanitha almanac (chosen 29 Dec 2026).
