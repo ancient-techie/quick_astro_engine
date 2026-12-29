@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quick-astro-engine"
+version = "0.1.0.dev0"
+description = "Open-source, offline Vedic (Parashari) astrology calculation engine built on Skyfield and JPL ephemerides"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "quick_astro_engine contributors" }]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+# Runtime dependencies: permissive licenses only (see THIRD_PARTY_LICENSES.md).
+dependencies = [
+    "skyfield>=1.49",      # MIT  (pulls jplephem MIT, sgp4 MIT, numpy BSD-3, certifi MPL-2.0)
+    "numpy>=1.24",         # BSD-3-Clause
+    "tzdata>=2024.1",      # Apache-2.0; IANA tz database for zoneinfo on systems without one
+]
+
+[project.optional-dependencies]
+# DE421 (1900-2050) packaged for offline development; production should use DE440s/DE440.
+devdata = ["skyfield-data>=7"]      # MIT wrapper; JPL data inside
+# Cross-check ONLY. AGPL-3.0. Never imported by the engine; removed after validation.
+validation = ["pyswisseph>=2.10"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::RuntimeWarning:skyfield_data"]
+markers = ["validation: cross-checks that need the optional AGPL 'validation' extra"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

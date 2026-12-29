@@ -1,0 +1,9 @@
+quick_astro_engine
+Copyright 2026 The quick_astro_engine contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components used at run time are listed, with their licenses and
+attribution requirements, in THIRD_PARTY_LICENSES.md.  Astronomical
+ephemeris data (JPL Development Ephemerides) is NOT bundled in this source
+distribution; see docs/05_ephemeris_data.md for how to obtain it.
