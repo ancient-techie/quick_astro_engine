@@ -18,7 +18,7 @@ nutation in longitude, so that
                        = mean-equinox longitude - mean ayanamsa.
 
 This is the convention used by Swiss Ephemeris and Jagannatha Hora.
-Reference values are documented in docs/research and cross-checked in tests.
+Anchors and sources: docs/research/02_ayanamsa_panchangam_houses.md sec. 1.\nTrue Chitrapaksha (star-based, Spica at 180 deg) is planned for Phase 3.
 """
 
 from __future__ import annotations
@@ -61,20 +61,74 @@ class AyanamsaModel:
 
 class Ayanamsa(str, Enum):
     LAHIRI = "lahiri"
+    LAHIRI_ICRC = "lahiri_icrc"
+    LAHIRI_1940 = "lahiri_1940"
+    RAMAN = "raman"
+    KP_OLD = "kp_old"
+    YUKTESHWAR = "yukteshwar"
+    FAGAN_BRADLEY = "fagan_bradley"
 
 
-# (T) Lahiri / Chitrapaksha as adopted by the Indian Calendar Reform
-# Committee (1955): 23 deg 15' 00.658" on 1956 March 21, 0h TT (JD 2435553.5).
-# That published figure includes nutation (16.77" at the epoch), so the
-# mean value is 23.250182778 - 0.004658035 deg, exactly as Swiss Ephemeris
-# stores it (sweph.h / swephlib.c ayanamsa table, SE_SIDM_LAHIRI).
+def dms(d: int, m: int, s: float) -> float:
+    return d + m / 60.0 + s / 3600.0
+
+
+# (T) Each model is stored as its MEAN value at J2000.0 TT and propagated with
+# the IAU 2006 p_A above ("J2000 anchor" method, docs/research/02 sec. 1.2).
+# The anchors equal the models' historical definitions carried to J2000; they
+# reproduce Swiss Ephemeris to <= 0.002 arcsec over 1700-2300.
+# Lahiri's anchor matches the Indian Astronomical Ephemeris 2019 (p. 429):
+# mean ayanamsa 2000 Jan 1 12h TT = 23 deg 51' 25.53".
+_SE_DOC = "Swiss Ephemeris documentation sec. 2.8 and Appendix E"
 MODELS: dict[Ayanamsa, AyanamsaModel] = {
     Ayanamsa.LAHIRI: AyanamsaModel(
-        key="lahiri",
-        name="Lahiri (Chitrapaksha, ICRC 1956)",
-        epoch_jd_tt=2435553.5,
-        value_deg=23.250182778 - 0.004658035,
-        source="Report of the Calendar Reform Committee (1955); Swiss Ephemeris SE_SIDM_LAHIRI",
+        "lahiri",
+        "Lahiri / Chitrapaksha (IAE, 23 deg 15' 00.658\" on 1956-03-21)",
+        J2000,
+        dms(23, 51, 25.5324),
+        "Calendar Reform Committee 1955; Indian Astronomical Ephemeris (1985 revision, 2019 p. 429)",
+    ),
+    Ayanamsa.LAHIRI_ICRC: AyanamsaModel(
+        "lahiri_icrc",
+        "Lahiri ICRC original (23 deg 15' 00.0\" on 1956-03-21)",
+        J2000,
+        dms(23, 51, 24.4404),
+        "Calendar Reform Committee 1955; " + _SE_DOC,
+    ),
+    Ayanamsa.LAHIRI_1940: AyanamsaModel(
+        "lahiri_1940",
+        "Lahiri 1940 (Panchanga Darpan, 22 deg 26' 45.50\" at J1900)",
+        J2000,
+        dms(23, 50, 32.3636),
+        _SE_DOC,
+    ),
+    Ayanamsa.RAMAN: AyanamsaModel(
+        "raman",
+        "B.V. Raman",
+        J2000,
+        dms(22, 24, 38.8476),
+        "B.V. Raman, Hindu Predictive Astrology; " + _SE_DOC,
+    ),
+    Ayanamsa.KP_OLD: AyanamsaModel(
+        "kp_old",
+        "Krishnamurti (KP Reader 1 table)",
+        J2000,
+        dms(23, 45, 36.8640),
+        "K.S. Krishnamurti, KP Reader 1; " + _SE_DOC,
+    ),
+    Ayanamsa.YUKTESHWAR: AyanamsaModel(
+        "yukteshwar",
+        "Sri Yukteshwar (as implemented by Swiss Ephemeris)",
+        J2000,
+        dms(22, 28, 43.6908),
+        "The Holy Science (1894); " + _SE_DOC,
+    ),
+    Ayanamsa.FAGAN_BRADLEY: AyanamsaModel(
+        "fagan_bradley",
+        "Fagan/Bradley (Western sidereal)",
+        J2000,
+        dms(24, 44, 25.0799),
+        "Fagan & Bradley, SVP 335 deg 57' 28.64\" at 1950.0; " + _SE_DOC,
     ),
 }
 

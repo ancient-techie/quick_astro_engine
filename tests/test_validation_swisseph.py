@@ -71,7 +71,7 @@ def test_mean_node_and_lahiri(be):
         eo = be.earth_orientation(when)
         ours = MODELS[Ayanamsa.LAHIRI].true(eo.jd_tt, eo.nutation_longitude)
         theirs = swe.get_ayanamsa_ex_ut(jd_ut1, FLAGS)[1]
-        assert abs((ours - theirs) * 3600) < 0.5
+        assert abs((ours - theirs) * 3600) < 0.01
 
 
 def test_ascendant_and_mc(be):

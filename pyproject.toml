@@ -24,8 +24,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# DE421 (1900-2050) packaged for offline development; production should use DE440s/DE440.
-devdata = ["skyfield-data>=7"]      # MIT wrapper; JPL data inside
+# JPL DE440 (1550-2650, ~114 MB) via PyPI, unmodified NAIF kernel in an MIT wrapper.
+ephemeris = ["naif-de440>=2020.12.21"]
+# DE421 (1900-2050, ~17 MB) for quick development and CI.
+devdata = ["skyfield-data>=7"]
 # Cross-check ONLY. AGPL-3.0. Never imported by the engine; removed after validation.
 validation = ["pyswisseph>=2.10"]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]

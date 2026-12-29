@@ -1,0 +1,55 @@
+# 02 · Complete feature inventory
+
+Deliverable 2. Status: ✅ prototype done · 🟡 designed · ⚪ blocked on a source or owner decision. Layer: AST astronomy, SID sidereal, PAN Panchangam, CHT chart, VAR vargas, DAS dasha, STR strength, RUL rules, TRN transit, OUT output.
+
+| Area | Feature | Layer | Phase | Status |
+|---|---|---|---|---|
+| Input | Birth data validation; IANA / offset / LMT; DST gap and overlap | CHT | 2 | ✅ |
+| Input | Pre-1955 Indian local time override table (Bombay, Calcutta, Madras time) | CHT | 3 | ⚪ needs primary source |
+| Input | Place lookup from a bundled GeoNames extract (CC BY 4.0) | OUT | 10 | 🟡 |
+| Astronomy | Sun, Moon, Mercury–Saturn apparent positions and speeds | AST | 2 | ✅ |
+| Astronomy | Uranus, Neptune, Pluto (optional) | AST | 2 | ✅ |
+| Astronomy | Mean / true Rahu–Ketu | AST | 2 | ✅ |
+| Astronomy | Nutation, obliquity, sidereal time | AST | 2 | ✅ |
+| Astronomy | Ascendant, MC | AST | 2 | ✅ |
+| Astronomy | Polar-latitude ascendant rule + warning | AST | 2 | 🟡 |
+| Astronomy | Houses: whole-sign, equal, Sripati | AST | 2 | ✅ |
+| Astronomy | Houses: Placidus (KP) | AST | 2 | 🟡 |
+| Astronomy | Sunrise/sunset (selectable definition) | AST | 2 | ✅ backend |
+| Astronomy | Moon phases, eclipses (later), sankranti times | AST | 3 | 🟡 |
+| Astronomy | Planetary stations, declination | AST | 4 | 🟡 |
+| Sidereal | Epoch ayanamsas (7 models) | SID | 2 | ✅ |
+| Sidereal | Star-based ayanamsas (True Chitra, Pushya-paksha) | SID | 3 | 🟡 |
+| Sidereal | Custom ayanamsa (user value at epoch) | SID | 3 | 🟡 |
+| Sidereal | Sign / nakshatra / pada / lord | SID | 2 | ✅ |
+| Panchangam | Tithi, vara, nakshatra, yoga, karana with times | PAN | 3 | 🟡 |
+| Panchangam | Rahu Kalam, Yamagandam, Gulika Kalam (day; night for Gulika/Yama) | PAN | 3 | 🟡 |
+| Panchangam | Abhijit Muhurta | PAN | 3 | 🟡 |
+| Panchangam | Durmuhurtam | PAN | 3 | ⚪ table variants |
+| Panchangam | Varjyam, Amrita Kalam | PAN | 3 | ⚪ Amrita table single-source |
+| Panchangam | Hora, Choghadiya | PAN | 3 | 🟡 |
+| Panchangam | Lunar month (amanta/purnimanta), adhika/kshaya, samvatsara, ritu, ayana | PAN | 3 | 🟡 |
+| Chart | D1 placements and houses | CHT | 2 | ✅ |
+| Chart | Dignity, moolatrikona, own sign, friendship (3 kinds) | CHT | 4 | 🟡 |
+| Chart | Combustion, retrograde, planetary war | CHT | 4 | 🟡 |
+| Chart | Aspects (graha drishti, sphuta virupas), conjunctions | CHT | 4 | 🟡 |
+| Chart | House lords, kendra/trikona/dusthana groups, functional nature, yogakaraka | CHT | 4 | 🟡 |
+| Chart | Upagrahas (Gulika, Mandi; others later) | CHT | 4 | 🟡 |
+| Vargas | D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45, D60 (BPHS) | VAR | 4 | 🟡 |
+| Vargas | Named variants (D2 cyclic/Kashinatha, D3 Jagannatha/Somanatha, D24 PVR, D60 variants …) | VAR | 4 | 🟡 / ⚪ some |
+| Vargas | D60 deity names | VAR | 4 | ⚪ edition differences |
+| Dasha | Vimshottari 5 levels, year-length setting, lazy generation | DAS | 5 | 🟡 |
+| Dasha | Plug-in interface (Yogini, Ashtottari, Chara later) | DAS | 5 | 🟡 |
+| Strength | Shadbala (all sub-components) | STR | 6 | 🟡 |
+| Strength | Ishta / Kashta Phala | STR | 6 | 🟡 |
+| Strength | Bhava Bala | STR | 6 | 🟡 |
+| Strength | Ashtakavarga BAV, SAV, shodhana, Shodhya Pinda | STR | 6 | 🟡 / ⚪ variant cells |
+| Rules | Rule engine (YAML predicates, variants, citations, explanations) | RUL | 7 | 🟡 |
+| Rules | Pancha Mahapurusha, Gaja Kesari, Chandra-Mangala, Budha-Aditya, Raja, Dhana, Vipareeta, Neecha Bhanga, Kemadruma, Sunapha/Anapha/Durudhara, Adhi, Lakshmi, Parivartana | RUL | 7 | 🟡 |
+| Rules | Kuja dosha, Kala Sarpa, Pitru dosha (tagged later tradition) | RUL | 7 | 🟡 |
+| Transit | Ingress and station search, Sade Sati, Ashtakavarga transit | TRN | 8 | 🟡 |
+| Compatibility | Ashtakoota, Kuja dosha matching | TRN | 8 | 🟡 |
+| Output | Typed results; JSON with schema version and provenance | OUT | 2–10 | 🟡 |
+| Output | CLI, local HTTP API (optional) | OUT | 10 | 🟡 |
+| Quality | Validation suite, regression fixtures, benchmarks, SBOM, licence gate | — | 2–10 | 🟡 (validation ✅ started) |
+| Future | Jaimini, KP sub-lords, Tajika, Western | — | post-1.0 | design hooks only |

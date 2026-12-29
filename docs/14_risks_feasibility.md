@@ -1,0 +1,54 @@
+# 14 · Risk and feasibility assessment
+
+Deliverable 14.
+
+## Feasibility verdict: **feasible**, with the astronomy risk already retired
+
+The prototype shows the hardest technical part already works with fully permissive dependencies:
+
+* JPL DE440 positions;
+* nodes, ascendant, houses and seven ayanamsa models;
+* civil-time handling, including the pre-1972 UT1 issue.
+
+Measured accuracy is far inside astrological needs, and a D1 chart takes about 8 ms. The remaining risk is **not** astronomy; it is the **traditional rules**. Many tables and formulas exist in competing versions, and some could only be read from OCR scans or secondary sources during research.
+
+## Risk register
+
+| # | Risk | Likelihood | Impact | Mitigation | Owner action needed |
+|---|---|---|---|---|---|
+| R1 | Traditional tables taken from OCR or secondary sources are wrong in individual cells (Ashtakavarga variants, Durmuhurtam, Amrita Kalam, D60 labels) | Medium | High (wrong results that look plausible) | Each table cites its source; blocked (⚪) items need a clean printed source; cell-level tests against JH exports | Provide or approve printed sources: Santhanam BPHS, Raman *Graha and Bhava Balas* |
+| R2 | JH defaults are undocumented, so "matches JH" is ambiguous | High | Medium | Owner exports reference charts with every JH option recorded; build a `jagannatha_hora` profile from them | Export 10–20 charts |
+| R3 | Users compare with Drik-style websites that use other conventions (sunrise, ayanamsa variant, Varjyam table) | High | Medium (perceived bugs) | Conventions shown in every output; documented comparison guide | Choose the regional almanac to match |
+| R4 | JPL kernel redistribution terms are informal (NAIF rules page, no SPDX licence) | Low | Medium | Ship unmodified, attribute, keep out of the Apache tree; users can supply their own file | None |
+| R5 | Skyfield private attributes (nutation, obliquity) change in a future release | Low | Medium | Pinned version range; a test asserts known J2000 values | None |
+| R6 | ΔT tables in Skyfield update between versions, shifting recent and future charts by a fraction of a second | Medium | Low | Record Skyfield version and ΔT in result provenance | None |
+| R7 | Historical Indian time zones (Bombay Time until about 1955, wartime +6:30) are not fully in the IANA database | High for pre-1955 charts | High (lagna shifts by degrees) | Curated, sourced override table; require explicit offset when uncertain; warning in output | Confirm sources |
+| R8 | High-latitude charts (> 66°): ascendant unstable, Placidus undefined, sunrise may not occur | Low | Medium | Polar ascendant rule, explicit errors and warnings, tests | None |
+| R9 | Floating-point edges at sign, nakshatra and varga boundaries | Medium | Medium | Multiply-before-divide indexing (done), integer arc-second arithmetic for vargas, boundary sweep tests | None |
+| R10 | AGPL code influence (Swiss Ephemeris, PyJHora, drik-panchanga read during research) | Low | High (licence contamination) | Clean-room rule: behaviour and constants from primary sources only; no code copied; SE removed after validation; grep gate in CI | None |
+| R11 | Scope creep in yogas/doshas (hundreds of named yogas) | High | Medium | v1.0 limited to the list in 02_feature_inventory.md; rules are data, so more can be added later without code changes | Approve the v1.0 list |
+| R12 | Birth-time uncertainty dominates real-world accuracy (1 min moves the lagna ~15′ and dasha dates by days) | Certain | Medium | Sensitivity report option (±N minutes) | None |
+| R13 | Shadbala breakdowns differ between BPHS and Raman even when totals agree | High | Low–Medium | Both breakdowns available; tests at component level with profile named | Choose default profile (recommended: Raman) |
+| R14 | Development sandbox cannot reach JPL Horizons or NAIF | Certain | Low | Horizons fixtures captured once from an unrestricted machine and committed (JPL data, not AGPL) | Run a provided script once, or allow the hosts |
+
+## Open items blocking specific features (⚪)
+
+From the research notes' "Unverified" lists, consolidated:
+
+1. **JH defaults:** dasha year, ayanamsa variant, sunrise, Mandi, polar lagna, Ashtakavarga table A/B.
+2. **Panchangam tables:** Durmuhurtam (Thu/Fri and Tuesday night), Amrita Kalam, Mula Varjyam (56 vs 20 + 56), night Rahu Kalam, Mandi ghati verse.
+3. **Moon combustion orb:** 12° not found in Surya Siddhanta ch. 9.
+4. **Vargas:** D60 benefic/malefic labels; Raman hora, Kalachakra and nadi navamsa rules.
+5. **Ashtakavarga:** printed BPHS reading of the Moon/Venus variant cells; shodhana wording; Virgo multiplier (5 vs 6).
+6. **Raman's *Graha and Bhava Balas*,** read directly: Saptavargaja series, Drekkana order, Yuddha formula, Bhava Dig Bala, Sun minimum.
+7. **Yoga sources:** classical sources for Chandra-Mangala and Budha-Aditya; Phaladeepika 7.30 Neecha Bhanga condition; Kuja dosha house set.
+8. **Rahu/Ketu dignity and aspects:** no primary citation; off by default.
+9. **Pre-1955 Indian time zones:** primary sources.
+10. **DE440 checksum:** check once against NAIF's official list.
+
+## Effort and confidence
+
+About 20–24 engineer-weeks to v1.0 (see 13_roadmap.md). Confidence:
+
+* **high** for Phases 2–5;
+* **medium** for Phase 6 (Shadbala conventions) and Phase 7 (rule curation, which needs an astrologer reviewer).

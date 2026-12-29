@@ -58,9 +58,10 @@ def _utc(moment: datetime) -> datetime:
 def default_ephemeris_path() -> Path:
     """Find an ephemeris kernel without touching the network.
 
-    Order: ``$QAE_EPHEMERIS`` env var, then DE421 from the optional
-    ``skyfield-data`` package.  Production installs should point
-    ``QAE_EPHEMERIS`` at de440s.bsp (1849-2150) or de440.bsp (1550-2650).
+    Order:
+    1. ``$QAE_EPHEMERIS``: any JPL SPK file (de440s.bsp, de440.bsp, de441.bsp);
+    2. DE440 (1550-2650) from the optional ``naif-de440`` package;
+    3. DE421 (1900-2050) from the optional ``skyfield-data`` package.
     """
     import os
 
@@ -68,13 +69,20 @@ def default_ephemeris_path() -> Path:
     if env:
         return Path(env)
     try:
+        from naif_de440 import de440
+
+        return Path(de440)
+    except ImportError:
+        pass
+    try:
         from skyfield_data import get_skyfield_data_path
+
+        return Path(get_skyfield_data_path()) / "de421.bsp"
     except ImportError as exc:  # pragma: no cover - depends on install
         raise FileNotFoundError(
             "No ephemeris configured. Set QAE_EPHEMERIS to a JPL .bsp file "
-            "(e.g. de440s.bsp) or install the 'skyfield-data' package."
+            "or install the 'ephemeris' extra (naif-de440)."
         ) from exc
-    return Path(get_skyfield_data_path()) / "de421.bsp"
 
 
 class SkyfieldBackend:

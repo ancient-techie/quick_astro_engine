@@ -86,10 +86,20 @@ def test_true_node_circular_orbit():
 # --- ayanamsa ---------------------------------------------------------------
 
 
-def test_lahiri_reference_value_at_epoch():
-    m = MODELS[Ayanamsa.LAHIRI]
-    # ICRC published 23 deg 15' 00.658" (true, incl. nutation 16.77").
-    assert m.mean(2435553.5) + 0.004658035 == pytest.approx(23 + 15 / 60 + 0.658 / 3600, abs=1e-9)
+def test_lahiri_mean_at_j2000_matches_iae():
+    # Indian Astronomical Ephemeris 2019, p. 429: mean ayanamsa
+    # 2000 Jan 1 12h TT = 23 deg 51' 25.53".
+    value = MODELS[Ayanamsa.LAHIRI].mean(2451545.0)
+    assert abs(value - (23 + 51 / 60 + 25.53 / 3600)) * 3600 < 0.01
+
+
+def test_lahiri_defining_value_1956():
+    # ICRC/IAE definition: 23 deg 15' 00.658" (true) on 1956-03-21 0h ET.  The
+    # mean value there is that minus the then-adopted nutation (16.77").
+    # Modern precession reproduces it to ~0.15" (documented convention gap).
+    mean_1956 = MODELS[Ayanamsa.LAHIRI].mean(2435553.5)
+    defined_mean = 23 + 15 / 60 + 0.658 / 3600 - 0.004658035
+    assert abs(mean_1956 - defined_mean) * 3600 < 0.2
 
 
 def test_precession_rate():
