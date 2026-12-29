@@ -29,10 +29,12 @@ an instant equals the chart position at that instant.
 (:mod:`~quick_astro_engine.chart.batch`), and before step 3 every bracket is
 narrowed :data:`NARROW_PASSES` times by resampling it at
 :data:`NARROW_POINTS` points, all brackets in one call a pass.  The function
-being solved is monotonic in each bracket, so narrowing keeps the root; five
-passes leave a bracket 32**5 times smaller (under 0.5 s for every chunk and
-station grid above), so the unchanged refinement usually returns at once.
-A century of Saturn's ingresses went from ~11 s to well under one.
+being solved is monotonic in each bracket, so narrowing keeps the root; nine
+passes of nine points leave a bracket 8**9 times smaller (under 0.5 s for
+every chunk and station grid above), so the unchanged refinement usually
+returns at once.  (Nine points did the least work per century in a sweep
+of 5 to 33.)
+A century of Saturn's ingresses went from ~11 s to ~0.4 s.
 
 (T) Choices exposed as options: the ayanamsa and node type (``Settings``);
 the frame in which a station is defined (:class:`StationFrame`).
@@ -103,8 +105,8 @@ CHUNK_DAYS: dict[Body, float] = {
 _NEVER_STATIONARY = frozenset({Body.SUN, Body.MOON})
 
 #: (M) Bracket narrowing before refinement: passes, and points per bracket.
-NARROW_PASSES = 5
-NARROW_POINTS = 33
+NARROW_PASSES = 9
+NARROW_POINTS = 9
 
 #: (M) Fewer new instants than this are evaluated one at a time.
 _BATCH_MIN = 8
@@ -418,12 +420,14 @@ class _Tracker:
 def _narrow(
     brackets: list[tuple[float, float]],
     values: Callable[[list[float]], None],
-    f: Callable[[float], float],
+    f: Callable[[float], float] | list[Callable[[float], float]],
 ) -> list[tuple[float, float]]:
-    """(M) Shrink each ``(a, b)`` holding one sign change of ``f`` to the
-    1/(NARROW_POINTS - 1) of it that still holds it, NARROW_PASSES times.
-    ``values(points)`` is called first with every point of a pass, so the
-    caller can evaluate them all in one vectorised call."""
+    """(M) Shrink each ``(a, b)`` holding one sign change of ``f`` (one
+    function for all, or one per bracket) to the 1/(NARROW_POINTS - 1) of it
+    that still holds it, NARROW_PASSES times.  ``values(points)`` is called
+    first with every point of a pass, so the caller can evaluate them all in
+    one vectorised call."""
+    fs = f if isinstance(f, list) else [f] * len(brackets)
     for _ in range(NARROW_PASSES):
         grids = [
             [a + (b - a) * i / (NARROW_POINTS - 1) for i in range(NARROW_POINTS)]
@@ -431,8 +435,8 @@ def _narrow(
         ]
         values([x for g in grids for x in g])
         out = []
-        for (a, b), g in zip(brackets, grids):
-            ys = [f(x) for x in g]
+        for (a, b), g, fn in zip(brackets, grids, fs):
+            ys = [fn(x) for x in g]
             for i in range(NARROW_POINTS - 1):
                 if ys[i] == 0.0 or ys[i] * ys[i + 1] <= 0.0:
                     out.append((g[i], g[i + 1]))
@@ -528,18 +532,17 @@ def _crossings_in(
             k_last = math.floor(hi * n / 360.0)
             for k in range(k_first, k_last + 1):
                 found.append((a, b, k * 360.0 / n + offset, k, retro))
-    # Narrow every bracket of one boundary together, pass by pass.
+
+    # Narrow every bracket together, pass by pass, each against its boundary.
+    def crossing(boundary: float) -> Callable[[float], float]:
+        return lambda x: _wrap180(tr.sidereal(x) - boundary)
+
+    fs = [crossing(boundary) for _, _, boundary, _, _ in found]
+    narrowed = _narrow([(a, b) for a, b, *_ in found], tr.prefill, fs)
     out: list[tuple[float, int, bool]] = []
-    for boundary in sorted({f[2] for f in found}):
-        group = [f for f in found if f[2] == boundary]
-
-        def g(x: float, boundary: float = boundary) -> float:
-            return _wrap180(tr.sidereal(x) - boundary)
-
-        narrowed = _narrow([(a, b) for a, b, *_ in group], tr.prefill, g)
-        for (a, b), (_, _, _, k, retro) in zip(narrowed, group):
-            r = _refine(g, a, b, g(a), g(b), TIME_TOLERANCE_DAYS)
-            out.append((r, k % n, retro))
+    for (a, b), g, (_, _, _, k, retro) in zip(narrowed, fs, found):
+        r = _refine(g, a, b, g(a), g(b), TIME_TOLERANCE_DAYS)
+        out.append((r, k % n, retro))
     out.sort()
     return out
 

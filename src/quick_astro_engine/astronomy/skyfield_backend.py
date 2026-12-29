@@ -294,6 +294,17 @@ class SkyfieldBackend:
         and the true ayanamsa and cancels.
         """
         tt = np.atleast_1d(np.asarray(jd_tt, dtype=float))
+        # One-entry memo: chart.batch asks for several bodies at the same
+        # instants, and the nutation set-up is the costly part of a call.
+        key = (fast_nutation, len(tt), tt.tobytes())
+        memo = getattr(self, "_times_memo", None)
+        if memo is not None and memo[0] == key:
+            return memo[1]
+        t = self._make_times_tt(tt, fast_nutation)
+        self._times_memo = (key, t)
+        return t
+
+    def _make_times_tt(self, tt, fast_nutation: bool):
         t = self._ts.tt_jd(tt)
         n = len(tt)
         if fast_nutation and n >= 16:

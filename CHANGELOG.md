@@ -5,7 +5,7 @@
 * Batch API: many instants in one vectorised call. `SkyfieldBackend.bodies_at`, `lunar_nodes_at`, `heliocentric_at`, `earth_orientation_at` (TT Julian Date arrays) and `jd_tt_from_utc_jd` / `utc_jd` (civil Julian Dates, the same pre-1972 UT1 rule as `time`); `chart.batch.sidereal_positions`, `ascendants`, `heliocentric_positions` with the settings' ayanamsa and node. Each element equals the scalar API to a few milliarcseconds.
 * Fast nutation for arrays (`fast_nutation=True`, the default for 16+ instants): interpolated IAU 2000A for dense arrays, IAU 2000B for sparse ones.
 * Moonrise and moonset: `SkyfieldBackend.moon_events`, apparent upper limb by default, or the ecliptic-point ("Hindu") rising with `ecliptic_point=True` (UNVERIFIED against a primary text).
-* Transit search (`find_ingresses`, `find_stations`, `find_longitude_crossings`, Sade Sati) 5-10x faster: grids evaluated in one call each, brackets narrowed in vectorised passes before the unchanged refinement. A century of Saturn's ingresses: ~11 s -> ~1.3 s.
+* Transit search (`find_ingresses`, `find_stations`, `find_longitude_crossings`, Sade Sati) much faster: grids evaluated in one call each, every bracket narrowed in vectorised passes (all brackets in one call a pass) before the unchanged refinement. A century of Saturn's ingresses: ~11 s -> ~0.4 s; a decade of true-node ingresses ~32 s -> ~1.5 s.
 * `panchangam()` ~5x faster (~500 -> ~110 ms a day): `panchang.sky.InterpolatedSky` serves the limb searches from cached vectorised samples; every field identical to the exact `Sky`, every instant within 0.03 s.
 
 ## 1.0.0 (30 Dec 2026)
