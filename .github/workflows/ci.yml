@@ -31,3 +31,19 @@ jobs:
           python-version: "3.13"
       - run: pip install -e ".[dev,ephemeris,validation]"
       - run: pytest -q -m validation
+
+  # Software Bill of Materials for the runtime dependency closure.
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m venv /tmp/rt && /tmp/rt/bin/pip install .
+      - run: pip install cyclonedx-bom
+      - run: cyclonedx-py environment /tmp/rt --output-format JSON --output-file sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cdx.json
