@@ -58,24 +58,31 @@ def scenarios() -> dict[str, Callable[[], object]]:
     except ImportError:
         pass
     try:
-        from quick_astro_engine.panchang import panchang  # type: ignore[attr-defined]
+        from quick_astro_engine.panchang import panchangam
 
-        out["panchang_day"] = lambda: panchang(
-            BIRTH.local_time.date(), 13.0827, 80.2707, "Asia/Kolkata"
+        out["panchang_day"] = lambda: panchangam(
+            BIRTH.local_time.date(), 13.0827, 80.2707, timezone="Asia/Kolkata", backend=be
         )
-    except (ImportError, AttributeError, TypeError):
+    except ImportError:
         pass
     try:
-        from quick_astro_engine.strength import shadbala  # type: ignore[attr-defined]
+        from quick_astro_engine.strength import ashtakavarga, shadbala
 
-        out["shadbala"] = lambda: shadbala(chart)
+        out["shadbala"] = lambda: shadbala(BIRTH, chart=chart, backend=be)
+        out["ashtakavarga"] = lambda: ashtakavarga(chart)
     except (ImportError, AttributeError):
         pass
     try:
-        from quick_astro_engine.rules import find_yogas  # type: ignore[attr-defined]
+        from quick_astro_engine.rules import find_yogas
 
         out["yogas"] = lambda: find_yogas(chart)
     except (ImportError, AttributeError):
+        pass
+    try:
+        from quick_astro_engine.report import horoscope
+
+        out["full_horoscope"] = lambda: horoscope(BIRTH, backend=be)
+    except ImportError:
         pass
     births = _births(100)
     out["batch_100_d1"] = lambda: [rasi_chart(b, backend=be) for b in births]
