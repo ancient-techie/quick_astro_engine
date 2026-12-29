@@ -27,7 +27,7 @@ Deliverable 5. Every licence was checked against the installed package's `dist-i
 | `ephemeris` | naif-de440 | MIT wrapper + unmodified NAIF kernel | See 06_ephemeris_data.md for data terms |
 | `devdata` | skyfield-data 7.0 | MIT wrapper + DE421 + IERS finals | Development/CI only |
 | `api` (planned) | pydantic 2.x, pydantic-core, annotated-types, typing-extensions, typing-inspection | MIT / MIT / MIT / PSF-2.0 / MIT | Optional API layer only |
-| `validation` | pyswisseph 2.10.3.2 | **AGPL-3.0** | Dev-only cross-check. Never imported by `src/`, never in a distributed artefact, never used to generate committed golden data. Removed after engine sign-off (owner decision, 29 Dec 2026) |
+| ~~`validation`~~ | pyswisseph 2.10.3.2 | AGPL-3.0 | **Removed 29 Dec 2026.** Was a dev-only cross-check; never imported by `src/`, never shipped, never used to generate committed data |
 
 ## Development tools (not distributed)
 

@@ -31,8 +31,6 @@ qae = "quick_astro_engine.cli:main"
 ephemeris = ["naif-de440>=2020.12.21"]
 # DE421 (1900-2050, ~17 MB) for quick development and CI.
 devdata = ["skyfield-data>=7"]
-# Cross-check ONLY. AGPL-3.0. Never imported by the engine; removed after validation.
-validation = ["pyswisseph>=2.10"]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
 
 [tool.setuptools.packages.find]
@@ -44,7 +42,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 filterwarnings = ["ignore::RuntimeWarning:skyfield_data"]
-markers = ["validation: cross-checks that need the optional AGPL 'validation' extra"]
+markers = ["validation: cross-checks against external reference data"]
 
 [tool.ruff]
 line-length = 100

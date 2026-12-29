@@ -18,19 +18,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev,ephemeris]"
       - run: ruff check src tests
-      - run: pytest -q -m "not validation"
-
-  # Cross-check against Swiss Ephemeris (AGPL-3.0). Dev-only: installed here
-  # for testing, never a dependency of the published package.
-  validation:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-      - run: pip install -e ".[dev,ephemeris,validation]"
-      - run: pytest -q -m validation
+      - run: pytest -q
 
   # Software Bill of Materials for the runtime dependency closure.
   sbom:

@@ -19,7 +19,7 @@ An open-source (Apache-2.0), fully offline Vedic astrology calculation engine in
 | Matching | Ashtakoota (36 points), Tamil 10 Porutham |
 | Output | Typed results, JSON with provenance, `qae` CLI, optional local HTTP API |
 
-Measured against Swiss Ephemeris over 1901–2050: Sun and planets within 0.8″, ayanamsas within 0.03″, Placidus cusps within 0.0004″; a full horoscope takes about 40 ms. Details: [docs/11_validation_strategy.md](docs/11_validation_strategy.md), [docs/user_guide.md](docs/user_guide.md).
+Measured against JPL Horizons (1,400 positions, 1850–2150): within 0.07″ after the frame-model offset (0.37″ absolute). Earlier cross-checks against Swiss Ephemeris: ayanamsas within 0.03″, Placidus cusps within 0.0004″. A full horoscope takes about 40 ms. Details: [docs/11_validation_strategy.md](docs/11_validation_strategy.md), [docs/user_guide.md](docs/user_guide.md).
 
 ## Install (development)
 
@@ -52,4 +52,4 @@ for g in chart.grahas.values():
 * Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
 * Runtime dependencies are permissive. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) and [docs/05_licensing_audit.md](docs/05_licensing_audit.md).
 * JPL ephemeris files are not part of this source tree. They are redistributed unmodified under NAIF's terms.
-* Swiss Ephemeris (AGPL) appears only in an optional, temporary cross-check test and is never imported by the engine.
+* Swiss Ephemeris (AGPL) was used only as a temporary development cross-check and has been removed; validation now relies on JPL Horizons and published almanac data.

@@ -1,6 +1,6 @@
 # ADR 0002 · Swiss Ephemeris only as a temporary dev-time cross-check
 
-**Status:** accepted (owner, 29 Dec 2026).
+**Status:** completed. Swiss Ephemeris was removed from the repository on 29 Dec 2026, after the engine was finished and validated against JPL Horizons and a Thirukanitha almanac reference. Its earlier cross-check results stay documented in docs/11_validation_strategy.md.
 
 **Context:** Swiss Ephemeris is open source under AGPL-3.0, with a paid alternative licence. Linking or distributing it would force AGPL obligations on users of an Apache-2.0 engine.
 

@@ -20,10 +20,9 @@
 ## Tests
 
 ```bash
-pip install -e ".[dev,ephemeris,validation]"
+pip install -e ".[dev,ephemeris]"
 ruff check src tests scripts && ruff format --check src tests scripts
 pytest -q                  # everything
-pytest -q -m "not validation"
 ```
 
 * Unit tests for pure functions; boundary tests at every sign, nakshatra, division and period edge; invariants (for example SAV = 337, dasha levels sum to the parent).

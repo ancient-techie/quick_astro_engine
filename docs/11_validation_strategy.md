@@ -90,7 +90,7 @@ Skyfield's `utc` scale extends atomic UTC backwards (TAI − 10 s). Civil time b
 |---|---|---|
 | Unit | Pure maths: placement boundaries, house formulas, node formulas, ayanamsa epoch value, time-zone edge cases | `tests/test_pure_math.py` |
 | Integration | Backend + chart assembly against astronomical facts (solstice instants, sunrise) | `tests/test_ephemeris.py` |
-| Validation | Cross-library comparison with written tolerances | `tests/test_validation_swisseph.py` (marker `validation`); `tests/test_validation_horizons.py` (runs once `scripts/capture_horizons_fixtures.py` has been run on an unrestricted machine) |
+| Validation | Comparison with external reference data | `tests/test_validation_horizons.py` (1,400 JPL Horizons positions); IAE ayanamsa values in `tests/test_ephemeris.py`. The Swiss Ephemeris cross-check tests were removed on 29 Dec 2026 (ADR 0002); their results are recorded below |
 | Regression | Frozen JSON outputs for ~50 reference charts; any change must be explained in the PR | `tests/regression/` (Phase 2–4) |
 | Boundary | Instants within ±1 s of sign, nakshatra, pada, tithi and dasha changes; DST gaps/overlaps; dates near kernel limits; high latitudes (> 66°) | throughout |
 | Historical | Charts from 1850–1950 with LMT and pre-standard zones (Bombay/Calcutta time) | Phase 3 |
